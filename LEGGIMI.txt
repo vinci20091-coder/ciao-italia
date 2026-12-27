@@ -1,0 +1,15 @@
+CIAO ITALIA - come pubblicarla (5 minuti)
+
+1. Su GitHub crea un NUOVO repository pubblico chiamato: ciao-italia
+   (non toccare quello di Nihongo Dojo).
+2. "Add file" > "Upload files" e carica TUTTI i file di questa cartella
+   (index.html, guide.html, manifest.json, sw.js, offline-pack.json e le 4 icone .png). Commit.
+3. Settings > Pages > Source: "Deploy from a branch" > main / (root) > Save.
+4. Dopo 1-2 minuti l'app e' qui:
+   https://vinci20091-coder.github.io/ciao-italia/
+   La guida in giapponese per lei e' qui:
+   https://vinci20091-coder.github.io/ciao-italia/guide.html
+5. Mandale il link della guida (guide.html): ci sono i passaggi per installare
+   su iPhone e per creare la sua chiave API gratuita.
+
+Per aggiornare l'app in futuro: sostituisci il file nel repository e fai commit.

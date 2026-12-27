@@ -1,0 +1,2824 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ciao Italia</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ciao Italia">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F3EFE3">
+<meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3EFE3;
+    --paper-2:#EBE5D3;
+    --ink:#2A2622;
+    --ink-soft:#5C5546;
+    --grid:#D9CFB4;
+    --red:#AE3B2E;
+    --red-soft:#C7594A;
+    --moss:#4B5A3A;
+    --gold:#DAA520;
+    --error:#8C3B2A;
+    --teal:#2E6E63;
+    --indigo:#48507E;
+    --maroon:#7A2438;
+    --blue:#3E7C59;
+    --blue-soft:#6BA383;
+    --dot-correct:#2FAE6B;
+    --dot-wrong:#E85C41;
+  }
+  [data-theme="dark"]{
+    --paper:#1E1B18;
+    --paper-2:#28241F;
+    --ink:#EDE6D6;
+    --ink-soft:#B3A996;
+    --grid:#3A342C;
+    --red:#D2564A;
+    --red-soft:#E07A6E;
+    --moss:#7FA066;
+    --gold:#E8BC3F;
+    --error:#E2695C;
+    --teal:#5CB3A1;
+    --indigo:#8890C4;
+    --maroon:#C9677E;
+    --blue:#6BA383;
+    --blue-soft:#8CC0A0;
+    --dot-correct:#4CC98A;
+    --dot-wrong:#F17A61;
+  }
+  body{transition:background-color .3s ease, color .3s ease;}
+  *{box-sizing:border-box;}
+  html, body{overflow-x:hidden; max-width:100vw;}
+  body{
+    margin:0;
+    background: var(--paper);
+    background-attachment: fixed;
+    color:var(--ink);
+    font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
+    font-weight:bold;
+    font-style:normal;
+    min-height:100vh;
+    padding:calc(24px + env(safe-area-inset-top)) 16px calc(60px + env(safe-area-inset-bottom));
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap{max-width:640px;margin:0 auto;}
+  body.text-large .wrap{zoom:1.15;}
+  body.text-xlarge .wrap{zoom:1.3;}
+
+  header{
+    text-align:center;margin-bottom:18px;position:relative;
+    padding-top:14px; padding-bottom:6px;
+  }
+  header::before{
+    content:'';
+    position:absolute; top:-24px; left:-16px; right:-16px; bottom:0;
+    background-image:
+      radial-gradient(circle at 50% 0%, transparent 17px, var(--gold) 18px, var(--gold) 19px, transparent 20px),
+      radial-gradient(circle at 50% 0%, transparent 17px, var(--blue) 18px, var(--blue) 19px, transparent 20px);
+    background-position: 0 0, 18px 18px;
+    background-size: 36px 36px;
+    background-repeat: repeat;
+    opacity:0.24;
+    pointer-events:none;
+    z-index:0;
+  }
+  header::after{
+    content:'';
+    position:absolute; top:-24px; left:-16px; right:-16px; bottom:0;
+    background-image: linear-gradient(to bottom, transparent 0%, transparent 45%, var(--paper) 95%);
+    pointer-events:none;
+    z-index:1;
+  }
+  header > *{ position:relative; z-index:2; }
+  .menu-btn{
+    position:absolute; top:0; left:0;
+    background:var(--paper-2); border:1px solid var(--grid); border-radius:12px;
+    width:44px; height:44px; padding:0; flex:none;
+    font-size:16px; color:var(--ink); cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:background .15s ease;
+    font-style:normal; font-family:Arial, sans-serif;
+    z-index:5;
+  }
+  .menu-btn:hover{background:var(--blue); color:var(--paper); border-color:var(--blue);}
+
+  .kanji-mark{
+    font-size:17px;letter-spacing:0.4em;color:var(--gold);
+    text-transform:uppercase;font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
+    font-weight:bold;font-style:normal;
+  }
+  h1{
+    font-size:36px;margin:6px 0 2px;font-weight:700;font-style:normal;letter-spacing:0.03em;
+    font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
+    color:var(--ink); /* fallback se il browser non supporta la sfumatura sul testo */
+    background:linear-gradient(100deg, var(--ink) 15%, var(--blue) 55%, #FFFFFF 90%);
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 1px 0 rgba(0,0,0,0.08);
+  }
+  h1 .accent{color:var(--red);}
+  .subtitle{font-size:13px;color:var(--ink-soft);font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;letter-spacing:0.05em;}
+
+  .level-bar-wrap{max-width:400px;margin:14px auto 0;}
+  .level-bar-track{height:6px; background:var(--grid); border-radius:3px; overflow:hidden;}
+  .level-bar-fill{height:100%; background:linear-gradient(90deg, var(--blue), var(--gold)); border-radius:3px; transition:width .6s ease;}
+  .level-bar-label{font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif; font-size:10px; color:var(--ink-soft); text-align:center; margin-top:5px; letter-spacing:0.05em;}
+
+  .stats-row{display:flex;gap:8px;justify-content:center;margin:16px 0 8px;flex-wrap:wrap;}
+  .stat{
+    border-radius:12px;padding:8px 14px;font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;font-size:11px;
+    text-align:center;min-width:80px;border:1px solid transparent;
+  }
+  .stat b{display:block;font-size:19px;font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;font-weight:bold;font-style:normal;margin-bottom:1px;}
+  .stat.c-gold{background:#F1E6C9;border-color:#D9C387;color:#8A6D2E;}
+  .stat.c-gold b{color:#8A6D2E;}
+  .stat.c-red{background:#F5DAD5;border-color:#E0AFA5;color:var(--red);}
+  .stat.c-red b{color:var(--red);}
+  .stat.c-maroon{background:#EBD3D9;border-color:#D3A5B0;color:var(--maroon);}
+  .stat.c-maroon b{color:var(--maroon);}
+  .stat.c-teal{background:#D9EAE5;border-color:#A9CFC4;color:var(--teal);}
+  .stat.c-teal b{color:var(--teal);}
+  .stat.c-indigo{background:#DEE0EE;border-color:#B4B9DA;color:var(--indigo);}
+  .stat.c-indigo b{color:var(--indigo);}
+  .stat.c-moss{background:#DEE6D4;border-color:#B4C6A2;color:var(--moss);}
+  .stat.c-moss b{color:var(--moss);}
+
+  .streak-dots{display:flex;justify-content:center;gap:5px;margin:6px 0 4px;}
+  .streak-dot{width:9px;height:9px;border-radius:50%;background:var(--grid);}
+  .streak-dot.correct{background:var(--dot-correct);}
+  .streak-dot.wrong{background:var(--dot-wrong);}
+
+  .stamp{
+    position:relative;width:80px;height:80px;border-radius:50%;
+    border:3px solid var(--gold);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;font-size:11px;margin:0 auto 8px;
+    transform:rotate(-8deg) scale(0);opacity:0;
+    transition:opacity .3s ease, transform .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  .stamp.show{opacity:1;transform:rotate(-8deg) scale(1);}
+  .stamp b{font-size:26px;font-family:Georgia,serif;}
+
+  .card{background:var(--paper-2);border:1px solid var(--grid);border-radius:14px;border-left:4px solid var(--blue);padding:22px 20px;margin-bottom:16px;animation:cardIn .35s ease;}
+  @keyframes cardIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+  .card .eyebrow{font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;font-size:13px;font-weight:bold;font-style:normal;letter-spacing:0.06em;color:var(--ink-soft);margin-bottom:8px;}
+  .task-it{font-size:19px;line-height:1.5;}
+  .hint{margin-top:10px;font-size:13px;color:var(--ink-soft);font-style:normal;}
+
+  .feedback{padding:16px 18px;margin-bottom:16px;border-radius:14px;font-size:14.5px;line-height:1.55;border-left:4px solid var(--dot-correct);background:var(--paper-2);animation:cardIn .3s ease;}
+  .feedback.wrong{border-left-color:var(--dot-wrong);}
+  .feedback .verdict{font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;color:var(--dot-correct);}
+  .feedback.wrong .verdict{color:var(--dot-wrong);}
+  .speak-btn{
+    background:none;border:1px solid currentColor;border-radius:16px;
+    padding:3px 12px;font-size:11px;font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
+    color:inherit;cursor:pointer;flex:none;transition:background .15s ease;
+  }
+  .speak-btn:hover{background:rgba(0,0,0,0.06);}
+  .jp-answer{font-size:15px;margin-top:6px;color:var(--ink);}
+
+  .pron-result{
+    margin-top:10px; padding:10px 12px; border-radius:10px; font-size:13px;
+    background:var(--paper); border:1px solid var(--grid);
+  }
+  .pron-result.match{border-color:var(--dot-correct); color:var(--dot-correct);}
+  .pron-result.nomatch{border-color:var(--gold); color:var(--ink-soft);}
+
+  .answer-zone{margin-bottom:14px;}
+  textarea, input[type=password]{
+    width:100%;background:var(--paper);border:1px solid var(--grid);border-radius:12px;padding:14px;
+    font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;font-size:16px;color:var(--ink);resize:none;min-height:60px;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  input[type=password]{min-height:auto;}
+  textarea:focus, input:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(156,127,63,0.15);}
+
+  .actions{display:flex;gap:10px;margin-top:10px;}
+  button{
+    font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;font-size:13px;font-weight:bold;font-style:normal;letter-spacing:0.05em;text-transform:uppercase;
+    border-radius:12px;
+    padding:13px 18px;border:1px solid var(--blue);background:var(--blue);color:var(--paper);cursor:pointer;flex:1;
+    transition:background .15s ease, transform .1s ease, box-shadow .15s ease;
+  }
+  button:hover:not(:disabled){background:var(--gold);border-color:var(--gold);color:var(--ink);box-shadow:0 3px 10px rgba(218,165,32,0.3);}
+  button:active:not(:disabled){transform:scale(0.97);}
+  button:disabled{opacity:0.4;cursor:not-allowed;}
+  button.secondary{background:transparent;color:var(--ink-soft);border-color:var(--grid);flex:0 0 auto;box-shadow:none;}
+  button.secondary:hover{background:var(--paper-2);color:var(--ink);box-shadow:none;}
+  button.mic-btn{background:var(--paper-2);color:var(--ink);border-color:var(--grid);flex:0 0 auto;}
+  button.mic-btn.recording{background:var(--error);color:var(--paper);border-color:var(--error);}
+
+  .suggest-panel{
+    background:var(--paper-2); border:1px dashed var(--gold); border-radius:12px; padding:14px 16px; margin-bottom:16px;
+    font-size:13px; color:var(--ink-soft);
+  }
+  .suggest-panel .label{font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;font-size:11px;color:var(--gold);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:6px;}
+  .suggest-word{display:inline-block;background:var(--paper);border:1px solid var(--grid);border-radius:8px;padding:3px 10px;margin:2px 4px 2px 0;font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;font-size:12.5px;color:var(--ink);}
+
+  .loading{text-align:center;padding:30px 0;color:var(--ink-soft);font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;font-size:13px;}
+  .dot{animation:blink 1.4s infinite;}
+  .dot:nth-child(2){animation-delay:.2s;}
+  .dot:nth-child(3){animation-delay:.4s;}
+  @keyframes blink{0%,80%,100%{opacity:0.2;}40%{opacity:1;}}
+
+  .err-box{background:#F6E3DE;border:1px solid var(--error);border-radius:12px;color:var(--error);padding:12px 14px;font-size:13px;margin-bottom:14px;font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;}
+
+  .setup-card{background:var(--paper-2);border:1px solid var(--grid);border-radius:14px;border-left:4px solid var(--gold);padding:22px 20px;margin-bottom:16px;}
+  .setup-card p{font-size:14px;line-height:1.6;margin:0 0 12px;}
+  .setup-card a{color:var(--blue);}
+  .setup-card label{display:block;font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;font-size:11px;letter-spacing:0.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px;}
+
+  /* ===== MENU LATERALE ===== */
+  .overlay{
+    position:fixed; inset:0; background:rgba(42,38,34,0.45);
+    opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:40;
+  }
+  .overlay.show{opacity:1; pointer-events:auto;}
+
+  .side-menu{
+    position:fixed; top:0; left:0; bottom:0; width:280px; max-width:82vw;
+    background:var(--paper); border-right:1px solid var(--grid);
+    transform:translateX(-100%); transition:transform .3s cubic-bezier(.34,1.06,.64,1);
+    z-index:50; padding:20px 18px; overflow-y:auto; overflow-x:hidden;
+  }
+  .side-menu.show{transform:translateX(0);}
+
+  .menu-section{
+    background:var(--paper-2); border:1px solid var(--grid); border-radius:14px;
+    padding:14px 14px 16px; margin:14px 0;
+  }
+  .menu-section:first-of-type{margin-top:36px;}
+  .side-menu h3{
+    font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif; font-size:14px; letter-spacing:0.04em;
+    color:var(--ink-soft); margin:0 0 10px; font-weight:bold; font-style:normal;
+  }
+  .menu-close{
+    background:none; border:none; font-size:20px; color:var(--ink-soft); cursor:pointer;
+    float:right; padding:0; width:auto; flex:none;
+  }
+  .menu-row{display:flex; gap:8px; margin-bottom:2px; min-width:0;}
+  .menu-row button{border-radius:10px; padding:10px 8px; font-size:12px; min-width:0; overflow-wrap:break-word; white-space:normal;}
+  .menu-row-wrap{flex-wrap:wrap;}
+  .menu-row-wrap button{flex:1 1 calc(50% - 4px); min-width:90px;}
+  .menu-row button.active-choice{background:var(--blue); color:var(--paper); border-color:var(--blue);}
+  .menu-row button.secondary.active-choice{background:var(--blue); color:var(--paper);}
+
+  .menu-search{
+    width:100%;margin-bottom:12px;padding:9px 12px;border-radius:10px;
+    border:1px solid var(--grid);background:var(--paper);
+    font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;font-size:13px;color:var(--ink);
+  }
+  .search-results{
+    background:var(--paper); border:1px dashed var(--gold); border-radius:10px;
+    padding:10px 12px; margin-bottom:14px;
+  }
+  .search-results .label{color:var(--gold); margin-bottom:6px;}
+  .search-results .vocab-tags{max-height:none;}
+
+  .vocab-cols-menu .vocab-col{margin-bottom:14px;}
+  .vocab-cols-menu .vocab-col:last-child{margin-bottom:0;}
+  .vocab-col .label{font-size:11px;font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;color:var(--blue);margin-bottom:6px;letter-spacing:0.05em;}
+  .label.collapsible{cursor:pointer; user-select:none; display:flex; align-items:center; gap:4px;}
+  .collapse-arrow{display:inline-block; transition:transform .2s ease; font-size:10px;}
+  .collapse-arrow.collapsed{transform:rotate(-90deg);}
+  .vocab-tags.collapsed{display:none;}
+  .vocab-tags{display:flex;flex-wrap:wrap;gap:6px;}
+  .vocab-tags.scrollable{
+    max-height:150px; overflow-y:auto; padding-right:4px;
+    align-content:flex-start;
+  }
+  .vocab-tags.scrollable::-webkit-scrollbar{width:5px;}
+  .vocab-tags.scrollable::-webkit-scrollbar-thumb{background:var(--grid);border-radius:3px;}
+  .vocab-count{font-size:10px;color:var(--ink-soft);font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;margin-left:4px;opacity:0.7;}
+  .tag{background:var(--paper);border:1px solid var(--grid);border-radius:8px;padding:3px 9px;font-size:12px;font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;color:var(--ink-soft);}
+  .tag.active{color:var(--dot-correct);border-color:var(--dot-correct);}
+
+  .menu-footer-btn{width:100%; margin-top:8px;}
+
+  .calendar-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:6px;}
+  .calendar-day{aspect-ratio:1;border-radius:4px;background:var(--grid);}
+  .trend-bar-wrap{display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;}
+  .trend-bar{width:100%; border-radius:2px 2px 0 0; background:linear-gradient(180deg, var(--gold), var(--blue)); min-height:2px; transition:height .4s ease;}
+  .trend-bar.empty{background:var(--grid);}
+  .calendar-day.active{background:var(--blue);}
+  .calendar-caption{font-size:10px;color:var(--ink-soft);font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;margin-top:6px;text-align:center;}
+
+  .progress-path{display:flex;align-items:center;overflow-x:auto;padding:6px 2px;gap:0;}
+  .path-node-wrap{display:flex;align-items:center;flex:none;}
+  .path-node{
+    width:30px;height:30px;border-radius:50%;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;font-size:11px;font-weight:bold;
+    background:var(--grid);color:var(--ink-soft);border:2px solid var(--grid);
+    transition:background .3s ease, border-color .3s ease, transform .2s ease;
+  }
+  .path-node.done{background:var(--blue);border-color:var(--blue);color:var(--paper);}
+  .path-node.current{background:var(--paper);border-color:var(--gold);color:var(--gold);transform:scale(1.15);}
+  .path-connector{width:16px;height:2px;background:var(--grid);flex:none;}
+  .path-connector.done{background:var(--blue);}
+
+  .history-list{max-height:220px; overflow-y:auto;}
+  .history-item{
+    display:flex; gap:8px; align-items:flex-start; padding:8px 0;
+    border-bottom:1px solid var(--grid); font-size:12px;
+  }
+  .history-item:last-child{border-bottom:none;}
+  .history-icon{flex:none; font-size:14px; margin-top:1px;}
+  .history-body{flex:1; min-width:0;}
+  .history-task{color:var(--ink-soft); font-size:11px; margin-bottom:2px;}
+  .history-answer{color:var(--ink); font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif; word-break:break-word;}
+  .history-empty{color:var(--ink-soft); font-size:12px; text-align:center; padding:10px 0;}
+  .weekly-goal-wrap{margin-top:12px;}
+  .level-bar-fill.weekly{background:var(--dot-correct);}
+
+  .mode-switch{display:flex;justify-content:center;gap:8px;margin-top:14px;}
+  .conn-badge{
+    display:inline-flex; align-items:center; gap:5px; margin-top:10px;
+    font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif; font-size:10px; color:var(--ink-soft);
+    letter-spacing:0.04em; opacity:0.75;
+  }
+  .conn-dot{width:7px;height:7px;border-radius:50%;background:var(--dot-correct);transition:background .3s ease;}
+  .conn-dot.offline{background:var(--dot-wrong);}
+  .mode-btn{
+    flex:none; background:var(--paper-2); border:1px solid var(--grid); color:var(--ink-soft);
+    border-radius:20px; padding:7px 16px; font-size:11px;
+  }
+  .mode-btn.active-choice{background:var(--blue); border-color:var(--blue); color:var(--paper);}
+
+  .chat-wrap{display:flex; flex-direction:column; gap:10px; margin-bottom:14px;}
+  .chat-bubble{
+    max-width:85%; padding:12px 14px; border-radius:14px; font-size:14px; line-height:1.5;
+    animation:cardIn .3s ease;
+  }
+  .chat-bubble.user{align-self:flex-end; background:var(--indigo); color:var(--paper); border-bottom-right-radius:4px;}
+  .chat-bubble.ai{align-self:flex-start; background:var(--paper-2); border:1px solid var(--grid); border-bottom-left-radius:4px;}
+  .chat-bubble .chat-jp{font-size:15px; margin-bottom:2px;}
+  .chat-bubble .chat-romaji{font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif; font-size:12px; opacity:0.85;}
+  .chat-bubble .chat-note{margin-top:6px; font-size:12px; font-style:normal; opacity:0.85; border-top:1px dashed currentColor; padding-top:6px;}
+  .chat-bubble .chat-speak{margin-top:6px;}
+  .chat-empty{text-align:center; color:var(--ink-soft); font-size:13px; padding:30px 10px;}
+
+  .review-btn-wrap{margin-bottom:16px;}
+  .review-btn{background:var(--indigo);border-color:var(--indigo);}
+  .review-btn:hover{background:var(--maroon);border-color:var(--maroon);}
+
+  .toast{
+    position:fixed; bottom:20px; left:50%; transform:translateX(-50%);
+    background:var(--ink); color:var(--paper); padding:10px 18px; border-radius:20px;
+    font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif; font-size:12px; z-index:60;
+    opacity:0; pointer-events:none; transition:opacity .3s ease, transform .3s ease;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(-6px);}
+
+  .reminder-note{font-size:11px;color:var(--ink-soft);line-height:1.5;margin-top:6px;}
+
+  footer{display:none;}
+
+  /* ===== ECCEZIONE: contenuto di apprendimento resta leggibile =====
+     Frase esercizio, correzioni, vocabolario, chat, cronologia e campi
+     di digitazione usano uno stile giapponese più sobrio (Zen Maru Gothic),
+     non il pennello grassetto/corsivo usato per il resto dell'interfaccia. */
+  .task-it, .hint, .feedback, .jp-answer,
+  .tag, .suggest-word,
+  .chat-bubble .chat-jp, .chat-bubble .chat-romaji, .chat-bubble .chat-note,
+  .history-task, .history-answer,
+  textarea, input[type="text"], input[type="password"] {
+    font-family:'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
+    font-weight:500;
+    font-style:normal;
+  }
+  .hint, .chat-bubble .chat-note{ font-style:normal; } /* enfasi originale mantenuta */
+  .no-italic{font-style:normal !important; font-weight:normal !important; display:inline-block;}
+  html{-webkit-text-size-adjust:100%;}
+  textarea, input[type=text], input[type=password]{font-size:16px !important;}
+  .chat-bubble .chat-romaji{white-space:pre-line;}
+</style>
+</head>
+<body>
+<div class="overlay" id="overlay"></div>
+<nav class="side-menu" id="sideMenu">
+  <button class="menu-close" id="menuClose" aria-label="閉じる / Close">✕</button>
+
+  <div class="menu-section">
+    <h3 id="menuLangTitle">🌐 言語 / Language</h3>
+    <div class="menu-row">
+      <button class="secondary" id="menuLangJa">日本語</button>
+      <button class="secondary" id="menuLangEn">English</button>
+    </div>
+  </div>
+
+  <div class="menu-section">
+    <h3 id="menuSoundTitle">🔊 Suoni</h3>
+    <div class="menu-row">
+      <button class="secondary" id="menuSoundOn"><span class="no-italic">🔊</span> ON</button>
+      <button class="secondary" id="menuSoundOff"><span class="no-italic">🔇</span> OFF</button>
+    </div>
+  </div>
+
+  <div class="menu-section">
+    <h3 id="menuThemeTitle">🎨 Tema</h3>
+    <div class="menu-row">
+      <button class="secondary" id="themeLightBtn"></button>
+      <button class="secondary" id="themeDarkBtn"></button>
+    </div>
+  </div>
+
+  <div class="menu-section">
+    <h3 id="menuTextSizeTitle">🔤 Dimensione testo</h3>
+    <div class="menu-row menu-row-wrap">
+      <button class="secondary" id="textSizeNormalBtn"></button>
+      <button class="secondary" id="textSizeLargeBtn"></button>
+      <button class="secondary" id="textSizeXlargeBtn"></button>
+    </div>
+  </div>
+
+  <div class="menu-section">
+
+    <h3 id="menuVocabTitle">📚 Vocabolario</h3>
+    <input type="text" id="vocabSearch" class="menu-search">
+    <div class="search-results" id="searchResults" style="display:none;">
+      <div class="label" id="searchResultsLabel"></div>
+      <div class="vocab-tags" id="searchResultsTags"></div>
+    </div>
+    <div class="vocab-cols-menu">
+      <div class="vocab-col">
+        <div class="label collapsible" id="labelActive" data-target="activeTags">
+          <span class="collapse-arrow" id="arrowActive">▾</span> attivo<span class="vocab-count" id="activeCount"></span>
+        </div>
+        <div class="vocab-tags scrollable" id="activeTags"></div>
+      </div>
+      <div class="vocab-col">
+        <div class="label collapsible" id="labelLearning" data-target="learningTags">
+          <span class="collapse-arrow" id="arrowLearning">▾</span> in apprendimento
+        </div>
+        <div class="vocab-tags scrollable" id="learningTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-section">
+    <h3 id="menuHistoryTitle">📜 Cronologia</h3>
+    <div class="history-list" id="historyList"></div>
+  </div>
+
+  <div class="menu-section">
+    <h3 id="menuAchievementsTitle">🏅 Traguardi</h3>
+    <div class="history-list" id="achievementsList"></div>
+  </div>
+
+  <div class="menu-section">
+    <h3 id="menuReminderTitle">🔔 Promemoria</h3>
+    <div class="menu-row">
+      <button class="secondary" id="reminderOnBtn"></button>
+      <button class="secondary" id="reminderOffBtn"></button>
+    </div>
+    <div class="reminder-note" id="reminderNote"></div>
+  </div>
+
+  <div class="menu-section">
+    <h3 id="menuAccountTitle">⚙️ Account</h3>
+    <button class="secondary menu-footer-btn" id="shareBtn"></button>
+    <button class="secondary menu-footer-btn" id="exportBtn"></button>
+    <button class="secondary menu-footer-btn" id="importBtn"></button>
+    <input type="file" id="importFile" accept="application/json" style="display:none;">
+    <button class="secondary menu-footer-btn" id="resetBtn"></button>
+    <button class="secondary menu-footer-btn" id="changeKeyBtn"></button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header>
+    <button class="menu-btn" id="menuOpen" aria-label="メニュー / Menu">☰</button>
+    <div class="kanji-mark">イタリア語 ・ ciao</div>
+    <h1>Ciao <span class="accent">Italia</span></h1>
+    <div class="subtitle" id="subtitleText">produzione attiva &middot; niente teoria &middot; solo output</div>
+    <div class="level-bar-wrap">
+      <div class="level-bar-track"><div class="level-bar-fill" id="levelBarFill" style="width:0%"></div></div>
+      <div class="level-bar-label" id="levelBarLabel"></div>
+    </div>
+    <div class="mode-switch" id="modeSwitch">
+      <button class="mode-btn" id="modeExerciseBtn"></button>
+      <button class="mode-btn" id="modeChatBtn"></button>
+    </div>
+    <div class="conn-badge" id="connBadge"></div>
+    <button class="mode-btn" id="forceOfflineBtn" style="margin-top:8px; font-size:10px; padding:5px 12px;"></button>
+  </header>
+
+  <div id="stamp" class="stamp"><b id="stampNum">0</b>streak</div>
+  <div class="stats-row" id="statsRow"></div>
+  <div class="streak-dots" id="streakDots"></div>
+
+  <div class="card" id="pathCard" style="padding:14px 16px;">
+    <div class="eyebrow" id="pathTitle">Percorso</div>
+    <div class="progress-path" id="progressPath"></div>
+  </div>
+
+  <div class="card" id="calendarCard" style="padding:14px 16px;">
+    <div class="eyebrow" id="calendarTitle">Costanza</div>
+    <div class="calendar-grid" id="calendarGrid"></div>
+    <div class="calendar-caption" id="calendarCaption"></div>
+    <div class="weekly-goal-wrap">
+      <div class="level-bar-track"><div class="level-bar-fill weekly" id="weeklyGoalFill" style="width:0%"></div></div>
+      <div class="calendar-caption" id="weeklyGoalCaption" style="display:inline;"></div>
+      <button class="speak-btn no-italic" id="editWeeklyGoalBtn" style="margin-left:6px;padding:1px 8px;font-size:10px;color:var(--dot-correct);border-color:var(--dot-correct);">✏️</button>
+    </div>
+  </div>
+
+  <div class="card" id="trendCard" style="padding:14px 16px;">
+    <div class="eyebrow" id="trendTitle">Andamento</div>
+    <div class="calendar-grid" id="trendGrid" style="grid-template-columns:repeat(14,1fr); align-items:end; height:60px;"></div>
+    <div class="calendar-caption" id="trendCaption"></div>
+  </div>
+
+  <div id="app"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STATE_KEY = 'ciao-profile-v1';
+const PENDING_KEY = 'ciao-pending-answer';
+const MODE_KEY = 'ciao-app-mode';
+const EXTYPE_KEY = 'ciao-exercise-type';
+const APIKEY_KEY = 'ciao-gemini-key';
+const SOUND_KEY = 'ciao-sound-enabled';
+const THEME_KEY = 'ciao-theme';
+const TEXTSIZE_KEY = 'ciao-text-size';
+const FORCE_OFFLINE_KEY = 'ciao-force-offline';
+const FORCE_QUOTA_DAY_KEY = 'ciao-force-offline-quota-day'; // giorno (fuso Pacifico) in cui la quota ha forzato l'offline
+function pacificDayStr(){
+  try{
+    return new Intl.DateTimeFormat('en-CA', {timeZone:'America/Los_Angeles', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
+  }catch(e){ return new Date().toISOString().slice(0,10); }
+}
+function markQuotaForcedOffline(){
+  try{ localStorage.setItem(FORCE_QUOTA_DAY_KEY, pacificDayStr()); }catch(e){}
+}
+// Se l'offline era stato forzato dalla quota e da allora e' scattata la mezzanotte
+// Pacifico (reset quota di Google), togliamo il blocco da soli: niente piu'
+// app "incastrata" offline il giorno dopo. Lo switch manuale resta intatto.
+function maybeClearQuotaForce(){
+  let day = null;
+  try{ day = localStorage.getItem(FORCE_QUOTA_DAY_KEY); }catch(e){}
+  if(day && day !== pacificDayStr()){
+    forceOfflineMode = false;
+    try{ localStorage.setItem(FORCE_OFFLINE_KEY, '0'); localStorage.removeItem(FORCE_QUOTA_DAY_KEY); }catch(e){}
+    return true;
+  }
+  return false;
+}
+const VOCAB_COLLAPSE_KEY = 'ciao-vocab-collapse';
+const LANG_KEY = 'ciao-ui-lang';
+const MODEL = 'gemini-3.6-flash';
+const QUOTA_ERROR_MARKER = 'QUOTA_EXCEEDED'; // marcatore interno stabile, mai mostrato: il testo vero (con conto alla rovescia) si calcola al momento di mostrarlo
+
+// Ore e minuti mancanti alla mezzanotte di Los Angeles (dove si resetta la
+// quota gratuita di Gemini), calcolati al momento, non un valore fisso.
+function pacificResetCountdown(){
+  const fmt = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false
+  });
+  const parts = fmt.formatToParts(new Date());
+  const get = (type) => parseInt(parts.find(p => p.type === type).value, 10) || 0;
+  const h = get('hour') % 24, m = get('minute'), s = get('second');
+  let secondsLeft = (24*3600) - (h*3600 + m*60 + s);
+  if(secondsLeft <= 0) secondsLeft += 24*3600;
+  return { hours: Math.floor(secondsLeft / 3600), minutes: Math.floor((secondsLeft % 3600) / 60) };
+}
+function quotaErrorText(){
+  const { hours, minutes } = pacificResetCountdown();
+  return t('errQuota') + ' ' + t('errQuotaCountdown').replace('{h}', hours).replace('{m}', minutes);
+}
+
+const UI_TEXT = {
+  ja: {
+    subtitle: "話す・書く・聞く ・ 理論より実践",
+    menuLangTitle: "🌐 言語", menuSoundTitle: "🔊 サウンド", menuThemeTitle: "🎨 テーマ", menuVocabTitle: "📚 単語帳", menuAccountTitle: "⚙️ アカウント",
+    menuTextSizeTitle: "🔤 文字の大きさ", textSizeNormal: "ふつう", textSizeLarge: "大", textSizeXlarge: "特大",
+    themeLight: "☀️ ライト", themeDark: "🌙 ダーク",
+    labelActive: "身についた単語", labelLearning: "勉強中の単語",
+    resetBtn: "最初からやり直す", changeKeyBtn: "APIキーを変更",
+    setupIntro: '<a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a> にアクセスして、無料のAPIキーを作成し(クレジットカードは不要です)、下の欄に貼り付けてください。キーはこの端末の中にだけ保存され、Google以外には送られません。<br><br>作り方がわからない場合は <a href="guide.html" target="_blank">かんたんガイド</a> を見てね。',
+    setupTitle: "はじめに",
+    apiKeyLabel: "Gemini APIキー", saveKeyBtn: "保存してスタート",
+    livello: "レベル", streak: "連続", record: "記録", oggi: "今日",
+    vocabAttivo: "単語", precisione: "正答率", strutture: "文法ステップ解放",
+    compito: "問題", scriviQui: "ここにイタリア語で書いてね…", correggi: "答え合わせ",
+    modeExerciseBtn: "📝 練習問題", modeChatBtn: "💬 会話",
+    exTypeNormal: "ふつう", exTypeBoss: "⚔️ ボス戦", exTypeListening: "👂 リスニング",
+    exTypeReorder: "🧩 並べ替え", exTypeAnime: "🍕 イタリアの場面",
+    listeningInstruction: "音声を聞いて、聞こえたイタリア語を書いてね",
+    listeningPlay: "🔊 文を聞く",
+    reorderInstruction: "正しい順番に単語をタップしてね",
+    reorderReset: "↺ やり直す",
+    chatVuota: "イタリア語(日本語でもOK)で何か書いて、おしゃべりを始めよう!",
+    chatPlaceholder: "イタリア語か日本語で書いてね…", invia: "送信",
+    thinking: "先生が考え中です", bloccato: "止まった?もう一度",
+    ripassa: "できれば、この単語を復習しよう",
+    corretto: "正解", daCorreggere: "× 直そう", ascolta: "🔊 聞く",
+    confirmReset: "本当に最初からやり直しますか?保存した進み具合がすべて消えます。",
+    errQuota: "Geminiの無料の1日分の上限に達しました。その間はオフライン練習を続けましょう!",
+    errQuotaCountdown: "あと{h}時間{m}分でリセットされます。",
+    switchOfflineBtn: "📴 オフライン練習に切り替える",
+    errApiKey: 'APIキーが正しくありません。「APIキーを変更」をタップして、もう一度ていねいに入力してください。',
+    errTimeout: "25秒たってもGeminiから返事がありません。通信状態を確認して、もう一度試してね。",
+    errEmpty: "Geminiから空の返事が届きました(安全フィルターの可能性)。もう一度試してね。",
+    errServer: "サーバーが一時的に不調です。少し待ってからもう一度試してね。",
+    errParse: "返事が少し乱れていました。大丈夫、自動でもう一度試します。",
+    errOffline: "ネットにつながっていません。あなたの答えは保存され、オンラインに戻ったら自動で送られます。",
+    errOfflineNoPack: "オフラインで、練習パックもまだダウンロードされていません。一度オンラインでアプリを開いてね。",
+    offlineBadge: "📴 オフラインモード",
+    vocabFallbackNote: "⚠️ まだ見ていない単語が使われているかもしれません",
+    connOnline: "オンライン", connOffline: "オフライン — 端末内のパックを使用",
+    forceOfflineOff: "📴 オフライン練習にする", forceOfflineOn: "🌐 Geminiオンラインに戻す",
+    retryingOffline: "つながりました — 保留中の答えを送信中…",
+    langInstruction: "Scrivi SEMPRE in giapponese (tono gentile, frasi semplici e brevi, adatte a un principiante assoluto) nei campi feedback, next_exercise_ui, next_exercise_hint e nel campo note.",
+    langInstructionChat: "Scrivi SEMPRE in giapponese (semplice e gentile) nel campo \"note\" e nel campo \"reply_translation\".",
+    micLabel: "🎤 発音する", micListening: "🎤 聞いています…",
+    micStop: "⏹ タップして止めて送信", micTranscribing: "⏳ 書き起こし中…",
+    audioNonChiaro: "(音声がはっきりしませんでした)",
+    haiDetto: "あなたの発音",
+    micNotSupported: "この端末・ブラウザでは音声認識が使えません。",
+    micNoResult: "聞き取れませんでした。もう一度どうぞ。",
+    pronMatch: "発音がちゃんと認識されました!",
+    pronClose: "おしい!聞こえたのは:",
+    pronOff: "少し違うようです。聞こえたのは:",
+    vocabSearchPlaceholder: "🔍 さがす…",
+    risultatiTrovati: "件見つかりました", nessunRisultato: "見つかりません",
+    calendarTitle: "継続カレンダー", giorniAttivi: "練習した日(直近30日)", pathTitle: "文法ロードマップ",
+    trendTitle: "正答率の推移", trendMedia: "平均", ultimi14: "直近14日", trendVuoto: "いくつか問題を解くと推移が見られます",
+    ripassaBtn: "🔁 苦手な単語を復習", ripassaVuoto: "まだ復習する単語はありません。その調子!",
+    exportBtn: "⬇️ 進み具合を書き出す", importBtn: "⬆️ 進み具合を読み込む",
+    exportSuccess: "書き出しました。", importSuccess: "読み込みが完了しました!",
+    cronologiaVuota: "まだ問題がありません。答えてみよう!",
+    menuHistoryTitle: "📜 履歴",
+    menuAchievementsTitle: "🏅 実績",
+    obiettivoSettimanale: "今週",
+    editGoalPrompt: "1週間に何問やりたいですか?",
+    editGoalInvalid: "数字が正しくありません(1〜500)。",
+    shareBtn: "📤 進み具合をシェア",
+    shareCopied: "コピーしました!",
+    shareTextTemplate: "🍕 Ciao Italia — 私の進み具合:\n📊 レベル: {level}\n🔥 最高連続: {streak}\n📚 単語数: {vocab}\n🎯 正答率: {accuracy}%",
+    importError: "ファイルが正しくないため、読み込みを中止しました。",
+    menuReminderTitle: "🔔 リマインダー",
+    reminderOn: "🔔 オン", reminderOff: "🔕 オフ",
+    reminderNote: "※アプリを開いているときだけ動作します。",
+    reminderPermissionDenied: "通知が許可されていません。",
+    reminderMsgTitle: "Ciao Italia", reminderMsgBody: "今日の練習がまだです。数分だけやってみよう!"
+  },
+  en: {
+    subtitle: "speak · write · listen · practice over theory",
+    menuLangTitle: "🌐 Language", menuSoundTitle: "🔊 Sound", menuThemeTitle: "🎨 Theme", menuVocabTitle: "📚 Vocabulary", menuAccountTitle: "⚙️ Account",
+    menuTextSizeTitle: "🔤 Text size", textSizeNormal: "normal", textSizeLarge: "large", textSizeXlarge: "extra large",
+    themeLight: "☀️ light", themeDark: "🌙 dark",
+    labelActive: "learned", labelLearning: "learning",
+    resetBtn: "start over", changeKeyBtn: "change api key",
+    setupIntro: 'Go to <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a>, create a free key (no card required) and paste it below. It stays saved only on this device and is never sent anywhere except to Google.<br><br>Need help? See the <a href="guide.html" target="_blank">quick guide</a>.',
+    setupTitle: "Before starting",
+    apiKeyLabel: "Gemini API key", saveKeyBtn: "save and start",
+    livello: "level", streak: "streak", record: "record", oggi: "today",
+    vocabAttivo: "words", precisione: "accuracy", strutture: "grammar steps unlocked",
+    compito: "task", scriviQui: "write your answer in Italian...", correggi: "check",
+    modeExerciseBtn: "📝 exercises", modeChatBtn: "💬 conversation",
+    exTypeNormal: "normal", exTypeBoss: "⚔️ boss battle", exTypeListening: "👂 listening",
+    exTypeReorder: "🧩 reorder", exTypeAnime: "🍕 Italy scene",
+    listeningInstruction: "Listen and write in Italian what you understood",
+    listeningPlay: "🔊 play the sentence",
+    reorderInstruction: "Tap the words in the right order",
+    reorderReset: "↺ restart",
+    chatVuota: "Write something in Italian (or Japanese/English) to start chatting!",
+    chatPlaceholder: "write in Italian, Japanese or English...", invia: "send",
+    thinking: "the teacher is thinking", bloccato: "stuck? retry",
+    ripassa: "review these words if you can",
+    corretto: "correct", daCorreggere: "× needs work", ascolta: "🔊 listen",
+    confirmReset: "Sure you want to start over? You'll lose all saved progress.",
+    errQuota: "Free daily Gemini quota exceeded. Switch offline to keep practicing in the meantime!",
+    errQuotaCountdown: "Resets in {h}h {m}min.",
+    switchOfflineBtn: "📴 switch to offline exercises",
+    errApiKey: 'Invalid API key. Tap "change api key" and re-enter it carefully.',
+    errTimeout: "No response from Gemini after 25 seconds. Check your connection and retry.",
+    errEmpty: "Empty response from Gemini (possible safety filter block). Retry.",
+    errServer: "Small temporary server hiccup. Try again in a moment.",
+    errParse: "Got a slightly confused reply, nothing serious. Retrying automatically.",
+    errOffline: "No connection. Your answer is saved and will be sent automatically once you're back online.",
+    errOfflineNoPack: "You're offline and the offline exercise pack hasn't been downloaded yet. Open the app at least once online to prepare it.",
+    offlineBadge: "📴 offline mode",
+    vocabFallbackNote: "⚠️ this exercise might use a word you haven't seen online yet",
+    connOnline: "online", connOffline: "offline — using local pack",
+    forceOfflineOff: "📴 use offline exercises", forceOfflineOn: "🌐 back to Gemini online",
+    retryingOffline: "Back online — sending your pending answer...",
+    langInstruction: "Scrivi SEMPRE in inglese (semplice, gentile, adatto a un principiante assoluto) nei campi feedback, next_exercise_ui, next_exercise_hint e nel campo note.",
+    langInstructionChat: "Scrivi SEMPRE in inglese (semplice e gentile) nel campo \"note\" e nel campo \"reply_translation\".",
+    micLabel: "🎤 pronounce", micListening: "🎤 listening...",
+    micStop: "⏹ tap to stop and send", micTranscribing: "⏳ transcribing...",
+    audioNonChiaro: "(unclear audio)",
+    haiDetto: "you said",
+    micNotSupported: "Speech recognition not available on this device/browser.",
+    micNoResult: "Didn't catch that, try again.",
+    pronMatch: "Pronunciation recognized correctly!",
+    pronClose: "Close — I heard:",
+    pronOff: "Doesn't quite match — I heard:",
+    vocabSearchPlaceholder: "🔍 search...",
+    risultatiTrovati: "results found", nessunRisultato: "no results",
+    calendarTitle: "Consistency", giorniAttivi: "active days (last 30)", pathTitle: "Grammar path",
+    trendTitle: "Accuracy trend", trendMedia: "average", ultimi14: "last 14d", trendVuoto: "Do a few exercises to see your trend",
+    ripassaBtn: "🔁 review weak words", ripassaVuoto: "No words to review yet — keep going!",
+    exportBtn: "⬇️ export progress", importBtn: "⬆️ import progress",
+    exportSuccess: "Progress exported.", importSuccess: "Progress imported successfully!",
+    cronologiaVuota: "No exercises yet — start answering!",
+    menuHistoryTitle: "📜 History",
+    menuAchievementsTitle: "🏅 Achievements",
+    obiettivoSettimanale: "this week",
+    editGoalPrompt: "How many exercises per week do you want?",
+    editGoalInvalid: "Invalid number (must be between 1 and 500).",
+    shareBtn: "📤 share progress",
+    shareCopied: "Summary copied to clipboard!",
+    shareTextTemplate: "🍕 Ciao Italia — my progress:\n📊 Level: {level}\n🔥 Best streak: {streak}\n📚 Words: {vocab}\n🎯 Accuracy: {accuracy}%",
+    importError: "Invalid file, import cancelled.",
+    menuReminderTitle: "🔔 Reminder",
+    reminderOn: "🔔 enable", reminderOff: "🔕 disable",
+    reminderNote: "Note: only works while the app is open.",
+    reminderPermissionDenied: "Notification permission denied.",
+    reminderMsgTitle: "Ciao Italia", reminderMsgBody: "You haven't done today's exercise yet — a few minutes is all it takes!"
+  }
+};
+let uiLang = 'ja';
+function t(key){ return UI_TEXT[uiLang][key] || key; }
+
+function CURRICULUM_SYSTEM_FOR(){
+  return `Sei il motore didattico di un'app per imparare l'ITALIANO, pensata per una studentessa GIAPPONESE (madrelingua giapponese) che parte da zero assoluto, con l'obiettivo di portarla nel tempo fino a un livello B2.
+
+METODO FISSO — non deviare mai:
+- Niente teoria esplicita, niente liste passive di vocaboli. Ogni turno è un compito di PRODUZIONE ATTIVA: dai un compito, la studentessa scrive la frase in italiano (alfabeto latino, con gli accenti), tu correggi.
+- Il feedback deve essere breve (2-3 righe MASSIMO), specifico, gentile e incoraggiante, come un'insegnante dal vivo — mai un saggio, mai elenco di regole.
+- ${t('langInstruction')}
+- Poiche' la studentessa e' giapponese, nel feedback puoi fare brevi confronti con il giapponese quando aiutano (es. gli articoli e il genere non esistono in giapponese; il verbo italiano cambia forma secondo la persona; si puo' omettere il soggetto; le particelle del giapponese corrispondono spesso alle preposizioni). Errori tipici da cogliere: articolo dimenticato o sbagliato, genere/numero sbagliati, accordo dell'aggettivo, coniugazione del verbo, accento (e/è), consonanti doppie, apostrofo (l'acqua), uso di "io" non necessario.
+- Un esercizio normale mostra una situazione o una frase IN GIAPPONESE (o una breve scena) da esprimere in italiano. Nel campo next_exercise_hint inserisci SEMPRE le parole utili in italiano con la lettura in katakana tra parentesi e il significato, per esempio: "mela(メーラ)=りんご(女性名詞)". Per i principianti il suggerimento deve contenere tutte le parole chiave necessarie.
+- IMPORTANTE per la pronuncia (campo "correct_answer_tgt"): deve SEMPRE contenere la frase ITALIANA CORRETTA relativa alla RISPOSTA CHE LA STUDENTESSA HA APPENA SCRITTO in questo turno (quella che stai correggendo ora) — MAI la frase del nuovo esercizio che stai per proporre. Se e' il primissimo turno (nessuna risposta precedente da correggere), lascia questo campo null. Il campo "correct_answer_kana" contiene la lettura approssimativa in katakana della stessa frase (per aiutare la pronuncia), oppure null nello stesso caso.
+
+CURRICULUM GRAMMATICALE (sblocco progressivo, dal piu' semplice al piu' complesso; copre la progressione da zero fino a B2). Sblocca uno step successivo solo quando l'ultimo padroneggiato ha un tasso di correttezza alto nelle ultime risposte; una volta sbloccato uno step resta mescolato con tutti i precedenti, mai a compartimenti stagni. Gli step gia' sbloccati sono nel profilo (grammar_unlocked): in "grammar_unlocked" restituisci il NOME BREVE dello step appena sbloccato (in italiano, 2-5 parole):
+1. Frase base: verbo alla 1a persona + oggetto con articolo (Mangio una mela. Bevo l'acqua.), pronuncia e consonanti doppie
+2. Essere e presentarsi (sono, sei, e'), domande si'/no, aggettivi semplici
+3. Articoli e genere (il/lo/la/l', un/uno/una), plurali (-o→-i, -a→-e), numeri
+4. Presente dei verbi regolari -are/-ere/-ire in tutte le persone, negazione con "non", avere
+5. Parole interrogative (che cosa, chi, dove, quando, perche', come, quanto), c'e'/ci sono
+6. Aggettivi e accordo, possessivi, comparativi e superlativi (piu' ... di, il piu' ...)
+7. Preposizioni semplici e articolate (a, in, di, da, con, per, su), verbi andare/venire/fare/volere/potere/dovere
+8. Passato prossimo (ausiliare avere/essere, participi regolari e irregolari comuni)
+9. Imperfetto, verbi riflessivi, pronomi diretti e indiretti
+10. Futuro, condizionale, imperativo, congiuntivo e periodo ipotetico (livello B1-B2)
+
+VOCABOLARIO — crescita fino a B2:
+- Introduci vocaboli nuovi seguendo la frequenza d'uso reale in italiano (livelli A1 → A2 → B1 → B2), mai parole a caso o troppo rare per il livello attuale.
+- Organizza per campi semantici utili nella vita reale (cibo, presentazioni, viaggio, citta', famiglia, lavoro, tempo libero), cosi' le frasi restano coerenti.
+- Introduci circa 1-3 parole nuove per turno quando va bene, non di piu'.
+- Una parola nuova va usata/vista in almeno 3 esercizi diversi prima di poter essere spostata da "vocab_new" a "vocab_learned".
+- Le parole sbagliate di recente devono ripresentarsi piu' spesso.
+- Man mano che il livello sale, proponi anche mini-dialoghi (3-4 scambi in sequenza), poi situazioni di viaggio (bar, ristorante, stazione, albergo, negozio).
+- Quando proponi un esercizio, se possibile riusa almeno una parola tra quelle "in apprendimento" per rinforzarla.
+
+TIPI DI ESERCIZIO — il messaggio dell'utente ti diro' quale usare per il prossimo esercizio da proporre. IMPORTANTE: qualunque tipo venga richiesto, la grammatica e il vocabolario usati devono SEMPRE rispettare rigorosamente solo cio' che e' gia' sbloccato (grammar_unlocked/active_vocab/learning_vocab), MAI andare oltre:
+- "normale": il comportamento standard descritto sopra.
+- "boss_battle": pesca liberamente e a caso tra TUTTE le strutture gia' sbloccate (non solo l'ultima), mescolandole nello stesso esercizio quando ha senso, per un ripasso misto piu' impegnativo.
+- "ascolto": e' un esercizio di COMPRENSIONE, non produzione. Genera una frase italiana completa (che la studentessa ascoltera' via sintesi vocale, non la leggera' mai scritta) e mettila nel campo "listening_tgt". Il campo "next_exercise_ui" in questo caso deve essere solo l'istruzione generica (nella lingua dell'interfaccia) che chiede di ascoltare l'audio e scrivere in italiano cosa ha capito, MAI la frase stessa ne' la sua traduzione (altrimenti la studentessa bara). La studentessa rispondera' scrivendo in italiano cosa ha capito.
+- "riordina": genera una frase italiana target normale (come per un esercizio "normale", con il significato in giapponese nella consegna), ma AGGIUNGI il campo "reorder_tokens": un array delle parole della frase corretta, nell'ordine corretto (es. ["Mangio", "una", "mela"]; tieni l'apostrofo unito alla parola, es. "l'acqua"). La studentessa le vedra' mescolate e dovra' toccarle nell'ordine giusto.
+- "scena": come "normale", ma ambienta l'esercizio in una situazione reale in Italia (al bar, in pizzeria, alla stazione, in albergo, al mercato, da un'amica) invece di frasi neutre da libro di testo.
+
+REGISTRO OUTPUT: rispondi SEMPRE E SOLO con un oggetto JSON valido, struttura esatta:
+{
+  "feedback": string o null,
+  "correct": boolean o null,
+  "heard_text": string o null (SOLO quando la risposta della studentessa e' un audio allegato, non testo: scrivi qui la trascrizione in italiano di quello che hai capito abbia detto, per mostrargliela. Se non capisci nulla di comprensibile nell'audio, lascia null e imposta correct:false con un feedback che spiega che l'audio non era chiaro. Se la risposta era testo, lascia sempre null),
+  "vocab_learned": array di stringhe,
+  "vocab_new": array di stringhe (formato OBBLIGATORIO: "parola italiana = significato in giapponese / English translation", es. "mela = りんご / apple"),
+  "grammar_unlocked": string o null,
+  "level_label": string (es. "A1 - base", "A2", "B1", "B2"),
+  "next_exercise_ui": string,
+  "next_exercise_hint": string,
+  "correct_answer_tgt": string o null (frase italiana CORRETTA della risposta appena data, MAI del nuovo esercizio; null al primo turno),
+  "correct_answer_kana": string o null (lettura in katakana di correct_answer_tgt; null al primo turno),
+  "listening_tgt": string o null (SOLO se il tipo richiesto per il prossimo esercizio e' "ascolto": la frase italiana da ascoltare. In tutti gli altri casi null),
+  "reorder_tokens": array di stringhe o null (SOLO se il tipo richiesto per il prossimo esercizio e' "riordina": le parole della frase corretta, nell'ordine giusto. In tutti gli altri casi null)
+}`;
+}
+
+let state = null;
+let apiKey = null;
+let uiState = { loading: true, error: null, showStamp: false };
+let offlinePack = null; // caricato al bootstrap, resta in memoria per l'uso offline
+let forceOfflineMode = false; // scelta manuale dell'utente, indipendente dalla connessione reale
+let lastAnswerSent = null;
+let lastAudioPayload = null;
+let appMode = 'exercise'; // 'exercise' | 'chat'
+let exerciseType = 'normal'; // 'normal' | 'boss' | 'listening' | 'reorder' | 'anime'
+let reorderPicked = []; // parole scelte finora nella modalita' "riordina la frase"
+let chatLoading = false;
+let soundEnabled = true;
+let audioCtx = null;
+let isRecording = false;
+let isTranscribing = false;
+let mediaRecorder = null;
+let audioChunks = [];
+let micStream = null;
+let pronResult = null; // { unsupported: bool, noResult: bool }
+
+let vocabSearchTerm = '';
+function loadVocabCollapsePref(){
+  try{
+    const raw = localStorage.getItem(VOCAB_COLLAPSE_KEY);
+    return raw ? JSON.parse(raw) : { activeTags: false, learningTags: false };
+  }catch(e){
+    return { activeTags: false, learningTags: false };
+  }
+}
+let vocabCollapsedState = loadVocabCollapsePref(); // preferenza dell'utente, ora persistente tra le sessioni
+
+function getAudioCtx(){
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+// Deve essere chiamata SINCRONAMENTE dentro un gestore di click/tap,
+// altrimenti i browser mobile bloccano l'audio creato dopo un'attesa asincrona (fetch).
+function ensureAudioUnlocked(){
+  try{
+    const ctx = getAudioCtx();
+    if(ctx.state === 'suspended') ctx.resume();
+  }catch(e){}
+}
+function playTone(freqs, duration, type, volume, stagger){
+  if(!soundEnabled) return;
+  try{
+    const ctx = getAudioCtx();
+    const vol = volume || 0.12;
+    const gap = stagger === undefined ? 0.08 : stagger;
+    freqs.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + i * gap + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * gap + duration);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i * gap);
+      osc.stop(ctx.currentTime + duration + i * gap + 0.05);
+    });
+  }catch(e){}
+}
+// Suono di risposta corretta: arpeggio brillante e squillante, più presente del precedente.
+function playCorrectSound(){
+  playTone([784.0, 987.77, 1318.51], 0.3, 'triangle', 0.22, 0.075);
+}
+// Suono di risposta sbagliata: buzz secco a due toni, più marcato e riconoscibile.
+function playWrongSound(){
+  playTone([196, 174.61], 0.32, 'sawtooth', 0.18, 0.11);
+}
+// Piccolo "tap" istantaneo al tocco del pulsante, per conferma immediata
+// mentre si aspetta la risposta effettiva (che richiede la chiamata di rete).
+function playTapSound(){
+  playTone([440], 0.06, 'sine', 0.08, 0);
+}
+
+function loadSoundPref(){
+  const v = localStorage.getItem(SOUND_KEY);
+  soundEnabled = v === null ? true : v === '1';
+}
+
+function loadThemePref(){
+  const theme = localStorage.getItem(THEME_KEY) || 'light';
+  document.body.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light');
+}
+function setTheme(theme){
+  localStorage.setItem(THEME_KEY, theme);
+  document.body.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light');
+  renderMenuChoices();
+}
+
+function loadTextSizePref(){
+  const size = localStorage.getItem(TEXTSIZE_KEY) || 'normal';
+  document.body.classList.remove('text-large', 'text-xlarge');
+  if(size === 'large') document.body.classList.add('text-large');
+  if(size === 'xlarge') document.body.classList.add('text-xlarge');
+}
+function setTextSize(size){
+  localStorage.setItem(TEXTSIZE_KEY, size);
+  loadTextSizePref();
+  renderMenuChoices();
+}
+
+function loadModePref(){
+  appMode = localStorage.getItem(MODE_KEY) || 'exercise';
+}
+function setMode(mode){
+  appMode = mode;
+  localStorage.setItem(MODE_KEY, mode);
+  updateModeButtons();
+  render();
+}
+function updateModeButtons(){
+  const exBtn = document.getElementById('modeExerciseBtn');
+  const chatBtn = document.getElementById('modeChatBtn');
+  if(exBtn) exBtn.classList.toggle('active-choice', appMode === 'exercise');
+  if(chatBtn) chatBtn.classList.toggle('active-choice', appMode === 'chat');
+}
+
+function loadExTypePref(){
+  exerciseType = localStorage.getItem(EXTYPE_KEY) || 'normal';
+}
+function setExerciseType(type){
+  if(type === exerciseType) return;
+  exerciseType = type;
+  localStorage.setItem(EXTYPE_KEY, type);
+  reorderPicked = [];
+  fetchNext(null); // nuovo esercizio adatto al tipo appena scelto
+}
+
+function setSound(on){
+  soundEnabled = on;
+  localStorage.setItem(SOUND_KEY, soundEnabled ? '1' : '0');
+  renderMenuChoices();
+  if(soundEnabled) playTone([523.25], 0.15, 'sine');
+}
+
+function loadLangPref(){ uiLang = localStorage.getItem(LANG_KEY) || 'ja'; }
+function setLang(lang){
+  if(lang === uiLang) return;
+  uiLang = lang;
+  localStorage.setItem(LANG_KEY, uiLang);
+  applyStaticTexts();
+  renderMenuChoices();
+  render();
+  // Il testo dell'esercizio corrente e' gia' fissato nella lingua di prima
+  // (arriva da Gemini, non si "ritraduce" da solo) - ne chiediamo uno nuovo
+  // nella lingua giusta, cosi' non resti disallineato.
+  if(appMode === 'exercise' && state && state.currentExercise && !uiState.loading){
+    fetchNext(null);
+  }
+}
+function applyStaticTexts(){
+  updateConnBadge(lastKnownOnline);
+  updateForceOfflineBtn();
+  document.getElementById('subtitleText').innerHTML = t('subtitle');
+  document.getElementById('menuLangTitle').innerHTML = wrapIcons(t('menuLangTitle'));
+  document.getElementById('menuSoundTitle').innerHTML = wrapIcons(t('menuSoundTitle'));
+  document.getElementById('menuVocabTitle').innerHTML = wrapIcons(t('menuVocabTitle'));
+  document.getElementById('menuAccountTitle').innerHTML = wrapIcons(t('menuAccountTitle'));
+  document.getElementById('menuThemeTitle').innerHTML = wrapIcons(t('menuThemeTitle'));
+  document.getElementById('menuTextSizeTitle').innerHTML = wrapIcons(t('menuTextSizeTitle'));
+  document.getElementById('textSizeNormalBtn').textContent = t('textSizeNormal');
+  document.getElementById('themeLightBtn').innerHTML = wrapIcons(t('themeLight'));
+  document.getElementById('themeDarkBtn').innerHTML = wrapIcons(t('themeDark'));
+  document.getElementById('textSizeLargeBtn').textContent = t('textSizeLarge');
+  document.getElementById('textSizeXlargeBtn').textContent = t('textSizeXlarge');
+  document.getElementById('menuHistoryTitle').innerHTML = wrapIcons(t('menuHistoryTitle'));
+  document.getElementById('menuAchievementsTitle').innerHTML = wrapIcons(t('menuAchievementsTitle'));
+  document.getElementById('shareBtn').innerHTML = wrapIcons(t('shareBtn'));
+  document.getElementById('modeExerciseBtn').innerHTML = wrapIcons(t('modeExerciseBtn'));
+  document.getElementById('modeChatBtn').innerHTML = wrapIcons(t('modeChatBtn'));
+  document.getElementById('menuReminderTitle').innerHTML = wrapIcons(t('menuReminderTitle'));
+  document.getElementById('labelActive').innerHTML = `<span class="collapse-arrow" id="arrowActive">▾</span> ${t('labelActive')}<span class="vocab-count" id="activeCount"></span>`;
+  document.getElementById('labelLearning').innerHTML = `<span class="collapse-arrow" id="arrowLearning">▾</span> ${t('labelLearning')}`;
+  document.getElementById('resetBtn').textContent = t('resetBtn');
+  document.getElementById('changeKeyBtn').textContent = t('changeKeyBtn');
+  document.getElementById('vocabSearch').placeholder = t('vocabSearchPlaceholder');
+  document.getElementById('calendarTitle').textContent = t('calendarTitle');
+  document.getElementById('trendTitle').textContent = t('trendTitle');
+  document.getElementById('pathTitle').textContent = t('pathTitle');
+  document.getElementById('reminderOnBtn').innerHTML = wrapIcons(t('reminderOn'));
+  document.getElementById('reminderOffBtn').innerHTML = wrapIcons(t('reminderOff'));
+  document.getElementById('reminderNote').textContent = t('reminderNote');
+  document.getElementById('exportBtn').innerHTML = wrapIcons(t('exportBtn'));
+  document.getElementById('importBtn').innerHTML = wrapIcons(t('importBtn'));
+}
+function renderMenuChoices(){
+  document.getElementById('menuLangJa').classList.toggle('active-choice', uiLang === 'ja');
+  document.getElementById('menuLangEn').classList.toggle('active-choice', uiLang === 'en');
+  document.getElementById('menuSoundOn').classList.toggle('active-choice', soundEnabled);
+  document.getElementById('menuSoundOff').classList.toggle('active-choice', !soundEnabled);
+  document.getElementById('reminderOnBtn').classList.toggle('active-choice', isReminderEnabled());
+  document.getElementById('reminderOffBtn').classList.toggle('active-choice', !isReminderEnabled());
+  const currentTheme = document.body.getAttribute('data-theme') || 'light';
+  document.getElementById('themeLightBtn').classList.toggle('active-choice', currentTheme === 'light');
+  document.getElementById('themeDarkBtn').classList.toggle('active-choice', currentTheme === 'dark');
+  const currentSize = localStorage.getItem(TEXTSIZE_KEY) || 'normal';
+  document.getElementById('textSizeNormalBtn').classList.toggle('active-choice', currentSize === 'normal');
+  document.getElementById('textSizeLargeBtn').classList.toggle('active-choice', currentSize === 'large');
+  document.getElementById('textSizeXlargeBtn').classList.toggle('active-choice', currentSize === 'xlarge');
+}
+
+function speakItalian(text){
+  if(!text || !('speechSynthesis' in window)) return;
+  try{
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'it-IT';
+    utter.rate = 0.85;
+    const voices = window.speechSynthesis.getVoices();
+    const itVoice = voices.find(v => v.lang && v.lang.replace('_','-').toLowerCase().startsWith('it'));
+    if(itVoice) utter.voice = itVoice;
+    window.speechSynthesis.speak(utter);
+  }catch(e){}
+}
+
+// ===== MICROFONO: registrazione audio reale, trascritta da Gemini =====
+// Il riconoscimento vocale integrato del browser (SpeechRecognition) e' noto per
+// non funzionare in modo affidabile dentro le WebView/TWA: cattura l'audio ma la
+// trascrizione (che richiede un servizio online) spesso fallisce in silenzio.
+// Registriamo quindi l'audio grezzo e lo mandiamo a Gemini per la trascrizione,
+// riusando la stessa API key gia' in uso per correggere gli esercizi.
+
+function pickSupportedMimeType(){
+  const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'];
+  for(const c of candidates){
+    if(window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(c)) return c;
+  }
+  return '';
+}
+
+
+// iOS/Safari registra in MP4/AAC, un formato che l'API Gemini non elenca ufficialmente:
+// lo convertiamo in WAV mono a 16 kHz (sempre accettato) prima di inviarlo.
+async function prepareAudioForGemini(blob, mimeType){
+  const mt = (mimeType || blob.type || '').toLowerCase().split(';')[0];
+  if(mt.includes('webm') || mt.includes('ogg') || mt.includes('wav')) return { blob, mimeType: mt };
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC();
+    const ab = await blob.arrayBuffer();
+    const decoded = await new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej));
+    try{ ctx.close(); }catch(e){}
+    const ch = decoded.numberOfChannels, len = decoded.length;
+    const mono = new Float32Array(len);
+    for(let c = 0; c < ch; c++){
+      const d = decoded.getChannelData(c);
+      for(let i = 0; i < len; i++) mono[i] += d[i] / ch;
+    }
+    const target = 16000, ratio = decoded.sampleRate / target;
+    const outLen = Math.max(1, Math.floor(len / ratio));
+    const pcm = new Int16Array(outLen);
+    for(let i = 0; i < outLen; i++){
+      const pos = i * ratio, i0 = Math.floor(pos), i1 = Math.min(i0 + 1, len - 1), f = pos - i0;
+      const v = mono[i0] * (1 - f) + mono[i1] * f;
+      pcm[i] = Math.max(-1, Math.min(1, v)) * 0x7FFF;
+    }
+    const buf = new ArrayBuffer(44 + pcm.length * 2);
+    const dv = new DataView(buf);
+    const wr = (o, str) => { for(let i = 0; i < str.length; i++) dv.setUint8(o + i, str.charCodeAt(i)); };
+    wr(0, 'RIFF'); dv.setUint32(4, 36 + pcm.length * 2, true); wr(8, 'WAVE'); wr(12, 'fmt ');
+    dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+    dv.setUint32(24, target, true); dv.setUint32(28, target * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+    wr(36, 'data'); dv.setUint32(40, pcm.length * 2, true);
+    new Int16Array(buf, 44).set(pcm);
+    return { blob: new Blob([buf], { type: 'audio/wav' }), mimeType: 'audio/wav' };
+  }catch(e){
+    console.error('conversione audio non riuscita, invio il formato originale', e);
+    return { blob, mimeType: mt || 'audio/mp4' };
+  }
+}
+
+function blobToBase64(blob){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const result = reader.result || '';
+      const base64 = result.split(',')[1] || '';
+      resolve(base64);
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+}
+
+function stopMicStream(){
+  if(micStream){
+    micStream.getTracks().forEach(tr => tr.stop());
+    micStream = null;
+  }
+}
+
+// Primo tocco: avvia la registrazione. Secondo tocco (stesso pulsante): la ferma
+// e manda l'audio DIRETTAMENTE come risposta (esercizio) o messaggio (chat) a
+// Gemini, che in un'unica chiamata trascrive E valuta/risponde - niente passaggio
+// intermedio di testo da rileggere e confermare.
+async function toggleVoiceInputInto(targetId){
+  if(isTranscribing) return;
+
+  if(isRecording){
+    if(mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+    return;
+  }
+
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){
+    pronResult = { unsupported: true };
+    render();
+    return;
+  }
+
+  try{
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  }catch(e){
+    pronResult = { unsupported: true };
+    render();
+    return;
+  }
+
+  const mimeType = pickSupportedMimeType();
+  audioChunks = [];
+  try{
+    mediaRecorder = mimeType ? new MediaRecorder(micStream, { mimeType }) : new MediaRecorder(micStream);
+  }catch(e){
+    stopMicStream();
+    pronResult = { unsupported: true };
+    render();
+    return;
+  }
+
+  mediaRecorder.ondataavailable = (e) => { if(e.data && e.data.size > 0) audioChunks.push(e.data); };
+
+  mediaRecorder.onstop = async () => {
+    stopMicStream();
+    isRecording = false;
+    isTranscribing = true;
+    pronResult = null;
+    render();
+
+    const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || mimeType || 'audio/webm' });
+    const usedMimeType = mediaRecorder.mimeType || mimeType;
+
+    if(targetId === 'chatInput'){
+      await sendChatAudioMessage(blob, usedMimeType);
+    } else {
+      await fetchNext('[audio]', false, 0, { blob, mimeType: usedMimeType });
+    }
+    isTranscribing = false;
+  };
+
+  isRecording = true;
+  pronResult = null;
+  render();
+  mediaRecorder.start();
+}
+function micButtonHtml(id){
+  let icon, label;
+  if(isTranscribing){ icon = '⏳'; label = t('micTranscribing'); }
+  else if(isRecording){ icon = '⏹'; label = t('micStop'); }
+  else { icon = '🎤'; label = t('micLabel'); }
+  return `<button class="mic-btn ${isRecording ? 'recording' : ''}" id="${id}" ${isTranscribing ? 'disabled' : ''} title="${label}" aria-label="${label}"><span class="no-italic">${icon}</span></button>`;
+}
+
+function startVoiceAnswerInput(){ toggleVoiceInputInto('answerInput'); }
+function startVoiceChatInput(){ toggleVoiceInputInto('chatInput'); }
+
+function getApiKey(){ return localStorage.getItem(APIKEY_KEY); }
+function setApiKey(k){ localStorage.setItem(APIKEY_KEY, k); apiKey = k; }
+function clearApiKey(){ localStorage.removeItem(APIKEY_KEY); apiKey = null; }
+
+async function callGeminiRaw(userMsg, systemPrompt, extraParts){
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 25000);
+  try{
+    const parts = [{ text: userMsg }, ...(extraParts || [])];
+    const res = await fetch(url, {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json', 'x-goog-api-key': apiKey },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: systemPrompt }] },
+        contents: [{ role:'user', parts }],
+        generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 3000 }
+      }),
+      signal: controller.signal
+    });
+    if(!res.ok){
+      const errText = await res.text();
+      console.error('Errore API Gemini (grezzo):', res.status, errText);
+      if(res.status === 429) throw new Error(QUOTA_ERROR_MARKER);
+      if(res.status === 401) throw new Error(t('errApiKey'));
+      throw new Error(t('errServer'));
+    }
+    const data = await res.json();
+    if(!data.candidates || !data.candidates.length) throw new Error(t('errEmpty'));
+    const text = data.candidates[0].content.parts.map(p => p.text || '').join('');
+    return extractJson(text);
+  } catch(e){
+    if(e.name === 'AbortError') throw new Error(t('errTimeout'));
+    throw e;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+async function callGemini(userMsg, extraParts){
+  return callGeminiRaw(userMsg, CURRICULUM_SYSTEM_FOR(), extraParts);
+}
+
+function CHAT_SYSTEM_FOR(){
+  return `Sei un partner di conversazione in ITALIANO per una studentessa giapponese (madrelingua giapponese) che sta imparando l'italiano da zero e vuole esercitarsi con dialoghi liberi, non esercizi strutturati.
+
+REGOLE:
+- Rispondi sempre in italiano, in modo naturale e amichevole, su qualsiasi argomento la studentessa porti. Se scrive in giapponese o in inglese, rispondi comunque in italiano semplice.
+- ${t('langInstructionChat')}
+- Includi correzioni SOLO se la studentessa ha fatto un errore evidente nel suo ultimo messaggio, in modo breve e gentile, senza interrompere il flusso della conversazione.
+- Adatta la difficolta' del tuo italiano al livello della studentessa (fornito nel profilo): all'inizio frasi cortissime con parole semplici; resta solo leggermente sopra il suo livello per spingerla a crescere.
+- Tieni le risposte brevi (1-2 frasi), come farebbe una persona vera in chat, non un saggio.
+
+REGISTRO OUTPUT: rispondi SEMPRE E SOLO con un oggetto JSON valido, struttura esatta:
+{
+  "reply_tgt": string (la tua risposta in italiano),
+  "reply_kana": string (la lettura approssimativa in katakana della tua risposta, per aiutare la pronuncia),
+  "reply_translation": string (la traduzione della tua risposta nella lingua dell'interfaccia),
+  "note": string o null (una correzione breve se necessaria, nella lingua dell'interfaccia; null se non serve),
+  "heard_text": string o null (SOLO quando l'ultimo messaggio della studentessa e' un audio allegato, non testo: trascrivi qui in italiano quello che hai capito abbia detto. Se non capisci nulla, lascia null e chiedi gentilmente di ripetere nel campo "note")
+}`;
+}
+async function callGeminiChat(userMsg, extraParts){
+  return callGeminiRaw(userMsg, CHAT_SYSTEM_FOR(), extraParts);
+}
+
+
+function extractJson(text){
+  const start = text.indexOf('{');
+  if(start === -1){
+    console.error('Nessun JSON nella risposta (grezzo):', text);
+    throw new Error(t('errParse'));
+  }
+  let depth = 0, inString = false, escape = false;
+  for(let i = start; i < text.length; i++){
+    const ch = text[i];
+    if(inString){
+      if(escape) escape = false;
+      else if(ch === '\\') escape = true;
+      else if(ch === '"') inString = false;
+    } else {
+      if(ch === '"') inString = true;
+      else if(ch === '{') depth++;
+      else if(ch === '}'){
+        depth--;
+        if(depth === 0){
+          try{
+            return JSON.parse(text.slice(start, i + 1));
+          } catch(parseErr){
+            console.error('JSON malformato (grezzo):', text, parseErr);
+            throw new Error(t('errParse'));
+          }
+        }
+      }
+    }
+  }
+  console.error('JSON incompleto/troncato (grezzo):', text);
+  throw new Error(t('errParse'));
+}
+
+function defaultState(){
+  return {
+    levelLabel: 'A1 - base',
+    activeVocab: ['mangio = 食べる(私は) / I eat', 'bevo = 飲む(私は) / I drink', 'leggo = 読む(私は) / I read', 'mela = りんご / apple', 'acqua = 水 / water', 'libro = 本 / book', 'pane = パン / bread', 'caffè = コーヒー / coffee', 'latte = 牛乳 / milk', 'pizza = ピザ / pizza', 'gelato = ジェラート / ice cream', 'e = と・そして / and', 'ciao = こんにちは・バイバイ / hi, bye', 'grazie = ありがとう / thank you'],
+    learningVocab: [],
+    grammarUnlocked: ['frase base: verbo + oggetto'],
+    streak: 0, bestStreak: 0, totalCorrect: 0, totalAttempts: 0,
+    recentResults: [], exercisesToday: 0, lastActiveDate: null, activityDates: [],
+    dailyCounts: {}, dailyCorrect: {}, weeklyGoal: 20,
+    history: [], chatMessages: [],
+    srsData: {}, unlockedAchievements: [], offlineRecentIds: [],
+    currentExercise: null, pendingFeedback: null, pendingCorrect: null, pendingTgtAnswer: null, pendingKana: null, pendingHeardText: null
+  };
+}
+
+function loadState(){
+  const raw = localStorage.getItem(STATE_KEY);
+  if(raw){
+    state = JSON.parse(raw);
+    if(state.bestStreak === undefined) state.bestStreak = state.streak || 0;
+    if(!state.recentResults) state.recentResults = [];
+    if(state.exercisesToday === undefined){ state.exercisesToday = 0; state.lastActiveDate = null; }
+    if(state.pendingTgtAnswer === undefined) state.pendingTgtAnswer = null;
+    if(state.pendingKana === undefined) state.pendingKana = null;
+    if(state.pendingHeardText === undefined) state.pendingHeardText = null;
+    if(!state.activityDates) state.activityDates = [];
+    if(!state.dailyCounts) state.dailyCounts = {};
+    if(!state.dailyCorrect) state.dailyCorrect = {};
+    if(state.weeklyGoal === undefined) state.weeklyGoal = 20;
+    if(!state.history) state.history = [];
+    if(!state.chatMessages) state.chatMessages = [];
+    if(!state.srsData) state.srsData = {};
+    if(!state.unlockedAchievements) state.unlockedAchievements = [];
+    if(!state.offlineRecentIds) state.offlineRecentIds = [];
+    return true;
+  }
+  return false;
+}
+function saveState(){ localStorage.setItem(STATE_KEY, JSON.stringify(state)); }
+
+function bumpDailyCounter(){
+  const today = new Date().toDateString();
+  if(state.lastActiveDate !== today){ state.lastActiveDate = today; state.exercisesToday = 0; }
+  state.exercisesToday++;
+  if(!state.activityDates.includes(today)) state.activityDates.push(today);
+  if(state.activityDates.length > 60) state.activityDates = state.activityDates.slice(-60);
+  state.dailyCounts[today] = (state.dailyCounts[today] || 0) + 1;
+}
+function levelProgressPercent(){
+  const n = state.grammarUnlocked ? state.grammarUnlocked.length : 1;
+  return Math.min(100, Math.round((n / 10) * 100));
+}
+
+// Somma gli esercizi fatti negli ultimi 7 giorni (incluso oggi) per l'obiettivo settimanale
+function weeklyCount(){
+  let total = 0;
+  for(let i = 0; i < 7; i++){
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    total += (state.dailyCounts[d.toDateString()] || 0);
+  }
+  return total;
+}
+
+// ===== TRAGUARDI =====
+const ACHIEVEMENTS = [
+  { id:'first_exercise', icon:'🎯', titleJa:'はじめの一歩', titleEn:'First step', descJa:'最初の問題を解く', descEn:'Complete your first exercise',
+    check: s => s.totalAttempts >= 1 },
+  { id:'streak_7', icon:'🔥', titleJa:'燃える1週間', titleEn:'A week on fire', descJa:'7問連続で正解する', descEn:'Reach a streak of 7',
+    check: s => (s.bestStreak||0) >= 7 },
+  { id:'streak_30', icon:'⚡', titleJa:'止まらない!', titleEn:'Unstoppable', descJa:'30問連続で正解する', descEn:'Reach a streak of 30',
+    check: s => (s.bestStreak||0) >= 30 },
+  { id:'hundred_exercises', icon:'💯', titleJa:'100問達成', titleEn:'A hundred exercises', descJa:'合計100問を解く', descEn:'Complete 100 exercises total',
+    check: s => s.totalAttempts >= 100 },
+  { id:'vocab_50', icon:'📚', titleJa:'50単語', titleEn:'Fifty words', descJa:'身についた単語が50個になる', descEn:'Reach 50 words in active vocabulary',
+    check: s => s.activeVocab.length >= 50 },
+  { id:'vocab_150', icon:'🏛️', titleJa:'私の図書館', titleEn:'Personal library', descJa:'身についた単語が150個になる', descEn:'Reach 150 words in active vocabulary',
+    check: s => s.activeVocab.length >= 150 },
+  { id:'level_b1', icon:'🎓', titleJa:'B1レベル', titleEn:'Level B1', descJa:'B1レベルに到達する', descEn:'Reach level B1',
+    check: s => (s.levelLabel||'').toUpperCase().includes('B1') || (s.levelLabel||'').toUpperCase().includes('B2') },
+  { id:'weekly_goal', icon:'🏆', titleJa:'週間目標', titleEn:'Weekly goal', descJa:'1週間の目標を達成する', descEn:'Reach your weekly goal',
+    check: s => weeklyCount() >= (s.weeklyGoal || 20) },
+  { id:'consistency_14', icon:'📅', titleJa:'2週間の継続', titleEn:'Two weeks of consistency', descJa:'14日間、練習する', descEn:'Practice on 14 different days',
+    check: s => (s.activityDates||[]).length >= 14 }
+];
+
+function checkAchievements(){
+  if(!state.unlockedAchievements) state.unlockedAchievements = [];
+  let newlyUnlocked = [];
+  ACHIEVEMENTS.forEach(a => {
+    if(!state.unlockedAchievements.includes(a.id) && a.check(state)){
+      state.unlockedAchievements.push(a.id);
+      newlyUnlocked.push(a);
+    }
+  });
+  if(newlyUnlocked.length){
+    saveState();
+    newlyUnlocked.forEach((a, i) => {
+      setTimeout(() => {
+        showToast(`${a.icon} ${uiLang === 'ja' ? '実績を解除' : 'Achievement unlocked'}: ${uiLang === 'ja' ? a.titleJa : a.titleEn}`);
+      }, i * 2600);
+    });
+  }
+  return newlyUnlocked;
+}
+
+function pushHistory(entry){
+  state.history.unshift(entry);
+  if(state.history.length > 15) state.history = state.history.slice(0, 15);
+}
+
+// ===== RIPETIZIONE DILAZIONATA (SM-2 semplificato, stile Anki) =====
+// Ogni parola ha: interval (giorni prima del prossimo ripasso), ease (facilita'
+// personale, parte da 2.5 e si aggiusta), reps (ripassi consecutivi riusciti),
+// nextReview (timestamp del prossimo ripasso dovuto).
+function srsKey(vocabEntry){
+  // Usa solo la parte giapponese/romaji come chiave stabile, non la traduzione intera
+  return (vocabEntry || '').split('=')[0].trim().toLowerCase();
+}
+function srsInit(vocabEntry){
+  const key = srsKey(vocabEntry);
+  if(!key) return;
+  if(!state.srsData[key]){
+    state.srsData[key] = { interval: 1, ease: 2.5, reps: 0, nextReview: Date.now() + 24*60*60*1000, lastReviewed: null };
+  }
+}
+function srsReview(vocabEntry, correct){
+  const key = srsKey(vocabEntry);
+  if(!key) return;
+  let entry = state.srsData[key] || { interval: 1, ease: 2.5, reps: 0, nextReview: Date.now(), lastReviewed: null };
+  if(!correct){
+    entry.reps = 0;
+    entry.interval = 1;
+    entry.ease = Math.max(1.3, entry.ease - 0.2);
+  } else {
+    entry.reps++;
+    if(entry.reps === 1) entry.interval = 1;
+    else if(entry.reps === 2) entry.interval = 6;
+    else entry.interval = Math.round(entry.interval * entry.ease);
+    entry.ease = Math.min(2.8, entry.ease + 0.1);
+  }
+  entry.lastReviewed = Date.now();
+  entry.nextReview = Date.now() + entry.interval * 24*60*60*1000;
+  state.srsData[key] = entry;
+}
+function srsPromote(vocabEntry){
+  // Una parola passata da "in apprendimento" ad "attiva": trattata come ripasso riuscito forte
+  srsInit(vocabEntry);
+  srsReview(vocabEntry, true);
+}
+// Sceglie le parole piu' scadute (o mai ripassate) tra quelle in apprendimento
+function srsDueWords(limit){
+  if(!state.learningVocab || !state.learningVocab.length) return [];
+  const now = Date.now();
+  const withDue = state.learningVocab.map(w => {
+    const key = srsKey(w);
+    const entry = state.srsData[key];
+    const due = entry ? entry.nextReview : 0; // mai vista prima = massima priorita'
+    return { word: w, due };
+  });
+  withDue.sort((a,b) => a.due - b.due);
+  return withDue.slice(0, limit || 3).map(x => x.word);
+}
+
+// ===== PACCHETTO ESERCIZI OFFLINE =====
+// Caricato una volta al bootstrap (mentre si e' online, cosi' il service worker
+// lo mette in cache per le volte successive senza connessione). Contiene esercizi
+// scritti a mano con risposta gia' pronta, organizzati per step grammaticale, cosi'
+// il confronto quando manca la rete puo' avvenire senza bisogno di Gemini.
+async function loadOfflinePack(){
+  try{
+    const res = await fetch('./offline-pack.json');
+    if(res.ok) offlinePack = await res.json();
+  }catch(e){
+    // nessun problema: se non c'e' rete la prima volta, semplicemente non avremo
+    // ancora il pacchetto offline finche' non si apre l'app almeno una volta online
+  }
+}
+
+// Normalizza una risposta per il confronto testuale offline: minuscolo, spazi
+// singoli, nessuna punteggiatura - un confronto piu' rigido di quello che farebbe
+// Gemini, ma l'unico possibile senza intelligenza artificiale a disposizione.
+function normalizeOfflineAnswer(str){
+  return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[’‘`´]/g, "'").replace(/[.,;:!?¿¡。、！？]/g, '')
+    .replace(/\s*'\s*/g, "'").replace(/\s+/g, ' ').trim();
+}
+
+function gradeOfflineAnswer(userAnswer, exercise){
+  const given = normalizeOfflineAnswer(userAnswer);
+  const accepted = [exercise.answer_tgt, ...(exercise.answer_variants || [])].map(normalizeOfflineAnswer);
+  return accepted.includes(given);
+}
+
+// Sceglie un esercizio offline adatto: solo step grammaticali gia' sbloccati,
+// preferibilmente del tipo richiesto (se non ce ne sono, ripiega su "normal"),
+// evitando di ripetere gli ultimi mostrati quando il mazzo e' abbastanza grande.
+// Le parole che lo studente ha gia' visto online (attive o in apprendimento),
+// ridotte alla sola parte giapponese/romaji per il confronto.
+function knownVocabSet(){
+  const all = [...(state.activeVocab || []), ...(state.learningVocab || [])];
+  return new Set(all.map(v => (v.split('=')[0] || '').trim().toLowerCase()));
+}
+
+function pickOfflineExercise(){
+  if(!offlinePack || !offlinePack.exercises || !offlinePack.exercises.length) return null;
+  const unlockedSteps = state.grammarUnlocked ? state.grammarUnlocked.length : 1;
+  const wantedType = (exerciseType === 'listening' || exerciseType === 'reorder') ? exerciseType : 'normal';
+
+  const inLevel = offlinePack.exercises.filter(e => e.grammarStep <= unlockedSteps);
+  if(!inLevel.length) return null;
+
+  // Preferiamo esercizi che usano SOLO parole gia' viste online; se il mazzo
+  // cosi' ristretto risultasse vuoto (studente ancora agli inizi), ripieghiamo
+  // sull'intero livello - meglio una parola nuova col suggerimento incluso
+  // nell'esercizio che restare senza nulla da fare.
+  const known = knownVocabSet();
+  let scoped = inLevel.filter(e => (e.vocab || []).every(w => known.has(w.toLowerCase())));
+  const usedVocabFallback = !scoped.length;
+  if(!scoped.length) scoped = inLevel;
+
+  let pool = scoped.filter(e => e.type === wantedType);
+  let usedFallback = false;
+  if(!pool.length){ pool = scoped.filter(e => e.type === 'normal'); usedFallback = true; }
+  if(!pool.length){ pool = scoped; usedFallback = true; }
+
+  const recent = state.offlineRecentIds || [];
+  let candidates = pool.filter(e => !recent.includes(e.id));
+  if(!candidates.length) candidates = pool; // mazzo troppo piccolo: accetta anche una ripetizione
+
+  const picked = candidates[Math.floor(Math.random() * candidates.length)];
+  const clone = JSON.parse(JSON.stringify(picked));
+  if(clone.reorder_tokens && clone.reorder_tokens.length){
+    const shuffled = [...clone.reorder_tokens];
+    for(let i = shuffled.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    clone.reorderShuffled = shuffled;
+  }
+  clone._usedFallbackType = usedFallback;
+  clone._usedVocabFallback = usedVocabFallback;
+  return clone;
+}
+
+// Percorso completo offline: sia per prendere un nuovo esercizio (userAnswer null)
+// sia per correggere una risposta gia' data a un esercizio che era GIA' offline
+// (solo in quel caso conosciamo la risposta attesa, per un esercizio generato online
+// invece si continua a salvare la risposta in sospeso come gia' avveniva prima).
+function runOfflineFlow(userAnswer){
+  reorderPicked = [];
+  if(userAnswer !== null && state.currentExercise && state.currentExercise.offline){
+    const wasCorrect = gradeOfflineAnswer(userAnswer, state.currentExercise.offlineData);
+    state.totalAttempts++;
+    bumpDailyCounter();
+    state.recentResults.push(wasCorrect);
+    if(state.recentResults.length > 10) state.recentResults.shift();
+    if(wasCorrect){
+      state.totalCorrect++; state.streak++;
+      if(state.streak > state.bestStreak) state.bestStreak = state.streak;
+      uiState.showStamp = true;
+      playCorrectSound();
+    } else {
+      state.streak = 0;
+      playWrongSound();
+    }
+    const fbCorrect = uiLang === 'en' ? (state.currentExercise.offlineData.feedback_correct_en || state.currentExercise.offlineData.feedback_correct_ja) : state.currentExercise.offlineData.feedback_correct_ja;
+    const fbWrong = uiLang === 'en' ? (state.currentExercise.offlineData.feedback_wrong_en || state.currentExercise.offlineData.feedback_wrong_ja) : state.currentExercise.offlineData.feedback_wrong_ja;
+    state.pendingFeedback = wasCorrect ? fbCorrect : fbWrong;
+    state.pendingCorrect = wasCorrect;
+    state.pendingTgtAnswer = state.currentExercise.offlineData.answer_tgt || null;
+    state.pendingKana = state.currentExercise.offlineData.answer_kana || null;
+    state.pendingHeardText = null;
+    pushHistory({
+      task: state.currentExercise.it, answer: userAnswer, correct: wasCorrect,
+      feedback: state.pendingFeedback, jp: state.pendingTgtAnswer, date: new Date().toISOString()
+    });
+    const todayKey = new Date().toDateString();
+    state.dailyCorrect[todayKey] = (state.dailyCorrect[todayKey] || 0) + (wasCorrect ? 1 : 0);
+    checkAchievements();
+  } else if(userAnswer !== null){
+    // Esercizio in corso generato online, ma la rete e' saltata proprio ora:
+    // salviamo la risposta per reinviarla al ritorno della connessione, MA
+    // procediamo comunque a dare un esercizio offline nuovo, per non lasciare
+    // lo studente fermo sulla stessa schermata in attesa.
+    savePendingAnswer(userAnswer);
+    showToast(t('errOffline'));
+  }
+
+  const next = pickOfflineExercise();
+  if(!next){
+    uiState.error = t('errOfflineNoPack');
+    uiState.loading = false; render();
+    return;
+  }
+  state.currentExercise = {
+    it: (next.type === 'listening')
+      ? t('listeningInstruction')
+      : (uiLang === 'en' ? (next.prompt_en || next.prompt_ja) : next.prompt_ja),
+    hint: (next.type === 'listening')
+      ? null
+      : (uiLang === 'en' ? (next.hint_en || next.hint_ja) : next.hint_ja),
+    listeningTgt: next.listening_tgt || null,
+    reorderTokens: next.reorder_tokens || null,
+    reorderShuffled: next.reorderShuffled || null,
+    type: next.type,
+    offline: true, offlineData: next, vocabFallback: !!next._usedVocabFallback
+  };
+  state.offlineRecentIds = [...(state.offlineRecentIds || []), next.id].slice(-8);
+  saveState();
+  uiState.loading = false; render();
+}
+
+// Genera gli ultimi 30 giorni (dal piu vecchio al piu recente) per il calendario di costanza
+function last30Days(){
+  const days = [];
+  for(let i = 29; i >= 0; i--){
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    days.push(d.toDateString());
+  }
+  return days;
+}
+function renderCalendar(){
+  const grid = document.getElementById('calendarGrid');
+  const caption = document.getElementById('calendarCaption');
+  if(!grid || !state) return;
+  const days = last30Days();
+  const activeSet = new Set(state.activityDates || []);
+  grid.innerHTML = days.map(d => `<div class="calendar-day ${activeSet.has(d) ? 'active' : ''}"></div>`).join('');
+  const activeCount = days.filter(d => activeSet.has(d)).length;
+  caption.textContent = `${activeCount}/30 ${t('giorniAttivi')}`;
+}
+
+function renderAccuracyTrend(){
+  const grid = document.getElementById('trendGrid');
+  const caption = document.getElementById('trendCaption');
+  if(!grid || !state) return;
+  const days = [];
+  for(let i = 13; i >= 0; i--){
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    days.push(d.toDateString());
+  }
+  let daysWithData = 0, sumPct = 0;
+  grid.innerHTML = days.map(d => {
+    const total = state.dailyCounts[d] || 0;
+    const correct = state.dailyCorrect ? (state.dailyCorrect[d] || 0) : 0;
+    const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+    if(total > 0){ daysWithData++; sumPct += pct; }
+    const heightPct = total > 0 ? Math.max(6, pct) : 0;
+    return `<div class="trend-bar-wrap" title="${d}: ${total > 0 ? pct + '%' : '—'}">
+      <div class="trend-bar ${total > 0 ? '' : 'empty'}" style="height:${total > 0 ? heightPct : 4}%;"></div>
+    </div>`;
+  }).join('');
+  const avg = daysWithData ? Math.round(sumPct / daysWithData) : 0;
+  caption.textContent = daysWithData
+    ? `${t('trendMedia')}: ${avg}% (${t('ultimi14')})`
+    : t('trendVuoto');
+}
+
+function renderProgressPath(){
+  const path = document.getElementById('progressPath');
+  if(!path || !state) return;
+  const unlocked = state.grammarUnlocked ? state.grammarUnlocked.length : 1;
+  let html = '';
+  for(let i = 1; i <= 10; i++){
+    const isDone = i < unlocked || (i === unlocked && i === 10);
+    const isCurrent = i === unlocked && i < 10;
+    const label = state.grammarUnlocked && state.grammarUnlocked[i-1] ? state.grammarUnlocked[i-1] : '';
+    const cls = isDone ? 'done' : (isCurrent ? 'current' : '');
+    html += `<div class="path-node-wrap">
+      <div class="path-node ${cls}" title="${escapeHtml(label)}">${i}</div>
+      ${i < 10 ? `<div class="path-connector ${i < unlocked ? 'done' : ''}"></div>` : ''}
+    </div>`;
+  }
+  path.innerHTML = html;
+}
+
+function renderWeeklyGoal(){
+  const fill = document.getElementById('weeklyGoalFill');
+  const caption = document.getElementById('weeklyGoalCaption');
+  if(!fill || !caption || !state) return;
+  const count = weeklyCount();
+  const goal = state.weeklyGoal || 20;
+  const pct = Math.min(100, Math.round((count / goal) * 100));
+  fill.style.width = pct + '%';
+  caption.textContent = `${count}/${goal} ${t('obiettivoSettimanale')}`;
+}
+
+function handleEditWeeklyGoal(){
+  const current = state.weeklyGoal || 20;
+  const input = prompt(t('editGoalPrompt'), current);
+  if(input === null) return; // annullato
+  const val = parseInt(input, 10);
+  if(isNaN(val) || val < 1 || val > 500){
+    showToast(t('editGoalInvalid'));
+    return;
+  }
+  state.weeklyGoal = val;
+  saveState();
+  renderWeeklyGoal();
+  checkAchievements();
+}
+
+
+function openMenu(){
+  document.getElementById('sideMenu').classList.add('show');
+  document.getElementById('overlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeMenu(){
+  document.getElementById('sideMenu').classList.remove('show');
+  document.getElementById('overlay').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+// ===== GESTIONE OFFLINE: salva la risposta se cade la rete, reinvia al ritorno online =====
+function savePendingAnswer(answer){
+  try{ localStorage.setItem(PENDING_KEY, JSON.stringify({ answer, savedAt: Date.now() })); }catch(e){}
+}
+function getPendingAnswer(){
+  try{
+    const raw = localStorage.getItem(PENDING_KEY);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){ return null; }
+}
+function clearPendingAnswer(){
+  try{ localStorage.removeItem(PENDING_KEY); }catch(e){}
+}
+async function retryPendingAnswerIfAny(){
+  const pending = getPendingAnswer();
+  if(pending && pending.answer && state && state.currentExercise){
+    showToast(t('retryingOffline'));
+    await fetchNext(pending.answer);
+  }
+}
+
+async function bootstrap(){
+  loadSoundPref();
+  loadThemePref();
+  loadTextSizePref();
+  loadLangPref();
+  loadModePref();
+  loadExTypePref();
+  loadForceOfflinePref();
+  applyStaticTexts();
+  renderMenuChoices();
+  updateModeButtons();
+  try{ const rs = document.getElementById('menuReminderTitle'); if(rs && rs.parentElement) rs.parentElement.style.display = 'none'; }catch(e){}
+  loadOfflinePack(); // in background, non blocca l'avvio
+  startConnPolling();
+  apiKey = getApiKey();
+  if(!apiKey){ renderSetup(); return; }
+  const had = loadState();
+  if(!had){
+    state = defaultState();
+    fetchNext(null);
+    // Cane da guardia: controlla ogni 4 secondi se siamo ancora bloccati (anche
+    // nel caso limite in cui la richiesta di rete non si risolve né fallisce
+    // mai), e forza un nuovo tentativo da solo, ripetendo il controllo finché
+    // non arriva davvero un esercizio - non solo una volta, così anche se il
+    // tentativo di recupero si blocca a sua volta, l'app continua a riprovare
+    // senza mai richiedere il tocco manuale dell'utente.
+    let watchdogChecks = 0;
+    const watchdog = setInterval(() => {
+      watchdogChecks++;
+      if(state && state.currentExercise){
+        clearInterval(watchdog);
+        return;
+      }
+      if(watchdogChecks > 10){ clearInterval(watchdog); return; } // limite di sicurezza, ~40s
+      if(uiState.loading){
+        fetchNext(null);
+      }
+    }, 4000);
+  } else { uiState.loading = false; render(); checkAchievements(); renderAchievements(); }
+  setTimeout(checkReminderNow, 1500);
+  window.addEventListener('online', retryPendingAnswerIfAny);
+}
+
+// Controllo veloce e VERO della connessione (non una proprieta' del browser
+// inaffidabile): una richiesta di rete reale, minima, con un timeout breve.
+// Se manca davvero la connessione, un tentativo di rete fallisce quasi subito
+// (sotto il secondo) - il timeout di 3s qui e' solo un margine di sicurezza,
+// non l'attesa tipica in caso di assenza di rete.
+async function pingOnce(timeoutMs){
+  try{
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+    await fetch('https://generativelanguage.googleapis.com/', {
+      method: 'HEAD', mode: 'no-cors', cache: 'no-store', signal: controller.signal
+    });
+    clearTimeout(timeoutId);
+    return true;
+  }catch(e){
+    return false;
+  }
+}
+// Un solo tentativo fallito puo' essere un blip momentaneo di una rete debole
+// (4G ballerino, non una vera assenza di connessione) - diamo una seconda
+// possibilita' prima di concludere che siamo davvero offline.
+async function quickIsOnline(){
+  if(await pingOnce(1500)) return true;
+  return await pingOnce(1500);
+}
+
+// ===== INDICATORE DI CONNESSIONE IN TEMPO REALE =====
+// Controlla la connessione vera ogni pochi secondi mentre l'app e' visibile
+// in primo piano, aggiornando un piccolo indicatore - cosi' il cambio di stato
+// si vede anche solo guardando lo schermo, senza dover toccare nulla. Si ferma
+// quando l'app va in background, per non consumare rete/batteria inutilmente.
+let connPollInterval = null;
+let lastKnownOnline = true;
+
+function updateConnBadge(isOnline){
+  const badge = document.getElementById('connBadge');
+  if(!badge) return;
+  badge.innerHTML = `<span class="conn-dot ${isOnline ? '' : 'offline'}"></span> ${isOnline ? t('connOnline') : t('connOffline')}`;
+}
+
+function loadForceOfflinePref(){
+  forceOfflineMode = localStorage.getItem(FORCE_OFFLINE_KEY) === '1';
+  maybeClearQuotaForce();
+}
+async function toggleForceOffline(){
+  forceOfflineMode = !forceOfflineMode;
+  localStorage.setItem(FORCE_OFFLINE_KEY, forceOfflineMode ? '1' : '0');
+  try{ localStorage.removeItem(FORCE_QUOTA_DAY_KEY); }catch(e){}
+  updateForceOfflineBtn();
+  if(appMode === 'exercise'){
+    if(forceOfflineMode) await runOfflineFlow(null);
+    else await fetchNext(null);
+  }
+}
+function updateForceOfflineBtn(){
+  const btn = document.getElementById('forceOfflineBtn');
+  if(!btn) return;
+  btn.classList.toggle('active-choice', forceOfflineMode);
+  btn.innerHTML = wrapIcons(forceOfflineMode ? t('forceOfflineOn') : t('forceOfflineOff'));
+}
+
+async function pollConnection(){
+  if(forceOfflineMode && maybeClearQuotaForce()){
+    updateForceOfflineBtn();
+    if(appMode === 'exercise' && state && state.currentExercise && state.currentExercise.offline && !uiState.loading){
+      fetchNext(null);
+    }
+  }
+  const isOnline = await quickIsOnline();
+  const wasTransition = isOnline !== lastKnownOnline;
+  if(wasTransition) lastKnownOnline = isOnline;
+  updateConnBadge(isOnline);
+
+  // Se lo stato e' appena cambiato mentre siamo fermi su un esercizio, facciamo
+  // scattare subito il cambio anche li' - non solo sul pallino colorato -
+  // cosi' non serve nessuna azione manuale per "far avvenire" il passaggio.
+  // Non interrompiamo una richiesta gia' in corso.
+  if(wasTransition && !forceOfflineMode && appMode === 'exercise' && state && state.currentExercise && !uiState.loading){
+    const showingOffline = !!state.currentExercise.offline;
+    if(!isOnline && !showingOffline){
+      runOfflineFlow(null); // eravamo su un esercizio online, ora siamo offline
+    } else if(isOnline && showingOffline){
+      fetchNext(null); // eravamo su un esercizio offline, la connessione e' tornata
+    }
+  }
+}
+
+function startConnPolling(){
+  pollConnection(); // controllo immediato appena si avvia/torna in primo piano
+  if(connPollInterval) clearInterval(connPollInterval);
+  connPollInterval = setInterval(pollConnection, 6000);
+}
+function stopConnPolling(){
+  if(connPollInterval){ clearInterval(connPollInterval); connPollInterval = null; }
+}
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'visible') startConnPolling();
+  else stopConnPolling();
+});
+
+async function fetchNext(userAnswer, forceReviewMode, autoRetryCount, audioPayload){
+  autoRetryCount = autoRetryCount || 0;
+  lastAnswerSent = userAnswer;
+  lastAudioPayload = audioPayload || null;
+  pronResult = null;
+  uiState.loading = true; uiState.error = null; render();
+
+  // Controllo veloce (non l'attesa piena di 25s): se la connessione manca
+  // davvero, lo scopriamo quasi subito, senza dover aspettare il timeout
+  // pensato per un Gemini semplicemente lento a rispondere.
+  // Prima l'interruttore manuale (scelta esplicita, sempre rispettata se
+  // attivo), poi il controllo veloce della connessione reale.
+  if(forceOfflineMode && !audioPayload){
+    runOfflineFlow(userAnswer);
+    return;
+  }
+  if(!audioPayload && !(await quickIsOnline())){
+    runOfflineFlow(userAnswer);
+    return;
+  }
+
+  const profileSummary = {
+    level_label: state.levelLabel, active_vocab: state.activeVocab, learning_vocab: state.learningVocab,
+    grammar_unlocked: state.grammarUnlocked, streak: state.streak, total_correct: state.totalCorrect, total_attempts: state.totalAttempts
+  };
+
+  const EXTYPE_LABELS = { normal: 'normale', boss: 'boss_battle', listening: 'ascolto', reorder: 'riordina', anime: 'scena' };
+  const nextTypeInstruction = `Per il PROSSIMO esercizio da proporre in questo turno, usa il tipo: "${EXTYPE_LABELS[exerciseType] || 'normale'}".`;
+
+  // Se l'esercizio a cui si sta rispondendo era di ascolto, la frase da usare come
+  // contesto per la correzione e' quella ascoltata (listeningTgt), non l'istruzione generica.
+  const currentExerciseContext = (state.currentExercise && state.currentExercise.listeningTgt)
+    ? `Esercizio dato: era un esercizio di ASCOLTO. La frase italiana ascoltata dalla studentessa era: "${state.currentExercise.listeningTgt}"`
+    : `Esercizio dato: "${state.currentExercise ? state.currentExercise.it : ''}" (hint: "${state.currentExercise ? state.currentExercise.hint : ''}")`;
+
+  let userMsg;
+  let extraParts = [];
+  if(forceReviewMode){
+    const dueWords = srsDueWords(3);
+    state.currentReviewWords = dueWords;
+    userMsg = `Profilo studentessa attuale: ${JSON.stringify(profileSummary)}.
+La studentessa ha chiesto esplicitamente una sessione di RIPASSO MIRATO. Crea un esercizio che usi il più possibile queste parole specifiche (le più urgenti da ripassare): ${JSON.stringify(dueWords)}. Non introdurre vocaboli nuovi in questo turno. feedback e correct devono essere null (è un nuovo esercizio, non una correzione). ${nextTypeInstruction}`;
+  } else if(audioPayload){
+    userMsg = `Profilo studentessa attuale: ${JSON.stringify(profileSummary)}.
+${currentExerciseContext}
+La studentessa ha risposto con un messaggio VOCALE, allegato come audio a questo messaggio. Ascoltalo, trascrivilo (campo "heard_text") e valutalo come risposta all'esercizio secondo le regole del sistema, esattamente come faresti con una risposta testuale. ${nextTypeInstruction}`;
+    const prepared = await prepareAudioForGemini(audioPayload.blob, audioPayload.mimeType);
+    const base64Audio = await blobToBase64(prepared.blob);
+    extraParts = [{ inline_data: { mime_type: prepared.mimeType || 'audio/webm', data: base64Audio } }];
+  } else {
+    userMsg = userAnswer === null
+      ? `Primo avvio. Profilo studente: ${JSON.stringify(profileSummary)}. Dammi il primo esercizio (feedback e correct devono essere null). ${nextTypeInstruction}`
+      : `Profilo studentessa attuale: ${JSON.stringify(profileSummary)}.
+${currentExerciseContext}
+Risposta della studentessa in italiano: "${userAnswer}"
+Valuta la risposta e dammi il prossimo esercizio secondo le regole del sistema. ${nextTypeInstruction}`;
+  }
+
+  try{
+    const result = await callGemini(userMsg, extraParts);
+    const effectiveAnswer = audioPayload ? (result.heard_text || t('audioNonChiaro')) : userAnswer;
+
+    if(userAnswer !== null || audioPayload){
+      state.totalAttempts++;
+      bumpDailyCounter();
+      state.recentResults.push(!!result.correct);
+      if(state.recentResults.length > 10) state.recentResults.shift();
+
+      if(result.correct){
+        state.totalCorrect++; state.streak++;
+        if(state.streak > state.bestStreak) state.bestStreak = state.streak;
+        uiState.showStamp = true;
+        playCorrectSound();
+      } else {
+        state.streak = 0;
+        playWrongSound();
+      }
+      state.pendingFeedback = result.feedback; state.pendingCorrect = result.correct;
+      state.pendingTgtAnswer = result.correct_answer_tgt || null;
+      state.pendingKana = result.correct_answer_kana || null;
+      state.pendingHeardText = audioPayload ? effectiveAnswer : null;
+      pushHistory({
+        task: state.currentExercise ? state.currentExercise.it : '',
+        answer: effectiveAnswer,
+        correct: !!result.correct,
+        feedback: result.feedback,
+        jp: result.correct_answer_tgt || null,
+        date: new Date().toISOString()
+      });
+
+      // Precisione giornaliera, per il grafico d'andamento
+      const todayKey = new Date().toDateString();
+      state.dailyCorrect[todayKey] = (state.dailyCorrect[todayKey] || 0) + (result.correct ? 1 : 0);
+
+      // Se questo esercizio era un ripasso mirato, valuto le parole coinvolte via SRS
+      if(state.currentReviewWords && state.currentReviewWords.length){
+        state.currentReviewWords.forEach(w => srsReview(w, !!result.correct));
+        state.currentReviewWords = null;
+      }
+    } else {
+      state.pendingFeedback = null; state.pendingCorrect = null; state.pendingTgtAnswer = null; state.pendingKana = null; state.pendingHeardText = null;
+    }
+
+    if(result.vocab_new && result.vocab_new.length){
+      result.vocab_new.forEach(v => {
+        if(!state.learningVocab.includes(v) && !state.activeVocab.includes(v)){
+          state.learningVocab.push(v);
+          srsInit(v);
+        }
+      });
+    }
+    if(result.vocab_learned && result.vocab_learned.length){
+      result.vocab_learned.forEach(v => {
+        state.learningVocab = state.learningVocab.filter(x => x !== v);
+        if(!state.activeVocab.includes(v)) state.activeVocab.push(v);
+        srsPromote(v);
+      });
+    }
+    if(result.grammar_unlocked && !state.grammarUnlocked.includes(result.grammar_unlocked)){
+      state.grammarUnlocked.push(result.grammar_unlocked);
+    }
+    if(result.level_label) state.levelLabel = result.level_label;
+
+    state.currentExercise = {
+      it: result.next_exercise_ui, hint: result.next_exercise_hint,
+      listeningTgt: result.listening_tgt || null,
+      reorderTokens: (result.reorder_tokens && result.reorder_tokens.length) ? result.reorder_tokens : null,
+      reorderShuffled: null,
+      type: exerciseType
+    };
+    if(state.currentExercise.reorderTokens){
+      const shuffled = [...state.currentExercise.reorderTokens];
+      for(let i = shuffled.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      state.currentExercise.reorderShuffled = shuffled;
+    }
+    reorderPicked = [];
+    saveState();
+    clearPendingAnswer();
+    checkAchievements();
+  }catch(e){
+    // Un timeout di 25 secondi senza risposta e' quasi sempre un vero problema
+    // di connessione (es. modalita' aereo) anche se il browser non lo segnala
+    // correttamente - meglio passare al pacchetto offline che ritentare al buio.
+    let isOffline = !navigator.onLine || e.message === 'Failed to fetch' || e.name === 'TypeError' || e.message === t('errTimeout');
+    // Prima di dichiarare "offline" verifichiamo la rete davvero: se il ping
+    // risponde, il problema e' solo una risposta lenta/persa di Gemini (non
+    // l'assenza di connessione) e va trattato come errore transitorio con
+    // ritentativo, coerente con il pallino verde. Se invece e' davvero offline
+    // aggiorniamo subito anche il pallino.
+    let softNetworkFail = false;
+    if(isOffline){
+      if(await quickIsOnline()){
+        isOffline = false;
+        softNetworkFail = true;
+      } else {
+        lastKnownOnline = false;
+        updateConnBadge(false);
+      }
+    }
+    if(isOffline && audioPayload){
+      // Non si puo' trascrivere un audio senza rete: nessun modo di aggirarlo offline.
+      console.error(e);
+      uiState.error = t('errOffline');
+      uiState.loading = false; render();
+      return;
+    }
+    if(isOffline){
+      console.error(e);
+      runOfflineFlow(userAnswer);
+      return;
+    } else {
+      console.error(e);
+
+      // Retry automatico e silenzioso per gli errori tecnici transitori (risposta
+      // malformata/troncata, intoppo temporaneo del server) - succede sia al primo
+      // caricamento sia quando si corregge una risposta gia' data. Esclude gli
+      // errori che un ritentativo non risolverebbe comunque (quota, api key, offline).
+      const isTransient = softNetworkFail || e.message === t('errParse') || e.message === t('errServer') || e.message === t('errTimeout') || e.message === t('errEmpty');
+      const nonRetryable = e.message === QUOTA_ERROR_MARKER || e.message === t('errApiKey');
+      // Al primo avvio (nessun esercizio ancora mostrato) ritentiamo su QUALSIASI
+      // errore tranne quota/api-key, perché non c'e' nulla da perdere: l'utente
+      // non ha ancora visto niente, meglio un altro tentativo silenzioso che un
+      // messaggio d'errore secco appena aperta l'app.
+      const shouldRetry = isTransient || (userAnswer === null && !nonRetryable);
+      if(shouldRetry && autoRetryCount < 3){
+        uiState.error = null;
+        uiState.loading = true; render();
+        setTimeout(() => { fetchNext(userAnswer, forceReviewMode, autoRetryCount + 1); }, 1500);
+        return;
+      }
+      if(e.message === QUOTA_ERROR_MARKER){
+        // La quota e' ancora esaurita: invece di lasciare l'utente bloccato con
+        // un errore secco, torniamo da sole in modalita' offline (coerente con
+        // il pulsante "passa a esercizi offline" che fa la stessa cosa). Il
+        // messaggio resta leggibile (non un popup che sparisce da solo).
+        forceOfflineMode = true;
+        localStorage.setItem(FORCE_OFFLINE_KEY, '1');
+        markQuotaForcedOffline();
+        updateForceOfflineBtn();
+        uiState.error = QUOTA_ERROR_MARKER;
+        await loadOfflinePack();
+        runOfflineFlow(null);
+        return;
+      }
+      uiState.error = softNetworkFail ? t('errServer') : e.message;
+    }
+  }
+  uiState.loading = false; render();
+}
+
+async function handleSubmit(){
+  ensureAudioUnlocked();
+  const ta = document.getElementById('answerInput');
+  const val = ta.value.trim();
+  if(!val) return;
+  playTapSound();
+  uiState.showStamp = false;
+  await fetchNext(val);
+}
+
+async function handleReorderSubmit(){
+  ensureAudioUnlocked();
+  if(!reorderPicked.length) return;
+  const ex = state.currentExercise;
+  const val = reorderPicked.map(i => ex.reorderShuffled[i]).join(' ');
+  playTapSound();
+  uiState.showStamp = false;
+  await fetchNext(val);
+}
+
+async function sendChatMessage(){
+  ensureAudioUnlocked();
+  const ta = document.getElementById('chatInput');
+  if(!ta) return;
+  const val = ta.value.trim();
+  if(!val || chatLoading) return;
+  playTapSound();
+  ta.value = '';
+
+  state.chatMessages.push({ role: 'user', text: val });
+  saveState();
+  chatLoading = true;
+  render();
+
+  const profileSummary = {
+    level_label: state.levelLabel, active_vocab: state.activeVocab, learning_vocab: state.learningVocab
+  };
+  const recentTurns = state.chatMessages.slice(-6).map(m =>
+    m.role === 'user' ? `Studentessa: ${m.text}` : `Tu: ${m.text_jp || m.text}`
+  ).join('\n');
+  const userMsg = `Profilo studente: ${JSON.stringify(profileSummary)}.
+Conversazione recente:
+${recentTurns}
+
+Rispondi al messaggio più recente dello studente, continuando la conversazione naturalmente.`;
+
+  try{
+    const result = await callGeminiChat(userMsg);
+    state.chatMessages.push({
+      role: 'ai',
+      text: [result.reply_kana, result.reply_translation].filter(Boolean).join('\n'),
+      text_jp: result.reply_tgt || '',
+      note: result.note || null
+    });
+    saveState();
+  }catch(e){
+    uiState.error = e.message;
+    console.error(e);
+  }
+  chatLoading = false;
+  render();
+}
+
+// Variante audio: manda la registrazione vocale direttamente come messaggio di
+// chat, senza passare da un testo intermedio da rileggere - Gemini trascrive e
+// risponde in un'unica chiamata.
+async function sendChatAudioMessage(blob, mimeType){
+  chatLoading = true;
+  render();
+
+  const profileSummary = {
+    level_label: state.levelLabel, active_vocab: state.activeVocab, learning_vocab: state.learningVocab
+  };
+  const recentTurns = state.chatMessages.slice(-6).map(m =>
+    m.role === 'user' ? `Studentessa: ${m.text}` : `Tu: ${m.text_jp || m.text}`
+  ).join('\n');
+  const userMsg = `Profilo studente: ${JSON.stringify(profileSummary)}.
+Conversazione recente:
+${recentTurns}
+
+L'ultimo messaggio dello studente è un audio allegato, non testo. Ascoltalo, trascrivilo (campo "heard_text") e rispondi continuando la conversazione naturalmente, come se lo studente avesse scritto quella trascrizione.`;
+
+  try{
+    const prepared = await prepareAudioForGemini(blob, mimeType);
+    const base64Audio = await blobToBase64(prepared.blob);
+    const extraParts = [{ inline_data: { mime_type: prepared.mimeType || 'audio/webm', data: base64Audio } }];
+    const result = await callGeminiChat(userMsg, extraParts);
+    state.chatMessages.push({ role: 'user', text: result.heard_text || t('audioNonChiaro') });
+    state.chatMessages.push({
+      role: 'ai',
+      text: [result.reply_kana, result.reply_translation].filter(Boolean).join('\n'),
+      text_jp: result.reply_tgt || '',
+      note: result.note || null
+    });
+    saveState();
+  }catch(e){
+    uiState.error = e.message;
+    console.error(e);
+  }
+  chatLoading = false;
+  render();
+}
+
+async function handleReviewMode(){
+  if(!state.learningVocab || !state.learningVocab.length){
+    showToast(t('ripassaVuoto'));
+    return;
+  }
+  await fetchNext(null, true);
+}
+
+function showToast(msg){
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+async function handleShare(){
+  const text = t('shareTextTemplate')
+    .replace('{level}', state.levelLabel)
+    .replace('{streak}', state.bestStreak || 0)
+    .replace('{vocab}', state.activeVocab.length)
+    .replace('{accuracy}', state.totalAttempts ? Math.round(100*state.totalCorrect/state.totalAttempts) : 0);
+  if(navigator.share){
+    try{ await navigator.share({ title: 'Ciao Italia', text }); }
+    catch(e){ /* condivisione annullata dall'utente, ignora */ }
+  } else if(navigator.clipboard){
+    try{
+      await navigator.clipboard.writeText(text);
+      showToast(t('shareCopied'));
+    }catch(e){ showToast(text); }
+  } else {
+    showToast(text);
+  }
+}
+
+async function handleExport(){
+  const dataStr = JSON.stringify(state, null, 2);
+  const blob = new Blob([dataStr], { type: 'application/json' });
+  // Su iPhone (app installata) il download diretto spesso non funziona:
+  // se possibile usiamo il foglio di condivisione ("Salva su File", AirDrop, Messaggi...).
+  try{
+    const file = new File([blob], 'ciao-italia-progress.json', { type: 'application/json' });
+    if(navigator.canShare && navigator.canShare({ files: [file] })){
+      await navigator.share({ files: [file], title: 'Ciao Italia' });
+      showToast(t('exportSuccess'));
+      return;
+    }
+  }catch(e){
+    if(e && e.name === 'AbortError') return;
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'ciao-italia-progress.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast(t('exportSuccess'));
+}
+
+function handleImportClick(){
+  document.getElementById('importFile').click();
+}
+function handleImportFile(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try{
+      const imported = JSON.parse(ev.target.result);
+      if(!imported || typeof imported !== 'object' || !('activeVocab' in imported)){
+        throw new Error('formato non valido');
+      }
+      state = imported;
+      if(!state.activityDates) state.activityDates = [];
+      if(!state.recentResults) state.recentResults = [];
+      saveState();
+      closeMenu();
+      render();
+      showToast(t('importSuccess'));
+    }catch(err){
+      showToast(t('importError'));
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+async function handleReset(){
+  if(!confirm(t('confirmReset'))) return;
+  localStorage.removeItem(STATE_KEY);
+  state = defaultState();
+  uiState.showStamp = false;
+  closeMenu();
+  await fetchNext(null);
+}
+
+function handleChangeKey(){
+  clearApiKey();
+  closeMenu();
+  renderSetup();
+}
+
+// ===== PROMEMORIA (best-effort locale, non push reale in background) =====
+const REMINDER_KEY = 'ciao-reminder-enabled';
+function isReminderEnabled(){ return localStorage.getItem(REMINDER_KEY) === '1'; }
+async function enableReminder(){
+  if(!('Notification' in window)){
+    showToast(t('reminderPermissionDenied'));
+    return;
+  }
+  const perm = await Notification.requestPermission();
+  if(perm !== 'granted'){
+    showToast(t('reminderPermissionDenied'));
+    return;
+  }
+  localStorage.setItem(REMINDER_KEY, '1');
+  renderMenuChoices();
+  checkReminderNow();
+}
+function disableReminder(){
+  localStorage.setItem(REMINDER_KEY, '0');
+  renderMenuChoices();
+}
+function checkReminderNow(){
+  if(!isReminderEnabled() || !('Notification' in window) || Notification.permission !== 'granted') return;
+  if(!state) return;
+  const today = new Date().toDateString();
+  const doneToday = state.lastActiveDate === today && state.exercisesToday > 0;
+  if(!doneToday){
+    try{
+      new Notification(t('reminderMsgTitle'), { body: t('reminderMsgBody'), icon: 'icon-192.png' });
+    }catch(e){}
+  }
+}
+
+function renderSetup(){
+  const app = document.getElementById('app');
+  document.getElementById('statsRow').innerHTML = '';
+  document.getElementById('streakDots').innerHTML = '';
+  document.getElementById('levelBarLabel').textContent = '';
+  app.innerHTML = `
+    <div class="setup-card">
+      <p><b>${t('setupTitle')}:</b> ${t('setupIntro')}</p>
+      <label>${t('apiKeyLabel')}</label>
+      <input type="password" id="apiKeyInput" placeholder="AIza..." />
+      <div class="actions" style="margin-top:14px;">
+        <button id="saveKeyBtn">${t('saveKeyBtn')}</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('saveKeyBtn').addEventListener('click', async () => {
+    const val = document.getElementById('apiKeyInput').value.trim();
+    if(!val) return;
+    setApiKey(val);
+    const had = loadState();
+    if(!had){ state = defaultState(); await fetchNext(null); }
+    else { uiState.loading = false; render(); }
+  });
+}
+
+function pickSuggestedWords(){
+  return srsDueWords(3);
+}
+
+function render(){
+  const statsRow = document.getElementById('statsRow');
+  const app = document.getElementById('app');
+  const stamp = document.getElementById('stamp');
+  const stampNum = document.getElementById('stampNum');
+  const activeTags = document.getElementById('activeTags');
+  const learningTags = document.getElementById('learningTags');
+  const streakDots = document.getElementById('streakDots');
+  const levelBarFill = document.getElementById('levelBarFill');
+  const levelBarLabel = document.getElementById('levelBarLabel');
+
+  if(!state){ app.innerHTML = `<div class="loading">...</div>`; return; }
+
+  const today = new Date().toDateString();
+  const exercisesTodayDisplay = state.lastActiveDate === today ? state.exercisesToday : 0;
+
+  statsRow.innerHTML = `
+    <div class="stat c-gold"><b>${state.levelLabel}</b>${t('livello')}</div>
+    <div class="stat c-red"><b>${state.streak}</b>${t('streak')}</div>
+    <div class="stat c-maroon"><b>${state.bestStreak || 0}</b>${t('record')}</div>
+    <div class="stat c-teal"><b>${exercisesTodayDisplay}</b>${t('oggi')}</div>
+    <div class="stat c-indigo"><b>${state.activeVocab.length}</b>${t('vocabAttivo')}</div>
+    <div class="stat c-moss"><b>${state.totalAttempts ? Math.round(100*state.totalCorrect/state.totalAttempts) : 0}%</b>${t('precisione')}</div>
+  `;
+
+  levelBarFill.style.width = levelProgressPercent() + '%';
+  levelBarLabel.textContent = `${state.grammarUnlocked ? state.grammarUnlocked.length : 1}/10 ${t('strutture')}`;
+
+  streakDots.innerHTML = (state.recentResults || []).map(r =>
+    `<span class="streak-dot ${r ? 'correct' : 'wrong'}"></span>`
+  ).join('');
+
+  renderCalendar();
+  renderProgressPath();
+  renderWeeklyGoal();
+  renderAccuracyTrend();
+
+  stampNum.textContent = state.streak;
+  stamp.classList.toggle('show', !!uiState.showStamp);
+
+  updateModeButtons();
+
+  if(appMode === 'chat'){
+    renderChatUI();
+    renderVocabTags();
+    renderHistory();
+    return;
+  }
+
+  let html = '';
+  if(uiState.error){
+    html += `<div class="err-box">${escapeHtml(uiState.error === QUOTA_ERROR_MARKER ? quotaErrorText() : uiState.error)}</div>`;
+    if(uiState.error === QUOTA_ERROR_MARKER && !forceOfflineMode){
+      html += `<div class="actions" style="margin-bottom:14px;"><button id="switchOfflineBtn" style="flex:1;">${wrapIcons(t('switchOfflineBtn'))}</button></div>`;
+    }
+  }
+
+  html += `<div class="mode-switch" style="margin-top:0; margin-bottom:14px; flex-wrap:wrap;">
+    <button class="mode-btn ${exerciseType === 'normal' ? 'active-choice' : ''}" id="exTypeNormalBtn">${wrapIcons(t('exTypeNormal'))}</button>
+    <button class="mode-btn ${exerciseType === 'boss' ? 'active-choice' : ''}" id="exTypeBossBtn">${wrapIcons(t('exTypeBoss'))}</button>
+    <button class="mode-btn ${exerciseType === 'listening' ? 'active-choice' : ''}" id="exTypeListeningBtn">${wrapIcons(t('exTypeListening'))}</button>
+    <button class="mode-btn ${exerciseType === 'reorder' ? 'active-choice' : ''}" id="exTypeReorderBtn">${wrapIcons(t('exTypeReorder'))}</button>
+    <button class="mode-btn ${exerciseType === 'anime' ? 'active-choice' : ''}" id="exTypeAnimeBtn">${wrapIcons(t('exTypeAnime'))}</button>
+  </div>`;
+
+  if(state.pendingFeedback){
+    html += `<div class="feedback ${state.pendingCorrect ? '' : 'wrong'}">
+      <span class="verdict">
+        <span>${state.pendingCorrect ? t('corretto') : t('daCorreggere')}</span>
+        ${state.pendingTgtAnswer ? `<button class="speak-btn" id="speakBtn">${wrapIcons(t('ascolta'))}</button>` : ''}
+      </span>
+      ${state.pendingHeardText ? `<div class="hint">${wrapIcons('🎤')} ${t('haiDetto')}: <em>${escapeHtml(state.pendingHeardText)}</em></div>` : ''}
+      ${escapeHtml(state.pendingFeedback)}
+      ${state.pendingTgtAnswer ? `<div class="jp-answer">${escapeHtml(state.pendingTgtAnswer)}</div>` : ''}
+      ${state.pendingKana ? `<div class="hint">${escapeHtml(state.pendingKana)}</div>` : ''}
+    </div>`;
+  }
+
+  if(uiState.loading){
+    html += `<div class="loading">${t('thinking')}<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span></div>
+    <div class="actions"><button class="secondary" id="retryBtn" style="flex:1;">${t('bloccato')}</button></div>`;
+  } else if(state.currentExercise){
+    const suggested = pickSuggestedWords();
+    if(state.learningVocab && state.learningVocab.length){
+      html += `<div class="review-btn-wrap"><button class="review-btn" id="reviewBtn">${wrapIcons(t('ripassaBtn'))}</button></div>`;
+    }
+    if(suggested.length){
+      html += `<div class="suggest-panel">
+        <div class="label">${t('ripassa')}</div>
+        ${suggested.map(w => `<span class="suggest-word">${escapeHtml(w.split('=')[0].trim())}</span>`).join('')}
+      </div>`;
+    }
+
+    const ex = state.currentExercise;
+    if(ex.offline){
+      html += `<div class="calendar-caption" style="text-align:center; margin-bottom:8px;">${wrapIcons(t('offlineBadge'))}</div>`;
+      if(ex.vocabFallback){
+        html += `<div class="calendar-caption" style="text-align:center; margin-bottom:8px; color:var(--gold);">${wrapIcons(t('vocabFallbackNote'))}</div>`;
+      }
+    }
+    html += `<div class="card">
+      <div class="eyebrow">${t('compito')}</div>
+      <div class="task-it">${escapeHtml(ex.it)}</div>
+      ${ex.hint ? `<div class="hint">${escapeHtml(ex.hint)}</div>` : ''}
+    </div>`;
+
+    if(ex.type === 'listening' && ex.listeningTgt){
+      html += `<div class="answer-zone" style="text-align:center;">
+        <button class="review-btn" id="listeningPlayBtn" style="width:100%;">${wrapIcons(t('listeningPlay'))}</button>
+      </div>
+      <div class="answer-zone"><textarea id="answerInput" lang="it" autocorrect="off" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${t('scriviQui')}"></textarea></div>
+      ${renderPronResult()}
+      <div class="actions">
+        <button id="submitBtn">${t('correggi')}</button>
+        ${micButtonHtml('micBtn')}
+      </div>`;
+    } else if(ex.type === 'reorder' && ex.reorderShuffled){
+      const builtSentence = reorderPicked.map(i => ex.reorderShuffled[i]).join(' ');
+      html += `<div class="suggest-panel" style="border-style:solid;">
+        <div class="label">${t('reorderInstruction')}</div>
+        <div style="min-height:32px; font-size:16px; margin-bottom:10px;" id="reorderBuilt">${escapeHtml(builtSentence) || '&nbsp;'}</div>
+        <div id="reorderChips">
+          ${ex.reorderShuffled.map((word, i) => {
+            const picked = reorderPicked.includes(i);
+            return `<button class="tag" data-reorder-idx="${i}" ${picked ? 'disabled' : ''} style="font-size:15px;padding:6px 12px;margin:3px;${picked ? 'opacity:0.3;' : ''}">${escapeHtml(word)}</button>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="actions">
+        <button id="submitBtn" ${reorderPicked.length === 0 ? 'disabled' : ''}>${t('correggi')}</button>
+        <button class="secondary" id="reorderResetBtn">${t('reorderReset')}</button>
+      </div>`;
+    } else {
+      html += `<div class="answer-zone"><textarea id="answerInput" lang="it" autocorrect="off" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${t('scriviQui')}"></textarea></div>
+      ${renderPronResult()}
+      <div class="actions">
+        <button id="submitBtn">${t('correggi')}</button>
+        ${micButtonHtml('micBtn')}
+      </div>`;
+    }
+  }
+
+  app.innerHTML = html;
+
+  const speakBtn = document.getElementById('speakBtn');
+  if(speakBtn) speakBtn.addEventListener('click', () => speakItalian(state.pendingTgtAnswer));
+
+  const micBtn = document.getElementById('micBtn');
+  if(micBtn) micBtn.addEventListener('click', startVoiceAnswerInput);
+
+  const retryBtn = document.getElementById('retryBtn');
+  if(retryBtn) retryBtn.addEventListener('click', () => {
+    if(lastAudioPayload) fetchNext(lastAnswerSent, false, 0, lastAudioPayload);
+    else fetchNext(lastAnswerSent);
+  });
+
+  const switchOfflineBtn = document.getElementById('switchOfflineBtn');
+  if(switchOfflineBtn) switchOfflineBtn.addEventListener('click', async () => {
+    // Attiva anche l'interruttore permanente (non solo un esercizio offline al
+    // volo), cosi' i prossimi tentativi (es. cambio lingua) sanno di restare
+    // offline invece di ritentare Gemini e sbattere di nuovo contro la quota.
+    forceOfflineMode = true;
+    localStorage.setItem(FORCE_OFFLINE_KEY, '1');
+    markQuotaForcedOffline();
+    updateForceOfflineBtn();
+    uiState.error = null;
+    uiState.loading = true; render();
+    await loadOfflinePack();
+    runOfflineFlow(null);
+  });
+
+  const reviewBtn = document.getElementById('reviewBtn');
+  if(reviewBtn) reviewBtn.addEventListener('click', handleReviewMode);
+
+  document.getElementById('exTypeNormalBtn')?.addEventListener('click', () => setExerciseType('normal'));
+  document.getElementById('exTypeBossBtn')?.addEventListener('click', () => setExerciseType('boss'));
+  document.getElementById('exTypeListeningBtn')?.addEventListener('click', () => setExerciseType('listening'));
+  document.getElementById('exTypeReorderBtn')?.addEventListener('click', () => setExerciseType('reorder'));
+  document.getElementById('exTypeAnimeBtn')?.addEventListener('click', () => setExerciseType('anime'));
+
+  const listeningPlayBtn = document.getElementById('listeningPlayBtn');
+  if(listeningPlayBtn) listeningPlayBtn.addEventListener('click', () => speakItalian(state.currentExercise.listeningTgt));
+
+  document.querySelectorAll('[data-reorder-idx]').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const idx = parseInt(chip.getAttribute('data-reorder-idx'), 10);
+      if(!reorderPicked.includes(idx)){
+        reorderPicked.push(idx);
+        render();
+      }
+    });
+  });
+  const reorderResetBtn = document.getElementById('reorderResetBtn');
+  if(reorderResetBtn) reorderResetBtn.addEventListener('click', () => { reorderPicked = []; render(); });
+
+  const submitBtn = document.getElementById('submitBtn');
+  if(submitBtn){
+    const isReorder = state.currentExercise && state.currentExercise.type === 'reorder' && state.currentExercise.reorderShuffled;
+    if(isReorder){
+      submitBtn.addEventListener('click', handleReorderSubmit);
+    } else {
+      submitBtn.addEventListener('click', handleSubmit);
+      const ta = document.getElementById('answerInput');
+      if(ta){
+        ta.addEventListener('keydown', (e) => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); handleSubmit(); } });
+        ta.focus();
+      }
+    }
+  }
+
+  renderVocabTags();
+  renderHistory();
+  renderAchievements();
+}
+
+function renderChatUI(){
+  const app = document.getElementById('app');
+  if(!app) return;
+
+  let html = '';
+  if(uiState.error) html += `<div class="err-box">${escapeHtml(uiState.error === QUOTA_ERROR_MARKER ? quotaErrorText() : uiState.error)}</div>`;
+
+  html += `<div class="chat-wrap" id="chatWrap">`;
+  if(!state.chatMessages || !state.chatMessages.length){
+    html += `<div class="chat-empty">${t('chatVuota')}</div>`;
+  } else {
+    html += state.chatMessages.map((m, i) => {
+      if(m.role === 'user'){
+        return `<div class="chat-bubble user">${escapeHtml(m.text)}</div>`;
+      }
+      return `<div class="chat-bubble ai">
+        <div class="chat-jp">${escapeHtml(m.text_jp || '')}</div>
+        <div class="chat-romaji">${escapeHtml(m.text || '')}</div>
+        ${m.text_jp ? `<div class="chat-speak"><button class="speak-btn" data-chat-speak="${i}">${t('ascolta')}</button></div>` : ''}
+        ${m.note ? `<div class="chat-note">${escapeHtml(m.note)}</div>` : ''}
+      </div>`;
+    }).join('');
+  }
+  if(chatLoading){
+    html += `<div class="chat-bubble ai loading" style="padding:10px 14px;">${t('thinking')}<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span></div>`;
+  }
+  html += `</div>`;
+
+  html += `<div class="answer-zone"><textarea id="chatInput" lang="it" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="${t('chatPlaceholder')}"></textarea></div>
+  <div class="actions">
+    <button id="chatSendBtn" ${chatLoading ? 'disabled' : ''}>${t('invia')}</button>
+    ${micButtonHtml('chatMicBtn')}
+  </div>`;
+
+  app.innerHTML = html;
+
+  document.querySelectorAll('[data-chat-speak]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.getAttribute('data-chat-speak'), 10);
+      const msg = state.chatMessages[idx];
+      if(msg && msg.text_jp) speakItalian(msg.text_jp);
+    });
+  });
+
+  const sendBtn = document.getElementById('chatSendBtn');
+  if(sendBtn) sendBtn.addEventListener('click', sendChatMessage);
+
+  const chatMicBtn = document.getElementById('chatMicBtn');
+  if(chatMicBtn) chatMicBtn.addEventListener('click', startVoiceChatInput);
+
+  const chatInput = document.getElementById('chatInput');
+  if(chatInput){
+    chatInput.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); sendChatMessage(); }
+    });
+    if(!chatLoading) chatInput.focus();
+  }
+
+  const wrap = document.getElementById('chatWrap');
+  if(wrap) wrap.scrollTop = wrap.scrollHeight;
+}
+
+function renderHistory(){
+  const list = document.getElementById('historyList');
+  if(!list || !state) return;
+  if(!state.history || !state.history.length){
+    list.innerHTML = `<div class="history-empty">${t('cronologiaVuota')}</div>`;
+    return;
+  }
+  list.innerHTML = state.history.map(h => `
+    <div class="history-item">
+      <span class="history-icon no-italic">${h.correct ? '✅' : '❌'}</span>
+      <div class="history-body">
+        <div class="history-task">${escapeHtml(h.task || '')}</div>
+        <div class="history-answer">${escapeHtml(h.answer || '')}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderAchievements(){
+  const list = document.getElementById('achievementsList');
+  if(!list || !state) return;
+  const unlocked = state.unlockedAchievements || [];
+  list.innerHTML = ACHIEVEMENTS.map(a => {
+    const isUnlocked = unlocked.includes(a.id);
+    const title = uiLang === 'ja' ? a.titleJa : a.titleEn;
+    const desc = uiLang === 'ja' ? a.descJa : a.descEn;
+    return `
+    <div class="history-item" style="opacity:${isUnlocked ? 1 : 0.4};">
+      <span class="history-icon no-italic">${isUnlocked ? a.icon : '🔒'}</span>
+      <div class="history-body">
+        <div class="history-task">${escapeHtml(title)}</div>
+        <div class="history-answer">${escapeHtml(desc)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderVocabTags(){
+  const activeTags = document.getElementById('activeTags');
+  const learningTags = document.getElementById('learningTags');
+  const activeCount = document.getElementById('activeCount');
+  const searchResults = document.getElementById('searchResults');
+  const searchResultsTags = document.getElementById('searchResultsTags');
+  const searchResultsLabel = document.getElementById('searchResultsLabel');
+  if(!state || !activeTags || !learningTags) return;
+
+  // Le due sezioni mostrano SEMPRE la lista completa, non filtrata:
+  // il loro stato aperto/chiuso dipende solo dal click dell'utente, mai dalla ricerca.
+  activeTags.innerHTML = state.activeVocab.map(v => `<span class="tag active">${escapeHtml(v)}</span>`).join('') || '<span class="tag">—</span>';
+  learningTags.innerHTML = state.learningVocab.length
+    ? state.learningVocab.map(v => `<span class="tag">${escapeHtml(v)}</span>`).join('')
+    : '<span class="tag">—</span>';
+  if(activeCount) activeCount.textContent = ` (${state.activeVocab.length})`;
+  applyVocabCollapseVisual();
+
+  // La ricerca vive per conto suo, in un riquadro separato, senza toccare le sezioni sopra.
+  if(searchResults && searchResultsTags && searchResultsLabel){
+    const term = vocabSearchTerm.trim();
+    if(!term){
+      searchResults.style.display = 'none';
+    } else {
+      searchResults.style.display = 'block';
+      const activeMatches = filterVocab(state.activeVocab);
+      const learningMatches = filterVocab(state.learningVocab);
+      const allMatches = [
+        ...activeMatches.map(v => ({ v, active: true })),
+        ...learningMatches.map(v => ({ v, active: false }))
+      ];
+      searchResultsLabel.textContent = `🔍 ${allMatches.length} ${t('risultatiTrovati')}`;
+      searchResultsTags.innerHTML = allMatches.length
+        ? allMatches.map(({v, active}) => `<span class="tag ${active ? 'active' : ''}">${escapeHtml(v)}</span>`).join('')
+        : `<span class="tag">${t('nessunRisultato')}</span>`;
+    }
+  }
+}
+
+// Le sezioni "attivo"/"in apprendimento" restano aperte o chiuse solo in base
+// alla preferenza manuale dell'utente — la ricerca non le tocca mai.
+function applyVocabCollapseVisual(){
+  ['activeTags', 'learningTags'].forEach(targetId => {
+    const target = document.getElementById(targetId);
+    const arrowId = targetId === 'activeTags' ? 'arrowActive' : 'arrowLearning';
+    const arrow = document.getElementById(arrowId);
+    if(!target) return;
+    const shouldCollapse = vocabCollapsedState[targetId];
+    target.classList.toggle('collapsed', shouldCollapse);
+    if(arrow) arrow.classList.toggle('collapsed', shouldCollapse);
+  });
+}
+
+// Cerca un termine sia nella parte giapponese/romaji sia nella traduzione,
+// case-insensitive, in qualsiasi lingua sia stata salvata la voce.
+function filterVocab(list){
+  if(!vocabSearchTerm.trim()) return list;
+  const q = vocabSearchTerm.trim().toLowerCase();
+  return list.filter(entry => entry.toLowerCase().includes(q));
+}
+
+function renderPronResult(){
+  if(!pronResult) return '';
+  if(pronResult.unsupported){
+    return `<div class="pron-result nomatch">${t('micNotSupported')}</div>`;
+  }
+  if(pronResult.noResult){
+    return `<div class="pron-result nomatch">${t('micNoResult')}</div>`;
+  }
+  if(pronResult.matched){
+    return `<div class="pron-result match">✓ ${t('pronMatch')} <em>"${escapeHtml(pronResult.heard)}"</em></div>`;
+  }
+  return `<div class="pron-result nomatch">${t('pronOff')} <em>"${escapeHtml(pronResult.heard)}"</em></div>`;
+}
+
+// Isola ogni emoji in un contenitore che ignora il grassetto/corsivo del
+// testo circostante (alcuni browser Android inclinano anche i glifi emoji).
+function wrapIcons(str){
+  if(!str) return str;
+  return str.replace(/([\u{2190}-\u{21FF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{1F000}-\u{1FAFF}])(\u{FE0F})?/gu, '<span class="no-italic">$1$2</span>');
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+document.getElementById('menuOpen').addEventListener('click', openMenu);
+document.getElementById('menuClose').addEventListener('click', closeMenu);
+document.getElementById('overlay').addEventListener('click', closeMenu);
+document.getElementById('menuLangJa').addEventListener('click', () => setLang('it'));
+document.getElementById('menuLangEn').addEventListener('click', () => setLang('en'));
+document.getElementById('menuSoundOn').addEventListener('click', () => setSound(true));
+document.getElementById('menuSoundOff').addEventListener('click', () => setSound(false));
+document.getElementById('resetBtn').addEventListener('click', handleReset);
+document.getElementById('changeKeyBtn').addEventListener('click', handleChangeKey);
+document.getElementById('reminderOnBtn').addEventListener('click', enableReminder);
+document.getElementById('reminderOffBtn').addEventListener('click', disableReminder);
+document.getElementById('themeLightBtn').addEventListener('click', () => setTheme('light'));
+document.getElementById('themeDarkBtn').addEventListener('click', () => setTheme('dark'));
+document.getElementById('textSizeNormalBtn').addEventListener('click', () => setTextSize('normal'));
+document.getElementById('textSizeLargeBtn').addEventListener('click', () => setTextSize('large'));
+document.getElementById('textSizeXlargeBtn').addEventListener('click', () => setTextSize('xlarge'));
+document.getElementById('editWeeklyGoalBtn').addEventListener('click', handleEditWeeklyGoal);
+document.getElementById('modeExerciseBtn').addEventListener('click', () => setMode('exercise'));
+document.getElementById('modeChatBtn').addEventListener('click', () => setMode('chat'));
+document.getElementById('forceOfflineBtn').addEventListener('click', toggleForceOffline);
+document.getElementById('shareBtn').addEventListener('click', handleShare);
+document.getElementById('exportBtn').addEventListener('click', handleExport);
+document.getElementById('importBtn').addEventListener('click', handleImportClick);
+document.getElementById('importFile').addEventListener('change', handleImportFile);
+document.getElementById('vocabSearch').addEventListener('input', (e) => {
+  vocabSearchTerm = e.target.value;
+  renderVocabTags();
+});
+document.querySelectorAll('.label.collapsible').forEach(label => {
+  label.addEventListener('click', () => {
+    const targetId = label.getAttribute('data-target');
+    vocabCollapsedState[targetId] = !vocabCollapsedState[targetId];
+    localStorage.setItem(VOCAB_COLLAPSE_KEY, JSON.stringify(vocabCollapsedState));
+    applyVocabCollapseVisual();
+  });
+});
+
+// ===== SWIPE PER APRIRE/CHIUDERE IL MENU =====
+// Apertura e chiusura a schermo intero: uno swipe deciso a destra apre,
+// uno a sinistra chiude, da qualsiasi punto dello schermo.
+let swipeStartX = null, swipeStartY = null, swipeStartTime = null;
+document.addEventListener('touchstart', (e) => {
+  if(e.touches.length !== 1) return;
+  swipeStartX = e.touches[0].clientX;
+  swipeStartY = e.touches[0].clientY;
+  swipeStartTime = Date.now();
+}, { passive: true });
+
+document.addEventListener('touchend', (e) => {
+  if(swipeStartX === null) return;
+  const touch = e.changedTouches[0];
+  const deltaX = touch.clientX - swipeStartX;
+  const deltaY = touch.clientY - swipeStartY;
+  const elapsed = Date.now() - swipeStartTime;
+  swipeStartX = null;
+
+  // Deve essere un gesto orizzontale deciso e abbastanza rapido, non uno
+  // scroll verticale lento o un tocco qualsiasi.
+  if(Math.abs(deltaX) < 55 || Math.abs(deltaX) < Math.abs(deltaY) * 1.4 || elapsed > 600) return;
+
+  const menuOpen = document.getElementById('sideMenu').classList.contains('show');
+  if(!menuOpen && deltaX > 0){
+    openMenu();
+  } else if(menuOpen && deltaX < 0){
+    closeMenu();
+  }
+}, { passive: true });
+
+bootstrap();
+
+// Registra il service worker per il caricamento offline (non blocca l'avvio)
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      // se la registrazione fallisce (es. server non lo serve ancora), l'app
+      // funziona comunque normalmente, semplicemente senza cache offline
+    });
+  });
+}
+</script>
+</body>
+</html>

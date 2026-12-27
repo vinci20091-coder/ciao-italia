@@ -1,0 +1,1848 @@
+{
+ "version": 3,
+ "language": "it",
+ "exercises": [
+  {
+   "id": "s1-001",
+   "type": "normal",
+   "grammarStep": 1,
+   "vocab": [
+    "mangio",
+    "mela"
+   ],
+   "answer_tgt": "Mangio una mela",
+   "answer_variants": [
+    "io mangio una mela"
+   ],
+   "answer_kana": "マンジョ ウナ メーラ",
+   "feedback_correct_ja": "正解!「Mangio una mela」(マンジョ ウナ メーラ)。イタリア語では動詞の形で「私は」が分かるので、io(私は)は普通省略します。mela は女性名詞なので una。",
+   "feedback_correct_en": "Correct! \"Mangio una mela\" (マンジョ ウナ メーラ). The verb ending already shows \"I\", so \"io\" is usually dropped. \"mela\" is feminine, so \"una\".",
+   "feedback_wrong_ja": "惜しい!正しくは「Mangio una mela」(マンジョ ウナ メーラ)です。イタリア語では動詞の形で「私は」が分かるので、io(私は)は普通省略します。mela は女性名詞なので una。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Mangio una mela\" (マンジョ ウナ メーラ). The verb ending already shows \"I\", so \"io\" is usually dropped. \"mela\" is feminine, so \"una\".",
+   "prompt_ja": "「私はりんごを食べます」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"I eat an apple\".",
+   "hint_ja": "ヒント: mangio(マンジョ)=食べる(私は)、mela(メーラ)=りんご(女性名詞)",
+   "hint_en": "Hint: mangio (マンジョ) = I eat; mela (メーラ) = apple (f)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s1-002",
+   "type": "reorder",
+   "grammarStep": 1,
+   "vocab": [
+    "mangio",
+    "mela"
+   ],
+   "answer_tgt": "Mangio una mela",
+   "answer_variants": [
+    "io mangio una mela"
+   ],
+   "answer_kana": "マンジョ ウナ メーラ",
+   "feedback_correct_ja": "正解!「Mangio una mela」(マンジョ ウナ メーラ)。イタリア語では動詞の形で「私は」が分かるので、io(私は)は普通省略します。mela は女性名詞なので una。",
+   "feedback_correct_en": "Correct! \"Mangio una mela\" (マンジョ ウナ メーラ). The verb ending already shows \"I\", so \"io\" is usually dropped. \"mela\" is feminine, so \"una\".",
+   "feedback_wrong_ja": "惜しい!正しくは「Mangio una mela」(マンジョ ウナ メーラ)です。イタリア語では動詞の形で「私は」が分かるので、io(私は)は普通省略します。mela は女性名詞なので una。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Mangio una mela\" (マンジョ ウナ メーラ). The verb ending already shows \"I\", so \"io\" is usually dropped. \"mela\" is feminine, so \"una\".",
+   "prompt_ja": "「私はりんごを食べます」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"I eat an apple\".",
+   "hint_ja": "ヒント: mangio(マンジョ)=食べる(私は)、mela(メーラ)=りんご(女性名詞)",
+   "hint_en": "Hint: mangio (マンジョ) = I eat; mela (メーラ) = apple (f)",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "Mangio",
+    "una",
+    "mela"
+   ]
+  },
+  {
+   "id": "s1-003",
+   "type": "listening",
+   "grammarStep": 1,
+   "vocab": [
+    "mangio",
+    "mela"
+   ],
+   "answer_tgt": "Mangio una mela",
+   "answer_variants": [
+    "io mangio una mela"
+   ],
+   "answer_kana": "マンジョ ウナ メーラ",
+   "feedback_correct_ja": "正解!「Mangio una mela」(マンジョ ウナ メーラ)。イタリア語では動詞の形で「私は」が分かるので、io(私は)は普通省略します。mela は女性名詞なので una。",
+   "feedback_correct_en": "Correct! \"Mangio una mela\" (マンジョ ウナ メーラ). The verb ending already shows \"I\", so \"io\" is usually dropped. \"mela\" is feminine, so \"una\".",
+   "feedback_wrong_ja": "惜しい!正しくは「Mangio una mela」(マンジョ ウナ メーラ)です。イタリア語では動詞の形で「私は」が分かるので、io(私は)は普通省略します。mela は女性名詞なので una。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Mangio una mela\" (マンジョ ウナ メーラ). The verb ending already shows \"I\", so \"io\" is usually dropped. \"mela\" is feminine, so \"una\".",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "Mangio una mela",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s1-004",
+   "type": "normal",
+   "grammarStep": 1,
+   "vocab": [
+    "bevo",
+    "acqua"
+   ],
+   "answer_tgt": "Bevo l'acqua",
+   "answer_variants": [
+    "io bevo l'acqua",
+    "Bevo acqua"
+   ],
+   "answer_kana": "ベーヴォ ラックア",
+   "feedback_correct_ja": "正解!「Bevo l'acqua」(ベーヴォ ラックア)。acqua は女性名詞で母音始まりなので、la が l' に縮まります。",
+   "feedback_correct_en": "Correct! \"Bevo l'acqua\" (ベーヴォ ラックア). \"acqua\" is feminine and starts with a vowel, so \"la\" shortens to \"l'\".",
+   "feedback_wrong_ja": "惜しい!正しくは「Bevo l'acqua」(ベーヴォ ラックア)です。acqua は女性名詞で母音始まりなので、la が l' に縮まります。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Bevo l'acqua\" (ベーヴォ ラックア). \"acqua\" is feminine and starts with a vowel, so \"la\" shortens to \"l'\".",
+   "prompt_ja": "「私は水を飲みます」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"I drink water\".",
+   "hint_ja": "ヒント: bevo(ベーヴォ)=飲む(私は)、acqua(アックア)=水(女性名詞)",
+   "hint_en": "Hint: bevo (ベーヴォ) = I drink; acqua (アックア) = water (f)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s1-005",
+   "type": "reorder",
+   "grammarStep": 1,
+   "vocab": [
+    "bevo",
+    "acqua"
+   ],
+   "answer_tgt": "Bevo l'acqua",
+   "answer_variants": [
+    "io bevo l'acqua",
+    "Bevo acqua"
+   ],
+   "answer_kana": "ベーヴォ ラックア",
+   "feedback_correct_ja": "正解!「Bevo l'acqua」(ベーヴォ ラックア)。acqua は女性名詞で母音始まりなので、la が l' に縮まります。",
+   "feedback_correct_en": "Correct! \"Bevo l'acqua\" (ベーヴォ ラックア). \"acqua\" is feminine and starts with a vowel, so \"la\" shortens to \"l'\".",
+   "feedback_wrong_ja": "惜しい!正しくは「Bevo l'acqua」(ベーヴォ ラックア)です。acqua は女性名詞で母音始まりなので、la が l' に縮まります。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Bevo l'acqua\" (ベーヴォ ラックア). \"acqua\" is feminine and starts with a vowel, so \"la\" shortens to \"l'\".",
+   "prompt_ja": "「私は水を飲みます」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"I drink water\".",
+   "hint_ja": "ヒント: bevo(ベーヴォ)=飲む(私は)、acqua(アックア)=水(女性名詞)",
+   "hint_en": "Hint: bevo (ベーヴォ) = I drink; acqua (アックア) = water (f)",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "Bevo",
+    "l'acqua"
+   ]
+  },
+  {
+   "id": "s1-006",
+   "type": "listening",
+   "grammarStep": 1,
+   "vocab": [
+    "bevo",
+    "acqua"
+   ],
+   "answer_tgt": "Bevo l'acqua",
+   "answer_variants": [
+    "io bevo l'acqua",
+    "Bevo acqua"
+   ],
+   "answer_kana": "ベーヴォ ラックア",
+   "feedback_correct_ja": "正解!「Bevo l'acqua」(ベーヴォ ラックア)。acqua は女性名詞で母音始まりなので、la が l' に縮まります。",
+   "feedback_correct_en": "Correct! \"Bevo l'acqua\" (ベーヴォ ラックア). \"acqua\" is feminine and starts with a vowel, so \"la\" shortens to \"l'\".",
+   "feedback_wrong_ja": "惜しい!正しくは「Bevo l'acqua」(ベーヴォ ラックア)です。acqua は女性名詞で母音始まりなので、la が l' に縮まります。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Bevo l'acqua\" (ベーヴォ ラックア). \"acqua\" is feminine and starts with a vowel, so \"la\" shortens to \"l'\".",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "Bevo l'acqua",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s1-007",
+   "type": "normal",
+   "grammarStep": 1,
+   "vocab": [
+    "leggo",
+    "libro"
+   ],
+   "answer_tgt": "Leggo un libro",
+   "answer_variants": [
+    "io leggo un libro"
+   ],
+   "answer_kana": "レッゴ ウン リーブロ",
+   "feedback_correct_ja": "正解!「Leggo un libro」(レッゴ ウン リーブロ)。libro は男性名詞なので un(一冊の)を使います。",
+   "feedback_correct_en": "Correct! \"Leggo un libro\" (レッゴ ウン リーブロ). \"libro\" is masculine, so \"un\" (a).",
+   "feedback_wrong_ja": "惜しい!正しくは「Leggo un libro」(レッゴ ウン リーブロ)です。libro は男性名詞なので un(一冊の)を使います。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Leggo un libro\" (レッゴ ウン リーブロ). \"libro\" is masculine, so \"un\" (a).",
+   "prompt_ja": "「私は本を読みます」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"I read a book\".",
+   "hint_ja": "ヒント: leggo(レッゴ)=読む(私は)、libro(リーブロ)=本(男性名詞)",
+   "hint_en": "Hint: leggo (レッゴ) = I read; libro (リーブロ) = book (m)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s1-008",
+   "type": "reorder",
+   "grammarStep": 1,
+   "vocab": [
+    "leggo",
+    "libro"
+   ],
+   "answer_tgt": "Leggo un libro",
+   "answer_variants": [
+    "io leggo un libro"
+   ],
+   "answer_kana": "レッゴ ウン リーブロ",
+   "feedback_correct_ja": "正解!「Leggo un libro」(レッゴ ウン リーブロ)。libro は男性名詞なので un(一冊の)を使います。",
+   "feedback_correct_en": "Correct! \"Leggo un libro\" (レッゴ ウン リーブロ). \"libro\" is masculine, so \"un\" (a).",
+   "feedback_wrong_ja": "惜しい!正しくは「Leggo un libro」(レッゴ ウン リーブロ)です。libro は男性名詞なので un(一冊の)を使います。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Leggo un libro\" (レッゴ ウン リーブロ). \"libro\" is masculine, so \"un\" (a).",
+   "prompt_ja": "「私は本を読みます」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"I read a book\".",
+   "hint_ja": "ヒント: leggo(レッゴ)=読む(私は)、libro(リーブロ)=本(男性名詞)",
+   "hint_en": "Hint: leggo (レッゴ) = I read; libro (リーブロ) = book (m)",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "Leggo",
+    "un",
+    "libro"
+   ]
+  },
+  {
+   "id": "s1-009",
+   "type": "normal",
+   "grammarStep": 1,
+   "vocab": [
+    "mangio",
+    "pane"
+   ],
+   "answer_tgt": "Mangio il pane",
+   "answer_variants": [
+    "io mangio il pane"
+   ],
+   "answer_kana": "マンジョ イル パーネ",
+   "feedback_correct_ja": "正解!「Mangio il pane」(マンジョ イル パーネ)。pane は男性名詞なので定冠詞は il です。",
+   "feedback_correct_en": "Correct! \"Mangio il pane\" (マンジョ イル パーネ). \"pane\" is masculine, so the definite article is \"il\".",
+   "feedback_wrong_ja": "惜しい!正しくは「Mangio il pane」(マンジョ イル パーネ)です。pane は男性名詞なので定冠詞は il です。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Mangio il pane\" (マンジョ イル パーネ). \"pane\" is masculine, so the definite article is \"il\".",
+   "prompt_ja": "「私はパンを食べます」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"I eat the bread\".",
+   "hint_ja": "ヒント: mangio(マンジョ)=食べる(私は)、pane(パーネ)=パン(男性名詞)",
+   "hint_en": "Hint: mangio (マンジョ) = I eat; pane (パーネ) = bread (m)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s1-010",
+   "type": "listening",
+   "grammarStep": 1,
+   "vocab": [
+    "mangio",
+    "pane"
+   ],
+   "answer_tgt": "Mangio il pane",
+   "answer_variants": [
+    "io mangio il pane"
+   ],
+   "answer_kana": "マンジョ イル パーネ",
+   "feedback_correct_ja": "正解!「Mangio il pane」(マンジョ イル パーネ)。pane は男性名詞なので定冠詞は il です。",
+   "feedback_correct_en": "Correct! \"Mangio il pane\" (マンジョ イル パーネ). \"pane\" is masculine, so the definite article is \"il\".",
+   "feedback_wrong_ja": "惜しい!正しくは「Mangio il pane」(マンジョ イル パーネ)です。pane は男性名詞なので定冠詞は il です。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Mangio il pane\" (マンジョ イル パーネ). \"pane\" is masculine, so the definite article is \"il\".",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "Mangio il pane",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s1-011",
+   "type": "normal",
+   "grammarStep": 1,
+   "vocab": [
+    "bevo",
+    "caffè"
+   ],
+   "answer_tgt": "Bevo un caffè",
+   "answer_variants": [
+    "io bevo un caffè"
+   ],
+   "answer_kana": "ベーヴォ ウン カッフェ",
+   "feedback_correct_ja": "正解!「Bevo un caffè」(ベーヴォ ウン カッフェ)。caffè の è は上にアクセント記号がつきます。男性名詞なので un。",
+   "feedback_correct_en": "Correct! \"Bevo un caffè\" (ベーヴォ ウン カッフェ). \"caffè\" carries the accent on è. Masculine, so \"un\".",
+   "feedback_wrong_ja": "惜しい!正しくは「Bevo un caffè」(ベーヴォ ウン カッフェ)です。caffè の è は上にアクセント記号がつきます。男性名詞なので un。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Bevo un caffè\" (ベーヴォ ウン カッフェ). \"caffè\" carries the accent on è. Masculine, so \"un\".",
+   "prompt_ja": "「私はコーヒーを飲みます」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"I drink a coffee\".",
+   "hint_ja": "ヒント: bevo(ベーヴォ)=飲む(私は)、caffè(カッフェ)=コーヒー(男性名詞)",
+   "hint_en": "Hint: bevo (ベーヴォ) = I drink; caffè (カッフェ) = coffee (m)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s1-012",
+   "type": "reorder",
+   "grammarStep": 1,
+   "vocab": [
+    "bevo",
+    "caffè"
+   ],
+   "answer_tgt": "Bevo un caffè",
+   "answer_variants": [
+    "io bevo un caffè"
+   ],
+   "answer_kana": "ベーヴォ ウン カッフェ",
+   "feedback_correct_ja": "正解!「Bevo un caffè」(ベーヴォ ウン カッフェ)。caffè の è は上にアクセント記号がつきます。男性名詞なので un。",
+   "feedback_correct_en": "Correct! \"Bevo un caffè\" (ベーヴォ ウン カッフェ). \"caffè\" carries the accent on è. Masculine, so \"un\".",
+   "feedback_wrong_ja": "惜しい!正しくは「Bevo un caffè」(ベーヴォ ウン カッフェ)です。caffè の è は上にアクセント記号がつきます。男性名詞なので un。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Bevo un caffè\" (ベーヴォ ウン カッフェ). \"caffè\" carries the accent on è. Masculine, so \"un\".",
+   "prompt_ja": "「私はコーヒーを飲みます」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"I drink a coffee\".",
+   "hint_ja": "ヒント: bevo(ベーヴォ)=飲む(私は)、caffè(カッフェ)=コーヒー(男性名詞)",
+   "hint_en": "Hint: bevo (ベーヴォ) = I drink; caffè (カッフェ) = coffee (m)",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "Bevo",
+    "un",
+    "caffè"
+   ]
+  },
+  {
+   "id": "s1-013",
+   "type": "listening",
+   "grammarStep": 1,
+   "vocab": [
+    "bevo",
+    "caffè"
+   ],
+   "answer_tgt": "Bevo un caffè",
+   "answer_variants": [
+    "io bevo un caffè"
+   ],
+   "answer_kana": "ベーヴォ ウン カッフェ",
+   "feedback_correct_ja": "正解!「Bevo un caffè」(ベーヴォ ウン カッフェ)。caffè の è は上にアクセント記号がつきます。男性名詞なので un。",
+   "feedback_correct_en": "Correct! \"Bevo un caffè\" (ベーヴォ ウン カッフェ). \"caffè\" carries the accent on è. Masculine, so \"un\".",
+   "feedback_wrong_ja": "惜しい!正しくは「Bevo un caffè」(ベーヴォ ウン カッフェ)です。caffè の è は上にアクセント記号がつきます。男性名詞なので un。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Bevo un caffè\" (ベーヴォ ウン カッフェ). \"caffè\" carries the accent on è. Masculine, so \"un\".",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "Bevo un caffè",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s1-014",
+   "type": "normal",
+   "grammarStep": 1,
+   "vocab": [
+    "leggo",
+    "libro"
+   ],
+   "answer_tgt": "Leggo il libro",
+   "answer_variants": [
+    "io leggo il libro"
+   ],
+   "answer_kana": "レッゴ イル リーブロ",
+   "feedback_correct_ja": "正解!「Leggo il libro」(レッゴ イル リーブロ)。「その本」のように特定のものには定冠詞 il を使います。",
+   "feedback_correct_en": "Correct! \"Leggo il libro\" (レッゴ イル リーブロ). A specific item (\"the book\") takes the definite article \"il\".",
+   "feedback_wrong_ja": "惜しい!正しくは「Leggo il libro」(レッゴ イル リーブロ)です。「その本」のように特定のものには定冠詞 il を使います。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Leggo il libro\" (レッゴ イル リーブロ). A specific item (\"the book\") takes the definite article \"il\".",
+   "prompt_ja": "「私はその本を読みます」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"I read the book\".",
+   "hint_ja": "ヒント: leggo(レッゴ)=読む(私は)、libro(リーブロ)=本(男性名詞)",
+   "hint_en": "Hint: leggo (レッゴ) = I read; libro (リーブロ) = book (m)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s1-015",
+   "type": "normal",
+   "grammarStep": 1,
+   "vocab": [
+    "mangio",
+    "pizza"
+   ],
+   "answer_tgt": "Mangio la pizza",
+   "answer_variants": [
+    "io mangio la pizza"
+   ],
+   "answer_kana": "マンジョ ラ ピッツァ",
+   "feedback_correct_ja": "正解!「Mangio la pizza」(マンジョ ラ ピッツァ)。pizza は女性名詞なので la。zz は「ッツ」と詰まる音です。",
+   "feedback_correct_en": "Correct! \"Mangio la pizza\" (マンジョ ラ ピッツァ). \"pizza\" is feminine, so \"la\". The \"zz\" is a doubled \"tts\" sound.",
+   "feedback_wrong_ja": "惜しい!正しくは「Mangio la pizza」(マンジョ ラ ピッツァ)です。pizza は女性名詞なので la。zz は「ッツ」と詰まる音です。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Mangio la pizza\" (マンジョ ラ ピッツァ). \"pizza\" is feminine, so \"la\". The \"zz\" is a doubled \"tts\" sound.",
+   "prompt_ja": "「私はピザを食べます」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"I eat the pizza\".",
+   "hint_ja": "ヒント: mangio(マンジョ)=食べる(私は)、pizza(ピッツァ)=ピザ(女性名詞)",
+   "hint_en": "Hint: mangio (マンジョ) = I eat; pizza (ピッツァ) = pizza (f)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s1-016",
+   "type": "reorder",
+   "grammarStep": 1,
+   "vocab": [
+    "mangio",
+    "pizza"
+   ],
+   "answer_tgt": "Mangio la pizza",
+   "answer_variants": [
+    "io mangio la pizza"
+   ],
+   "answer_kana": "マンジョ ラ ピッツァ",
+   "feedback_correct_ja": "正解!「Mangio la pizza」(マンジョ ラ ピッツァ)。pizza は女性名詞なので la。zz は「ッツ」と詰まる音です。",
+   "feedback_correct_en": "Correct! \"Mangio la pizza\" (マンジョ ラ ピッツァ). \"pizza\" is feminine, so \"la\". The \"zz\" is a doubled \"tts\" sound.",
+   "feedback_wrong_ja": "惜しい!正しくは「Mangio la pizza」(マンジョ ラ ピッツァ)です。pizza は女性名詞なので la。zz は「ッツ」と詰まる音です。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Mangio la pizza\" (マンジョ ラ ピッツァ). \"pizza\" is feminine, so \"la\". The \"zz\" is a doubled \"tts\" sound.",
+   "prompt_ja": "「私はピザを食べます」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"I eat the pizza\".",
+   "hint_ja": "ヒント: mangio(マンジョ)=食べる(私は)、pizza(ピッツァ)=ピザ(女性名詞)",
+   "hint_en": "Hint: mangio (マンジョ) = I eat; pizza (ピッツァ) = pizza (f)",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "Mangio",
+    "la",
+    "pizza"
+   ]
+  },
+  {
+   "id": "s1-017",
+   "type": "listening",
+   "grammarStep": 1,
+   "vocab": [
+    "mangio",
+    "pizza"
+   ],
+   "answer_tgt": "Mangio la pizza",
+   "answer_variants": [
+    "io mangio la pizza"
+   ],
+   "answer_kana": "マンジョ ラ ピッツァ",
+   "feedback_correct_ja": "正解!「Mangio la pizza」(マンジョ ラ ピッツァ)。pizza は女性名詞なので la。zz は「ッツ」と詰まる音です。",
+   "feedback_correct_en": "Correct! \"Mangio la pizza\" (マンジョ ラ ピッツァ). \"pizza\" is feminine, so \"la\". The \"zz\" is a doubled \"tts\" sound.",
+   "feedback_wrong_ja": "惜しい!正しくは「Mangio la pizza」(マンジョ ラ ピッツァ)です。pizza は女性名詞なので la。zz は「ッツ」と詰まる音です。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Mangio la pizza\" (マンジョ ラ ピッツァ). \"pizza\" is feminine, so \"la\". The \"zz\" is a doubled \"tts\" sound.",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "Mangio la pizza",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s1-018",
+   "type": "normal",
+   "grammarStep": 1,
+   "vocab": [
+    "bevo",
+    "latte"
+   ],
+   "answer_tgt": "Bevo il latte",
+   "answer_variants": [
+    "io bevo il latte"
+   ],
+   "answer_kana": "ベーヴォ イル ラッテ",
+   "feedback_correct_ja": "正解!「Bevo il latte」(ベーヴォ イル ラッテ)。latte は男性名詞なので il。tt は「ッ」と詰める音です。",
+   "feedback_correct_en": "Correct! \"Bevo il latte\" (ベーヴォ イル ラッテ). \"latte\" is masculine, so \"il\". \"tt\" is a doubled consonant.",
+   "feedback_wrong_ja": "惜しい!正しくは「Bevo il latte」(ベーヴォ イル ラッテ)です。latte は男性名詞なので il。tt は「ッ」と詰める音です。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Bevo il latte\" (ベーヴォ イル ラッテ). \"latte\" is masculine, so \"il\". \"tt\" is a doubled consonant.",
+   "prompt_ja": "「私は牛乳を飲みます」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"I drink the milk\".",
+   "hint_ja": "ヒント: bevo(ベーヴォ)=飲む(私は)、latte(ラッテ)=牛乳(男性名詞)",
+   "hint_en": "Hint: bevo (ベーヴォ) = I drink; latte (ラッテ) = milk (m)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s1-019",
+   "type": "listening",
+   "grammarStep": 1,
+   "vocab": [
+    "bevo",
+    "latte"
+   ],
+   "answer_tgt": "Bevo il latte",
+   "answer_variants": [
+    "io bevo il latte"
+   ],
+   "answer_kana": "ベーヴォ イル ラッテ",
+   "feedback_correct_ja": "正解!「Bevo il latte」(ベーヴォ イル ラッテ)。latte は男性名詞なので il。tt は「ッ」と詰める音です。",
+   "feedback_correct_en": "Correct! \"Bevo il latte\" (ベーヴォ イル ラッテ). \"latte\" is masculine, so \"il\". \"tt\" is a doubled consonant.",
+   "feedback_wrong_ja": "惜しい!正しくは「Bevo il latte」(ベーヴォ イル ラッテ)です。latte は男性名詞なので il。tt は「ッ」と詰める音です。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Bevo il latte\" (ベーヴォ イル ラッテ). \"latte\" is masculine, so \"il\". \"tt\" is a doubled consonant.",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "Bevo il latte",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s1-020",
+   "type": "normal",
+   "grammarStep": 1,
+   "vocab": [
+    "mangio",
+    "gelato"
+   ],
+   "answer_tgt": "Mangio un gelato",
+   "answer_variants": [
+    "io mangio un gelato"
+   ],
+   "answer_kana": "マンジョ ウン ジェラート",
+   "feedback_correct_ja": "正解!「Mangio un gelato」(マンジョ ウン ジェラート)。gelato は男性名詞なので un。gi は「ジ」と読みます。",
+   "feedback_correct_en": "Correct! \"Mangio un gelato\" (マンジョ ウン ジェラート). \"gelato\" is masculine, so \"un\". \"ge\" is read \"je\".",
+   "feedback_wrong_ja": "惜しい!正しくは「Mangio un gelato」(マンジョ ウン ジェラート)です。gelato は男性名詞なので un。gi は「ジ」と読みます。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Mangio un gelato\" (マンジョ ウン ジェラート). \"gelato\" is masculine, so \"un\". \"ge\" is read \"je\".",
+   "prompt_ja": "「私はジェラートを食べます」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"I eat an ice cream\".",
+   "hint_ja": "ヒント: mangio(マンジョ)=食べる(私は)、gelato(ジェラート)=ジェラート(男性名詞)",
+   "hint_en": "Hint: mangio (マンジョ) = I eat; gelato (ジェラート) = ice cream (m)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s1-021",
+   "type": "reorder",
+   "grammarStep": 1,
+   "vocab": [
+    "mangio",
+    "gelato"
+   ],
+   "answer_tgt": "Mangio un gelato",
+   "answer_variants": [
+    "io mangio un gelato"
+   ],
+   "answer_kana": "マンジョ ウン ジェラート",
+   "feedback_correct_ja": "正解!「Mangio un gelato」(マンジョ ウン ジェラート)。gelato は男性名詞なので un。gi は「ジ」と読みます。",
+   "feedback_correct_en": "Correct! \"Mangio un gelato\" (マンジョ ウン ジェラート). \"gelato\" is masculine, so \"un\". \"ge\" is read \"je\".",
+   "feedback_wrong_ja": "惜しい!正しくは「Mangio un gelato」(マンジョ ウン ジェラート)です。gelato は男性名詞なので un。gi は「ジ」と読みます。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Mangio un gelato\" (マンジョ ウン ジェラート). \"gelato\" is masculine, so \"un\". \"ge\" is read \"je\".",
+   "prompt_ja": "「私はジェラートを食べます」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"I eat an ice cream\".",
+   "hint_ja": "ヒント: mangio(マンジョ)=食べる(私は)、gelato(ジェラート)=ジェラート(男性名詞)",
+   "hint_en": "Hint: mangio (マンジョ) = I eat; gelato (ジェラート) = ice cream (m)",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "Mangio",
+    "un",
+    "gelato"
+   ]
+  },
+  {
+   "id": "s1-022",
+   "type": "normal",
+   "grammarStep": 1,
+   "vocab": [
+    "mangio",
+    "pane",
+    "e",
+    "bevo",
+    "latte"
+   ],
+   "answer_tgt": "Mangio il pane e bevo il latte",
+   "answer_variants": [
+    "io mangio il pane e bevo il latte"
+   ],
+   "answer_kana": "マンジョ イル パーネ エ ベーヴォ イル ラッテ",
+   "feedback_correct_ja": "正解!「Mangio il pane e bevo il latte」(マンジョ イル パーネ エ ベーヴォ イル ラッテ)。2つの動作は e(〜と、そして)でつなぎます。動詞はそれぞれ活用させます。",
+   "feedback_correct_en": "Correct! \"Mangio il pane e bevo il latte\" (マンジョ イル パーネ エ ベーヴォ イル ラッテ). Join two actions with \"e\" (and). Each verb is conjugated.",
+   "feedback_wrong_ja": "惜しい!正しくは「Mangio il pane e bevo il latte」(マンジョ イル パーネ エ ベーヴォ イル ラッテ)です。2つの動作は e(〜と、そして)でつなぎます。動詞はそれぞれ活用させます。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Mangio il pane e bevo il latte\" (マンジョ イル パーネ エ ベーヴォ イル ラッテ). Join two actions with \"e\" (and). Each verb is conjugated.",
+   "prompt_ja": "「私はパンを食べて、牛乳を飲みます」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"I eat the bread and drink the milk\".",
+   "hint_ja": "ヒント: mangio(マンジョ)=食べる(私は)、pane(パーネ)=パン(男性名詞)、e(エ)=〜と、そして、bevo(ベーヴォ)=飲む(私は)、latte(ラッテ)=牛乳(男性名詞)",
+   "hint_en": "Hint: mangio (マンジョ) = I eat; pane (パーネ) = bread (m); e (エ) = and; bevo (ベーヴォ) = I drink; latte (ラッテ) = milk (m)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s1-023",
+   "type": "reorder",
+   "grammarStep": 1,
+   "vocab": [
+    "mangio",
+    "pane",
+    "e",
+    "bevo",
+    "latte"
+   ],
+   "answer_tgt": "Mangio il pane e bevo il latte",
+   "answer_variants": [
+    "io mangio il pane e bevo il latte"
+   ],
+   "answer_kana": "マンジョ イル パーネ エ ベーヴォ イル ラッテ",
+   "feedback_correct_ja": "正解!「Mangio il pane e bevo il latte」(マンジョ イル パーネ エ ベーヴォ イル ラッテ)。2つの動作は e(〜と、そして)でつなぎます。動詞はそれぞれ活用させます。",
+   "feedback_correct_en": "Correct! \"Mangio il pane e bevo il latte\" (マンジョ イル パーネ エ ベーヴォ イル ラッテ). Join two actions with \"e\" (and). Each verb is conjugated.",
+   "feedback_wrong_ja": "惜しい!正しくは「Mangio il pane e bevo il latte」(マンジョ イル パーネ エ ベーヴォ イル ラッテ)です。2つの動作は e(〜と、そして)でつなぎます。動詞はそれぞれ活用させます。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Mangio il pane e bevo il latte\" (マンジョ イル パーネ エ ベーヴォ イル ラッテ). Join two actions with \"e\" (and). Each verb is conjugated.",
+   "prompt_ja": "「私はパンを食べて、牛乳を飲みます」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"I eat the bread and drink the milk\".",
+   "hint_ja": "ヒント: mangio(マンジョ)=食べる(私は)、pane(パーネ)=パン(男性名詞)、e(エ)=〜と、そして、bevo(ベーヴォ)=飲む(私は)、latte(ラッテ)=牛乳(男性名詞)",
+   "hint_en": "Hint: mangio (マンジョ) = I eat; pane (パーネ) = bread (m); e (エ) = and; bevo (ベーヴォ) = I drink; latte (ラッテ) = milk (m)",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "Mangio",
+    "il",
+    "pane",
+    "e",
+    "bevo",
+    "il",
+    "latte"
+   ]
+  },
+  {
+   "id": "s1-024",
+   "type": "listening",
+   "grammarStep": 1,
+   "vocab": [
+    "mangio",
+    "pane",
+    "e",
+    "bevo",
+    "latte"
+   ],
+   "answer_tgt": "Mangio il pane e bevo il latte",
+   "answer_variants": [
+    "io mangio il pane e bevo il latte"
+   ],
+   "answer_kana": "マンジョ イル パーネ エ ベーヴォ イル ラッテ",
+   "feedback_correct_ja": "正解!「Mangio il pane e bevo il latte」(マンジョ イル パーネ エ ベーヴォ イル ラッテ)。2つの動作は e(〜と、そして)でつなぎます。動詞はそれぞれ活用させます。",
+   "feedback_correct_en": "Correct! \"Mangio il pane e bevo il latte\" (マンジョ イル パーネ エ ベーヴォ イル ラッテ). Join two actions with \"e\" (and). Each verb is conjugated.",
+   "feedback_wrong_ja": "惜しい!正しくは「Mangio il pane e bevo il latte」(マンジョ イル パーネ エ ベーヴォ イル ラッテ)です。2つの動作は e(〜と、そして)でつなぎます。動詞はそれぞれ活用させます。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Mangio il pane e bevo il latte\" (マンジョ イル パーネ エ ベーヴォ イル ラッテ). Join two actions with \"e\" (and). Each verb is conjugated.",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "Mangio il pane e bevo il latte",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s1-025",
+   "type": "normal",
+   "grammarStep": 1,
+   "vocab": [
+    "leggo",
+    "libro",
+    "e",
+    "bevo",
+    "caffè"
+   ],
+   "answer_tgt": "Leggo un libro e bevo un caffè",
+   "answer_variants": [
+    "io leggo un libro e bevo un caffè"
+   ],
+   "answer_kana": "レッゴ ウン リーブロ エ ベーヴォ ウン カッフェ",
+   "feedback_correct_ja": "正解!「Leggo un libro e bevo un caffè」(レッゴ ウン リーブロ エ ベーヴォ ウン カッフェ)。e は「エ」と短く読みます。文の中でも動詞は毎回きちんと活用します。",
+   "feedback_correct_en": "Correct! \"Leggo un libro e bevo un caffè\" (レッゴ ウン リーブロ エ ベーヴォ ウン カッフェ). \"e\" is read short, \"eh\". Each verb is conjugated in turn.",
+   "feedback_wrong_ja": "惜しい!正しくは「Leggo un libro e bevo un caffè」(レッゴ ウン リーブロ エ ベーヴォ ウン カッフェ)です。e は「エ」と短く読みます。文の中でも動詞は毎回きちんと活用します。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Leggo un libro e bevo un caffè\" (レッゴ ウン リーブロ エ ベーヴォ ウン カッフェ). \"e\" is read short, \"eh\". Each verb is conjugated in turn.",
+   "prompt_ja": "「私は本を読んで、コーヒーを飲みます」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"I read a book and drink a coffee\".",
+   "hint_ja": "ヒント: leggo(レッゴ)=読む(私は)、libro(リーブロ)=本(男性名詞)、e(エ)=〜と、そして、bevo(ベーヴォ)=飲む(私は)、caffè(カッフェ)=コーヒー(男性名詞)",
+   "hint_en": "Hint: leggo (レッゴ) = I read; libro (リーブロ) = book (m); e (エ) = and; bevo (ベーヴォ) = I drink; caffè (カッフェ) = coffee (m)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s1-026",
+   "type": "reorder",
+   "grammarStep": 1,
+   "vocab": [
+    "leggo",
+    "libro",
+    "e",
+    "bevo",
+    "caffè"
+   ],
+   "answer_tgt": "Leggo un libro e bevo un caffè",
+   "answer_variants": [
+    "io leggo un libro e bevo un caffè"
+   ],
+   "answer_kana": "レッゴ ウン リーブロ エ ベーヴォ ウン カッフェ",
+   "feedback_correct_ja": "正解!「Leggo un libro e bevo un caffè」(レッゴ ウン リーブロ エ ベーヴォ ウン カッフェ)。e は「エ」と短く読みます。文の中でも動詞は毎回きちんと活用します。",
+   "feedback_correct_en": "Correct! \"Leggo un libro e bevo un caffè\" (レッゴ ウン リーブロ エ ベーヴォ ウン カッフェ). \"e\" is read short, \"eh\". Each verb is conjugated in turn.",
+   "feedback_wrong_ja": "惜しい!正しくは「Leggo un libro e bevo un caffè」(レッゴ ウン リーブロ エ ベーヴォ ウン カッフェ)です。e は「エ」と短く読みます。文の中でも動詞は毎回きちんと活用します。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Leggo un libro e bevo un caffè\" (レッゴ ウン リーブロ エ ベーヴォ ウン カッフェ). \"e\" is read short, \"eh\". Each verb is conjugated in turn.",
+   "prompt_ja": "「私は本を読んで、コーヒーを飲みます」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"I read a book and drink a coffee\".",
+   "hint_ja": "ヒント: leggo(レッゴ)=読む(私は)、libro(リーブロ)=本(男性名詞)、e(エ)=〜と、そして、bevo(ベーヴォ)=飲む(私は)、caffè(カッフェ)=コーヒー(男性名詞)",
+   "hint_en": "Hint: leggo (レッゴ) = I read; libro (リーブロ) = book (m); e (エ) = and; bevo (ベーヴォ) = I drink; caffè (カッフェ) = coffee (m)",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "Leggo",
+    "un",
+    "libro",
+    "e",
+    "bevo",
+    "un",
+    "caffè"
+   ]
+  },
+  {
+   "id": "s1-027",
+   "type": "listening",
+   "grammarStep": 1,
+   "vocab": [
+    "leggo",
+    "libro",
+    "e",
+    "bevo",
+    "caffè"
+   ],
+   "answer_tgt": "Leggo un libro e bevo un caffè",
+   "answer_variants": [
+    "io leggo un libro e bevo un caffè"
+   ],
+   "answer_kana": "レッゴ ウン リーブロ エ ベーヴォ ウン カッフェ",
+   "feedback_correct_ja": "正解!「Leggo un libro e bevo un caffè」(レッゴ ウン リーブロ エ ベーヴォ ウン カッフェ)。e は「エ」と短く読みます。文の中でも動詞は毎回きちんと活用します。",
+   "feedback_correct_en": "Correct! \"Leggo un libro e bevo un caffè\" (レッゴ ウン リーブロ エ ベーヴォ ウン カッフェ). \"e\" is read short, \"eh\". Each verb is conjugated in turn.",
+   "feedback_wrong_ja": "惜しい!正しくは「Leggo un libro e bevo un caffè」(レッゴ ウン リーブロ エ ベーヴォ ウン カッフェ)です。e は「エ」と短く読みます。文の中でも動詞は毎回きちんと活用します。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Leggo un libro e bevo un caffè\" (レッゴ ウン リーブロ エ ベーヴォ ウン カッフェ). \"e\" is read short, \"eh\". Each verb is conjugated in turn.",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "Leggo un libro e bevo un caffè",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s1-028",
+   "type": "normal",
+   "grammarStep": 1,
+   "vocab": [
+    "mangio",
+    "mela",
+    "e",
+    "leggo",
+    "libro"
+   ],
+   "answer_tgt": "Mangio una mela e leggo un libro",
+   "answer_variants": [
+    "io mangio una mela e leggo un libro"
+   ],
+   "answer_kana": "マンジョ ウナ メーラ エ レッゴ ウン リーブロ",
+   "feedback_correct_ja": "正解!「Mangio una mela e leggo un libro」(マンジョ ウナ メーラ エ レッゴ ウン リーブロ)。男性名詞には un、女性名詞には una。名詞ごとに冠詞を選びます。",
+   "feedback_correct_en": "Correct! \"Mangio una mela e leggo un libro\" (マンジョ ウナ メーラ エ レッゴ ウン リーブロ). Pick the article for each noun: \"un\" (m), \"una\" (f).",
+   "feedback_wrong_ja": "惜しい!正しくは「Mangio una mela e leggo un libro」(マンジョ ウナ メーラ エ レッゴ ウン リーブロ)です。男性名詞には un、女性名詞には una。名詞ごとに冠詞を選びます。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Mangio una mela e leggo un libro\" (マンジョ ウナ メーラ エ レッゴ ウン リーブロ). Pick the article for each noun: \"un\" (m), \"una\" (f).",
+   "prompt_ja": "「私はりんごを食べて、本を読みます」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"I eat an apple and read a book\".",
+   "hint_ja": "ヒント: mangio(マンジョ)=食べる(私は)、mela(メーラ)=りんご(女性名詞)、e(エ)=〜と、そして、leggo(レッゴ)=読む(私は)、libro(リーブロ)=本(男性名詞)",
+   "hint_en": "Hint: mangio (マンジョ) = I eat; mela (メーラ) = apple (f); e (エ) = and; leggo (レッゴ) = I read; libro (リーブロ) = book (m)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s2-001",
+   "type": "normal",
+   "grammarStep": 2,
+   "vocab": [
+    "sono",
+    "giapponese"
+   ],
+   "answer_tgt": "Sono giapponese",
+   "answer_variants": [
+    "io sono giapponese"
+   ],
+   "answer_kana": "ソーノ ジャッポネーゼ",
+   "feedback_correct_ja": "正解!「Sono giapponese」(ソーノ ジャッポネーゼ)。sono は essere(〜です)の「私は」の形。giapponese は男女どちらにも同じ形です。",
+   "feedback_correct_en": "Correct! \"Sono giapponese\" (ソーノ ジャッポネーゼ). \"sono\" is \"I am\" (essere). \"giapponese\" is the same for men and women.",
+   "feedback_wrong_ja": "惜しい!正しくは「Sono giapponese」(ソーノ ジャッポネーゼ)です。sono は essere(〜です)の「私は」の形。giapponese は男女どちらにも同じ形です。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Sono giapponese\" (ソーノ ジャッポネーゼ). \"sono\" is \"I am\" (essere). \"giapponese\" is the same for men and women.",
+   "prompt_ja": "「私は日本人です」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"I am Japanese\".",
+   "hint_ja": "ヒント: sono(ソーノ)=〜です(私は)、giapponese(ジャッポネーゼ)=日本人・日本の",
+   "hint_en": "Hint: sono (ソーノ) = I am; giapponese (ジャッポネーゼ) = Japanese",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s2-002",
+   "type": "reorder",
+   "grammarStep": 2,
+   "vocab": [
+    "sono",
+    "giapponese"
+   ],
+   "answer_tgt": "Sono giapponese",
+   "answer_variants": [
+    "io sono giapponese"
+   ],
+   "answer_kana": "ソーノ ジャッポネーゼ",
+   "feedback_correct_ja": "正解!「Sono giapponese」(ソーノ ジャッポネーゼ)。sono は essere(〜です)の「私は」の形。giapponese は男女どちらにも同じ形です。",
+   "feedback_correct_en": "Correct! \"Sono giapponese\" (ソーノ ジャッポネーゼ). \"sono\" is \"I am\" (essere). \"giapponese\" is the same for men and women.",
+   "feedback_wrong_ja": "惜しい!正しくは「Sono giapponese」(ソーノ ジャッポネーゼ)です。sono は essere(〜です)の「私は」の形。giapponese は男女どちらにも同じ形です。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Sono giapponese\" (ソーノ ジャッポネーゼ). \"sono\" is \"I am\" (essere). \"giapponese\" is the same for men and women.",
+   "prompt_ja": "「私は日本人です」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"I am Japanese\".",
+   "hint_ja": "ヒント: sono(ソーノ)=〜です(私は)、giapponese(ジャッポネーゼ)=日本人・日本の",
+   "hint_en": "Hint: sono (ソーノ) = I am; giapponese (ジャッポネーゼ) = Japanese",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "Sono",
+    "giapponese"
+   ]
+  },
+  {
+   "id": "s2-003",
+   "type": "listening",
+   "grammarStep": 2,
+   "vocab": [
+    "sono",
+    "giapponese"
+   ],
+   "answer_tgt": "Sono giapponese",
+   "answer_variants": [
+    "io sono giapponese"
+   ],
+   "answer_kana": "ソーノ ジャッポネーゼ",
+   "feedback_correct_ja": "正解!「Sono giapponese」(ソーノ ジャッポネーゼ)。sono は essere(〜です)の「私は」の形。giapponese は男女どちらにも同じ形です。",
+   "feedback_correct_en": "Correct! \"Sono giapponese\" (ソーノ ジャッポネーゼ). \"sono\" is \"I am\" (essere). \"giapponese\" is the same for men and women.",
+   "feedback_wrong_ja": "惜しい!正しくは「Sono giapponese」(ソーノ ジャッポネーゼ)です。sono は essere(〜です)の「私は」の形。giapponese は男女どちらにも同じ形です。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Sono giapponese\" (ソーノ ジャッポネーゼ). \"sono\" is \"I am\" (essere). \"giapponese\" is the same for men and women.",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "Sono giapponese",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s2-004",
+   "type": "normal",
+   "grammarStep": 2,
+   "vocab": [
+    "sono",
+    "studentessa"
+   ],
+   "answer_tgt": "Sono una studentessa",
+   "answer_variants": [
+    "io sono una studentessa"
+   ],
+   "answer_kana": "ソーノ ウナ ストゥデンテッサ",
+   "feedback_correct_ja": "正解!「Sono una studentessa」(ソーノ ウナ ストゥデンテッサ)。職業・身分にも冠詞がつきます。女性なら una studentessa、男性なら uno studente。",
+   "feedback_correct_en": "Correct! \"Sono una studentessa\" (ソーノ ウナ ストゥデンテッサ). Jobs/roles take an article too: \"una studentessa\" (f), \"uno studente\" (m).",
+   "feedback_wrong_ja": "惜しい!正しくは「Sono una studentessa」(ソーノ ウナ ストゥデンテッサ)です。職業・身分にも冠詞がつきます。女性なら una studentessa、男性なら uno studente。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Sono una studentessa\" (ソーノ ウナ ストゥデンテッサ). Jobs/roles take an article too: \"una studentessa\" (f), \"uno studente\" (m).",
+   "prompt_ja": "「私は学生です(女性)」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"I am a student (f)\".",
+   "hint_ja": "ヒント: sono(ソーノ)=〜です(私は)、studentessa(ストゥデンテッサ)=学生(女性)",
+   "hint_en": "Hint: sono (ソーノ) = I am; studentessa (ストゥデンテッサ) = student (f)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s2-005",
+   "type": "reorder",
+   "grammarStep": 2,
+   "vocab": [
+    "sono",
+    "studentessa"
+   ],
+   "answer_tgt": "Sono una studentessa",
+   "answer_variants": [
+    "io sono una studentessa"
+   ],
+   "answer_kana": "ソーノ ウナ ストゥデンテッサ",
+   "feedback_correct_ja": "正解!「Sono una studentessa」(ソーノ ウナ ストゥデンテッサ)。職業・身分にも冠詞がつきます。女性なら una studentessa、男性なら uno studente。",
+   "feedback_correct_en": "Correct! \"Sono una studentessa\" (ソーノ ウナ ストゥデンテッサ). Jobs/roles take an article too: \"una studentessa\" (f), \"uno studente\" (m).",
+   "feedback_wrong_ja": "惜しい!正しくは「Sono una studentessa」(ソーノ ウナ ストゥデンテッサ)です。職業・身分にも冠詞がつきます。女性なら una studentessa、男性なら uno studente。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Sono una studentessa\" (ソーノ ウナ ストゥデンテッサ). Jobs/roles take an article too: \"una studentessa\" (f), \"uno studente\" (m).",
+   "prompt_ja": "「私は学生です(女性)」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"I am a student (f)\".",
+   "hint_ja": "ヒント: sono(ソーノ)=〜です(私は)、studentessa(ストゥデンテッサ)=学生(女性)",
+   "hint_en": "Hint: sono (ソーノ) = I am; studentessa (ストゥデンテッサ) = student (f)",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "Sono",
+    "una",
+    "studentessa"
+   ]
+  },
+  {
+   "id": "s2-006",
+   "type": "listening",
+   "grammarStep": 2,
+   "vocab": [
+    "sono",
+    "studentessa"
+   ],
+   "answer_tgt": "Sono una studentessa",
+   "answer_variants": [
+    "io sono una studentessa"
+   ],
+   "answer_kana": "ソーノ ウナ ストゥデンテッサ",
+   "feedback_correct_ja": "正解!「Sono una studentessa」(ソーノ ウナ ストゥデンテッサ)。職業・身分にも冠詞がつきます。女性なら una studentessa、男性なら uno studente。",
+   "feedback_correct_en": "Correct! \"Sono una studentessa\" (ソーノ ウナ ストゥデンテッサ). Jobs/roles take an article too: \"una studentessa\" (f), \"uno studente\" (m).",
+   "feedback_wrong_ja": "惜しい!正しくは「Sono una studentessa」(ソーノ ウナ ストゥデンテッサ)です。職業・身分にも冠詞がつきます。女性なら una studentessa、男性なら uno studente。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Sono una studentessa\" (ソーノ ウナ ストゥデンテッサ). Jobs/roles take an article too: \"una studentessa\" (f), \"uno studente\" (m).",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "Sono una studentessa",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s2-007",
+   "type": "normal",
+   "grammarStep": 2,
+   "vocab": [
+    "sei",
+    "giapponese"
+   ],
+   "answer_tgt": "Sei giapponese?",
+   "answer_variants": [
+    "tu sei giapponese?"
+   ],
+   "answer_kana": "セーイ ジャッポネーゼ",
+   "feedback_correct_ja": "正解!「Sei giapponese?」(セーイ ジャッポネーゼ)。疑問文は語順を変えず、文末を上げて話します(書くときは ? をつけます)。",
+   "feedback_correct_en": "Correct! \"Sei giapponese?\" (セーイ ジャッポネーゼ). A yes/no question keeps the same word order; just raise your voice (add \"?\").",
+   "feedback_wrong_ja": "惜しい!正しくは「Sei giapponese?」(セーイ ジャッポネーゼ)です。疑問文は語順を変えず、文末を上げて話します(書くときは ? をつけます)。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Sei giapponese?\" (セーイ ジャッポネーゼ). A yes/no question keeps the same word order; just raise your voice (add \"?\").",
+   "prompt_ja": "「あなたは日本人ですか?」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"Are you Japanese?\".",
+   "hint_ja": "ヒント: sei(セーイ)=〜です(あなたは)、giapponese(ジャッポネーゼ)=日本人・日本の",
+   "hint_en": "Hint: sei (セーイ) = you are; giapponese (ジャッポネーゼ) = Japanese",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s2-008",
+   "type": "reorder",
+   "grammarStep": 2,
+   "vocab": [
+    "sei",
+    "giapponese"
+   ],
+   "answer_tgt": "Sei giapponese?",
+   "answer_variants": [
+    "tu sei giapponese?"
+   ],
+   "answer_kana": "セーイ ジャッポネーゼ",
+   "feedback_correct_ja": "正解!「Sei giapponese?」(セーイ ジャッポネーゼ)。疑問文は語順を変えず、文末を上げて話します(書くときは ? をつけます)。",
+   "feedback_correct_en": "Correct! \"Sei giapponese?\" (セーイ ジャッポネーゼ). A yes/no question keeps the same word order; just raise your voice (add \"?\").",
+   "feedback_wrong_ja": "惜しい!正しくは「Sei giapponese?」(セーイ ジャッポネーゼ)です。疑問文は語順を変えず、文末を上げて話します(書くときは ? をつけます)。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Sei giapponese?\" (セーイ ジャッポネーゼ). A yes/no question keeps the same word order; just raise your voice (add \"?\").",
+   "prompt_ja": "「あなたは日本人ですか?」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"Are you Japanese?\".",
+   "hint_ja": "ヒント: sei(セーイ)=〜です(あなたは)、giapponese(ジャッポネーゼ)=日本人・日本の",
+   "hint_en": "Hint: sei (セーイ) = you are; giapponese (ジャッポネーゼ) = Japanese",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "Sei",
+    "giapponese?"
+   ]
+  },
+  {
+   "id": "s2-009",
+   "type": "listening",
+   "grammarStep": 2,
+   "vocab": [
+    "sei",
+    "giapponese"
+   ],
+   "answer_tgt": "Sei giapponese?",
+   "answer_variants": [
+    "tu sei giapponese?"
+   ],
+   "answer_kana": "セーイ ジャッポネーゼ",
+   "feedback_correct_ja": "正解!「Sei giapponese?」(セーイ ジャッポネーゼ)。疑問文は語順を変えず、文末を上げて話します(書くときは ? をつけます)。",
+   "feedback_correct_en": "Correct! \"Sei giapponese?\" (セーイ ジャッポネーゼ). A yes/no question keeps the same word order; just raise your voice (add \"?\").",
+   "feedback_wrong_ja": "惜しい!正しくは「Sei giapponese?」(セーイ ジャッポネーゼ)です。疑問文は語順を変えず、文末を上げて話します(書くときは ? をつけます)。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Sei giapponese?\" (セーイ ジャッポネーゼ). A yes/no question keeps the same word order; just raise your voice (add \"?\").",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "Sei giapponese?",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s2-010",
+   "type": "normal",
+   "grammarStep": 2,
+   "vocab": [
+    "sei",
+    "studentessa"
+   ],
+   "answer_tgt": "Sei una studentessa?",
+   "answer_variants": [
+    "tu sei una studentessa?"
+   ],
+   "answer_kana": "セーイ ウナ ストゥデンテッサ",
+   "feedback_correct_ja": "正解!「Sei una studentessa?」(セーイ ウナ ストゥデンテッサ)。sei は「あなたは〜です」。親しい相手に使う形です。",
+   "feedback_correct_en": "Correct! \"Sei una studentessa?\" (セーイ ウナ ストゥデンテッサ). \"sei\" is \"you are\" (informal).",
+   "feedback_wrong_ja": "惜しい!正しくは「Sei una studentessa?」(セーイ ウナ ストゥデンテッサ)です。sei は「あなたは〜です」。親しい相手に使う形です。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Sei una studentessa?\" (セーイ ウナ ストゥデンテッサ). \"sei\" is \"you are\" (informal).",
+   "prompt_ja": "「あなたは学生ですか?(女性に)」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"Are you a student? (to a woman)\".",
+   "hint_ja": "ヒント: sei(セーイ)=〜です(あなたは)、studentessa(ストゥデンテッサ)=学生(女性)",
+   "hint_en": "Hint: sei (セーイ) = you are; studentessa (ストゥデンテッサ) = student (f)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s2-011",
+   "type": "normal",
+   "grammarStep": 2,
+   "vocab": [
+    "gatto",
+    "è",
+    "nero"
+   ],
+   "answer_tgt": "Il gatto è nero",
+   "answer_variants": [],
+   "answer_kana": "イル ガット エ ネーロ",
+   "feedback_correct_ja": "正解!「Il gatto è nero」(イル ガット エ ネーロ)。è(〜です)は「彼・彼女・それは」。形容詞は名詞の性に合わせます(男性 → nero)。",
+   "feedback_correct_en": "Correct! \"Il gatto è nero\" (イル ガット エ ネーロ). \"è\" means \"is\". The adjective matches the noun (masc. → \"nero\").",
+   "feedback_wrong_ja": "惜しい!正しくは「Il gatto è nero」(イル ガット エ ネーロ)です。è(〜です)は「彼・彼女・それは」。形容詞は名詞の性に合わせます(男性 → nero)。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Il gatto è nero\" (イル ガット エ ネーロ). \"è\" means \"is\". The adjective matches the noun (masc. → \"nero\").",
+   "prompt_ja": "「猫は黒いです」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"The cat is black\".",
+   "hint_ja": "ヒント: gatto(ガット)=猫(男性名詞)、è(エ)=〜です(彼・彼女・それは)、nero(ネーロ)=黒い(男性名詞に)",
+   "hint_en": "Hint: gatto (ガット) = cat (m); è (エ) = is; nero (ネーロ) = black (m)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s2-012",
+   "type": "reorder",
+   "grammarStep": 2,
+   "vocab": [
+    "gatto",
+    "è",
+    "nero"
+   ],
+   "answer_tgt": "Il gatto è nero",
+   "answer_variants": [],
+   "answer_kana": "イル ガット エ ネーロ",
+   "feedback_correct_ja": "正解!「Il gatto è nero」(イル ガット エ ネーロ)。è(〜です)は「彼・彼女・それは」。形容詞は名詞の性に合わせます(男性 → nero)。",
+   "feedback_correct_en": "Correct! \"Il gatto è nero\" (イル ガット エ ネーロ). \"è\" means \"is\". The adjective matches the noun (masc. → \"nero\").",
+   "feedback_wrong_ja": "惜しい!正しくは「Il gatto è nero」(イル ガット エ ネーロ)です。è(〜です)は「彼・彼女・それは」。形容詞は名詞の性に合わせます(男性 → nero)。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Il gatto è nero\" (イル ガット エ ネーロ). \"è\" means \"is\". The adjective matches the noun (masc. → \"nero\").",
+   "prompt_ja": "「猫は黒いです」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"The cat is black\".",
+   "hint_ja": "ヒント: gatto(ガット)=猫(男性名詞)、è(エ)=〜です(彼・彼女・それは)、nero(ネーロ)=黒い(男性名詞に)",
+   "hint_en": "Hint: gatto (ガット) = cat (m); è (エ) = is; nero (ネーロ) = black (m)",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "Il",
+    "gatto",
+    "è",
+    "nero"
+   ]
+  },
+  {
+   "id": "s2-013",
+   "type": "listening",
+   "grammarStep": 2,
+   "vocab": [
+    "gatto",
+    "è",
+    "nero"
+   ],
+   "answer_tgt": "Il gatto è nero",
+   "answer_variants": [],
+   "answer_kana": "イル ガット エ ネーロ",
+   "feedback_correct_ja": "正解!「Il gatto è nero」(イル ガット エ ネーロ)。è(〜です)は「彼・彼女・それは」。形容詞は名詞の性に合わせます(男性 → nero)。",
+   "feedback_correct_en": "Correct! \"Il gatto è nero\" (イル ガット エ ネーロ). \"è\" means \"is\". The adjective matches the noun (masc. → \"nero\").",
+   "feedback_wrong_ja": "惜しい!正しくは「Il gatto è nero」(イル ガット エ ネーロ)です。è(〜です)は「彼・彼女・それは」。形容詞は名詞の性に合わせます(男性 → nero)。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Il gatto è nero\" (イル ガット エ ネーロ). \"è\" means \"is\". The adjective matches the noun (masc. → \"nero\").",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "Il gatto è nero",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s2-014",
+   "type": "normal",
+   "grammarStep": 2,
+   "vocab": [
+    "mela",
+    "è",
+    "rossa"
+   ],
+   "answer_tgt": "La mela è rossa",
+   "answer_variants": [],
+   "answer_kana": "ラ メーラ エ ロッサ",
+   "feedback_correct_ja": "正解!「La mela è rossa」(ラ メーラ エ ロッサ)。mela は女性名詞なので形容詞も女性形 rossa(男性形は rosso)。",
+   "feedback_correct_en": "Correct! \"La mela è rossa\" (ラ メーラ エ ロッサ). \"mela\" is feminine, so the adjective is feminine too: \"rossa\" (masc. \"rosso\").",
+   "feedback_wrong_ja": "惜しい!正しくは「La mela è rossa」(ラ メーラ エ ロッサ)です。mela は女性名詞なので形容詞も女性形 rossa(男性形は rosso)。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"La mela è rossa\" (ラ メーラ エ ロッサ). \"mela\" is feminine, so the adjective is feminine too: \"rossa\" (masc. \"rosso\").",
+   "prompt_ja": "「りんごは赤いです」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"The apple is red\".",
+   "hint_ja": "ヒント: mela(メーラ)=りんご(女性名詞)、è(エ)=〜です(彼・彼女・それは)、rossa(ロッサ)=赤い(女性名詞に)",
+   "hint_en": "Hint: mela (メーラ) = apple (f); è (エ) = is; rossa (ロッサ) = red (f)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s2-015",
+   "type": "reorder",
+   "grammarStep": 2,
+   "vocab": [
+    "mela",
+    "è",
+    "rossa"
+   ],
+   "answer_tgt": "La mela è rossa",
+   "answer_variants": [],
+   "answer_kana": "ラ メーラ エ ロッサ",
+   "feedback_correct_ja": "正解!「La mela è rossa」(ラ メーラ エ ロッサ)。mela は女性名詞なので形容詞も女性形 rossa(男性形は rosso)。",
+   "feedback_correct_en": "Correct! \"La mela è rossa\" (ラ メーラ エ ロッサ). \"mela\" is feminine, so the adjective is feminine too: \"rossa\" (masc. \"rosso\").",
+   "feedback_wrong_ja": "惜しい!正しくは「La mela è rossa」(ラ メーラ エ ロッサ)です。mela は女性名詞なので形容詞も女性形 rossa(男性形は rosso)。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"La mela è rossa\" (ラ メーラ エ ロッサ). \"mela\" is feminine, so the adjective is feminine too: \"rossa\" (masc. \"rosso\").",
+   "prompt_ja": "「りんごは赤いです」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"The apple is red\".",
+   "hint_ja": "ヒント: mela(メーラ)=りんご(女性名詞)、è(エ)=〜です(彼・彼女・それは)、rossa(ロッサ)=赤い(女性名詞に)",
+   "hint_en": "Hint: mela (メーラ) = apple (f); è (エ) = is; rossa (ロッサ) = red (f)",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "La",
+    "mela",
+    "è",
+    "rossa"
+   ]
+  },
+  {
+   "id": "s2-016",
+   "type": "listening",
+   "grammarStep": 2,
+   "vocab": [
+    "mela",
+    "è",
+    "rossa"
+   ],
+   "answer_tgt": "La mela è rossa",
+   "answer_variants": [],
+   "answer_kana": "ラ メーラ エ ロッサ",
+   "feedback_correct_ja": "正解!「La mela è rossa」(ラ メーラ エ ロッサ)。mela は女性名詞なので形容詞も女性形 rossa(男性形は rosso)。",
+   "feedback_correct_en": "Correct! \"La mela è rossa\" (ラ メーラ エ ロッサ). \"mela\" is feminine, so the adjective is feminine too: \"rossa\" (masc. \"rosso\").",
+   "feedback_wrong_ja": "惜しい!正しくは「La mela è rossa」(ラ メーラ エ ロッサ)です。mela は女性名詞なので形容詞も女性形 rossa(男性形は rosso)。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"La mela è rossa\" (ラ メーラ エ ロッサ). \"mela\" is feminine, so the adjective is feminine too: \"rossa\" (masc. \"rosso\").",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "La mela è rossa",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s2-017",
+   "type": "normal",
+   "grammarStep": 2,
+   "vocab": [
+    "pane",
+    "è",
+    "buono"
+   ],
+   "answer_tgt": "Il pane è buono",
+   "answer_variants": [],
+   "answer_kana": "イル パーネ エ ブォーノ",
+   "feedback_correct_ja": "正解!「Il pane è buono」(イル パーネ エ ブォーノ)。pane は男性名詞なので buono(女性なら buona)。",
+   "feedback_correct_en": "Correct! \"Il pane è buono\" (イル パーネ エ ブォーノ). \"pane\" is masculine, so \"buono\" (fem. \"buona\").",
+   "feedback_wrong_ja": "惜しい!正しくは「Il pane è buono」(イル パーネ エ ブォーノ)です。pane は男性名詞なので buono(女性なら buona)。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Il pane è buono\" (イル パーネ エ ブォーノ). \"pane\" is masculine, so \"buono\" (fem. \"buona\").",
+   "prompt_ja": "「パンはおいしいです」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"The bread is good\".",
+   "hint_ja": "ヒント: pane(パーネ)=パン(男性名詞)、è(エ)=〜です(彼・彼女・それは)、buono(ブォーノ)=おいしい・良い(男性名詞に)",
+   "hint_en": "Hint: pane (パーネ) = bread (m); è (エ) = is; buono (ブォーノ) = good (m)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s2-018",
+   "type": "listening",
+   "grammarStep": 2,
+   "vocab": [
+    "pane",
+    "è",
+    "buono"
+   ],
+   "answer_tgt": "Il pane è buono",
+   "answer_variants": [],
+   "answer_kana": "イル パーネ エ ブォーノ",
+   "feedback_correct_ja": "正解!「Il pane è buono」(イル パーネ エ ブォーノ)。pane は男性名詞なので buono(女性なら buona)。",
+   "feedback_correct_en": "Correct! \"Il pane è buono\" (イル パーネ エ ブォーノ). \"pane\" is masculine, so \"buono\" (fem. \"buona\").",
+   "feedback_wrong_ja": "惜しい!正しくは「Il pane è buono」(イル パーネ エ ブォーノ)です。pane は男性名詞なので buono(女性なら buona)。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Il pane è buono\" (イル パーネ エ ブォーノ). \"pane\" is masculine, so \"buono\" (fem. \"buona\").",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "Il pane è buono",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s2-019",
+   "type": "normal",
+   "grammarStep": 2,
+   "vocab": [
+    "acqua",
+    "è",
+    "fredda"
+   ],
+   "answer_tgt": "L'acqua è fredda",
+   "answer_variants": [],
+   "answer_kana": "ラックア エ フレッダ",
+   "feedback_correct_ja": "正解!「L'acqua è fredda」(ラックア エ フレッダ)。acqua は女性名詞なので fredda。l'acqua の l' は la の縮まった形です。",
+   "feedback_correct_en": "Correct! \"L'acqua è fredda\" (ラックア エ フレッダ). \"acqua\" is feminine, so \"fredda\". \"l'\" is the shortened \"la\".",
+   "feedback_wrong_ja": "惜しい!正しくは「L'acqua è fredda」(ラックア エ フレッダ)です。acqua は女性名詞なので fredda。l'acqua の l' は la の縮まった形です。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"L'acqua è fredda\" (ラックア エ フレッダ). \"acqua\" is feminine, so \"fredda\". \"l'\" is the shortened \"la\".",
+   "prompt_ja": "「水は冷たいです」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"The water is cold\".",
+   "hint_ja": "ヒント: acqua(アックア)=水(女性名詞)、è(エ)=〜です(彼・彼女・それは)、fredda(フレッダ)=冷たい(女性名詞に)",
+   "hint_en": "Hint: acqua (アックア) = water (f); è (エ) = is; fredda (フレッダ) = cold (f)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s2-020",
+   "type": "reorder",
+   "grammarStep": 2,
+   "vocab": [
+    "acqua",
+    "è",
+    "fredda"
+   ],
+   "answer_tgt": "L'acqua è fredda",
+   "answer_variants": [],
+   "answer_kana": "ラックア エ フレッダ",
+   "feedback_correct_ja": "正解!「L'acqua è fredda」(ラックア エ フレッダ)。acqua は女性名詞なので fredda。l'acqua の l' は la の縮まった形です。",
+   "feedback_correct_en": "Correct! \"L'acqua è fredda\" (ラックア エ フレッダ). \"acqua\" is feminine, so \"fredda\". \"l'\" is the shortened \"la\".",
+   "feedback_wrong_ja": "惜しい!正しくは「L'acqua è fredda」(ラックア エ フレッダ)です。acqua は女性名詞なので fredda。l'acqua の l' は la の縮まった形です。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"L'acqua è fredda\" (ラックア エ フレッダ). \"acqua\" is feminine, so \"fredda\". \"l'\" is the shortened \"la\".",
+   "prompt_ja": "「水は冷たいです」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"The water is cold\".",
+   "hint_ja": "ヒント: acqua(アックア)=水(女性名詞)、è(エ)=〜です(彼・彼女・それは)、fredda(フレッダ)=冷たい(女性名詞に)",
+   "hint_en": "Hint: acqua (アックア) = water (f); è (エ) = is; fredda (フレッダ) = cold (f)",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "L'acqua",
+    "è",
+    "fredda"
+   ]
+  },
+  {
+   "id": "s2-021",
+   "type": "normal",
+   "grammarStep": 2,
+   "vocab": [
+    "caffè",
+    "è",
+    "caldo"
+   ],
+   "answer_tgt": "Il caffè è caldo",
+   "answer_variants": [],
+   "answer_kana": "イル カッフェ エ カルド",
+   "feedback_correct_ja": "正解!「Il caffè è caldo」(イル カッフェ エ カルド)。è(〜です)と e(と)は別の単語。アクセント記号の有無に注意しましょう。",
+   "feedback_correct_en": "Correct! \"Il caffè è caldo\" (イル カッフェ エ カルド). \"è\" (is) and \"e\" (and) are different words — watch the accent.",
+   "feedback_wrong_ja": "惜しい!正しくは「Il caffè è caldo」(イル カッフェ エ カルド)です。è(〜です)と e(と)は別の単語。アクセント記号の有無に注意しましょう。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Il caffè è caldo\" (イル カッフェ エ カルド). \"è\" (is) and \"e\" (and) are different words — watch the accent.",
+   "prompt_ja": "「コーヒーは熱いです」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"The coffee is hot\".",
+   "hint_ja": "ヒント: caffè(カッフェ)=コーヒー(男性名詞)、è(エ)=〜です(彼・彼女・それは)、caldo(カルド)=熱い(男性名詞に)",
+   "hint_en": "Hint: caffè (カッフェ) = coffee (m); è (エ) = is; caldo (カルド) = hot (m)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s2-022",
+   "type": "listening",
+   "grammarStep": 2,
+   "vocab": [
+    "caffè",
+    "è",
+    "caldo"
+   ],
+   "answer_tgt": "Il caffè è caldo",
+   "answer_variants": [],
+   "answer_kana": "イル カッフェ エ カルド",
+   "feedback_correct_ja": "正解!「Il caffè è caldo」(イル カッフェ エ カルド)。è(〜です)と e(と)は別の単語。アクセント記号の有無に注意しましょう。",
+   "feedback_correct_en": "Correct! \"Il caffè è caldo\" (イル カッフェ エ カルド). \"è\" (is) and \"e\" (and) are different words — watch the accent.",
+   "feedback_wrong_ja": "惜しい!正しくは「Il caffè è caldo」(イル カッフェ エ カルド)です。è(〜です)と e(と)は別の単語。アクセント記号の有無に注意しましょう。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Il caffè è caldo\" (イル カッフェ エ カルド). \"è\" (is) and \"e\" (and) are different words — watch the accent.",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "Il caffè è caldo",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s2-023",
+   "type": "normal",
+   "grammarStep": 2,
+   "vocab": [
+    "libro",
+    "è",
+    "interessante"
+   ],
+   "answer_tgt": "Il libro è interessante",
+   "answer_variants": [],
+   "answer_kana": "イル リーブロ エ インテレッサンテ",
+   "feedback_correct_ja": "正解!「Il libro è interessante」(イル リーブロ エ インテレッサンテ)。interessante は -e で終わるので男女同形です。",
+   "feedback_correct_en": "Correct! \"Il libro è interessante\" (イル リーブロ エ インテレッサンテ). \"interessante\" ends in -e, so masculine and feminine are the same.",
+   "feedback_wrong_ja": "惜しい!正しくは「Il libro è interessante」(イル リーブロ エ インテレッサンテ)です。interessante は -e で終わるので男女同形です。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Il libro è interessante\" (イル リーブロ エ インテレッサンテ). \"interessante\" ends in -e, so masculine and feminine are the same.",
+   "prompt_ja": "「その本はおもしろいです」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"The book is interesting\".",
+   "hint_ja": "ヒント: libro(リーブロ)=本(男性名詞)、è(エ)=〜です(彼・彼女・それは)、interessante(インテレッサンテ)=おもしろい",
+   "hint_en": "Hint: libro (リーブロ) = book (m); è (エ) = is; interessante (インテレッサンテ) = interesting",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s2-024",
+   "type": "reorder",
+   "grammarStep": 2,
+   "vocab": [
+    "libro",
+    "è",
+    "interessante"
+   ],
+   "answer_tgt": "Il libro è interessante",
+   "answer_variants": [],
+   "answer_kana": "イル リーブロ エ インテレッサンテ",
+   "feedback_correct_ja": "正解!「Il libro è interessante」(イル リーブロ エ インテレッサンテ)。interessante は -e で終わるので男女同形です。",
+   "feedback_correct_en": "Correct! \"Il libro è interessante\" (イル リーブロ エ インテレッサンテ). \"interessante\" ends in -e, so masculine and feminine are the same.",
+   "feedback_wrong_ja": "惜しい!正しくは「Il libro è interessante」(イル リーブロ エ インテレッサンテ)です。interessante は -e で終わるので男女同形です。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Il libro è interessante\" (イル リーブロ エ インテレッサンテ). \"interessante\" ends in -e, so masculine and feminine are the same.",
+   "prompt_ja": "「その本はおもしろいです」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"The book is interesting\".",
+   "hint_ja": "ヒント: libro(リーブロ)=本(男性名詞)、è(エ)=〜です(彼・彼女・それは)、interessante(インテレッサンテ)=おもしろい",
+   "hint_en": "Hint: libro (リーブロ) = book (m); è (エ) = is; interessante (インテレッサンテ) = interesting",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "Il",
+    "libro",
+    "è",
+    "interessante"
+   ]
+  },
+  {
+   "id": "s3-001",
+   "type": "normal",
+   "grammarStep": 3,
+   "vocab": [
+    "mangio",
+    "mele"
+   ],
+   "answer_tgt": "Mangio le mele",
+   "answer_variants": [
+    "io mangio le mele"
+   ],
+   "answer_kana": "マンジョ レ メーレ",
+   "feedback_correct_ja": "正解!「Mangio le mele」(マンジョ レ メーレ)。女性名詞の複数は -a → -e、冠詞は la → le。mela → mele。",
+   "feedback_correct_en": "Correct! \"Mangio le mele\" (マンジョ レ メーレ). Feminine plural: -a → -e, and \"la\" → \"le\". mela → mele.",
+   "feedback_wrong_ja": "惜しい!正しくは「Mangio le mele」(マンジョ レ メーレ)です。女性名詞の複数は -a → -e、冠詞は la → le。mela → mele。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Mangio le mele\" (マンジョ レ メーレ). Feminine plural: -a → -e, and \"la\" → \"le\". mela → mele.",
+   "prompt_ja": "「私はりんごを(複数)食べます」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"I eat the apples\".",
+   "hint_ja": "ヒント: mangio(マンジョ)=食べる(私は)、mele(メーレ)=りんご(複数)",
+   "hint_en": "Hint: mangio (マンジョ) = I eat; mele (メーレ) = apples",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s3-002",
+   "type": "reorder",
+   "grammarStep": 3,
+   "vocab": [
+    "mangio",
+    "mele"
+   ],
+   "answer_tgt": "Mangio le mele",
+   "answer_variants": [
+    "io mangio le mele"
+   ],
+   "answer_kana": "マンジョ レ メーレ",
+   "feedback_correct_ja": "正解!「Mangio le mele」(マンジョ レ メーレ)。女性名詞の複数は -a → -e、冠詞は la → le。mela → mele。",
+   "feedback_correct_en": "Correct! \"Mangio le mele\" (マンジョ レ メーレ). Feminine plural: -a → -e, and \"la\" → \"le\". mela → mele.",
+   "feedback_wrong_ja": "惜しい!正しくは「Mangio le mele」(マンジョ レ メーレ)です。女性名詞の複数は -a → -e、冠詞は la → le。mela → mele。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Mangio le mele\" (マンジョ レ メーレ). Feminine plural: -a → -e, and \"la\" → \"le\". mela → mele.",
+   "prompt_ja": "「私はりんごを(複数)食べます」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"I eat the apples\".",
+   "hint_ja": "ヒント: mangio(マンジョ)=食べる(私は)、mele(メーレ)=りんご(複数)",
+   "hint_en": "Hint: mangio (マンジョ) = I eat; mele (メーレ) = apples",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "Mangio",
+    "le",
+    "mele"
+   ]
+  },
+  {
+   "id": "s3-003",
+   "type": "listening",
+   "grammarStep": 3,
+   "vocab": [
+    "mangio",
+    "mele"
+   ],
+   "answer_tgt": "Mangio le mele",
+   "answer_variants": [
+    "io mangio le mele"
+   ],
+   "answer_kana": "マンジョ レ メーレ",
+   "feedback_correct_ja": "正解!「Mangio le mele」(マンジョ レ メーレ)。女性名詞の複数は -a → -e、冠詞は la → le。mela → mele。",
+   "feedback_correct_en": "Correct! \"Mangio le mele\" (マンジョ レ メーレ). Feminine plural: -a → -e, and \"la\" → \"le\". mela → mele.",
+   "feedback_wrong_ja": "惜しい!正しくは「Mangio le mele」(マンジョ レ メーレ)です。女性名詞の複数は -a → -e、冠詞は la → le。mela → mele。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Mangio le mele\" (マンジョ レ メーレ). Feminine plural: -a → -e, and \"la\" → \"le\". mela → mele.",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "Mangio le mele",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s3-004",
+   "type": "normal",
+   "grammarStep": 3,
+   "vocab": [
+    "leggo",
+    "libri"
+   ],
+   "answer_tgt": "Leggo i libri",
+   "answer_variants": [
+    "io leggo i libri"
+   ],
+   "answer_kana": "レッゴ イ リーブリ",
+   "feedback_correct_ja": "正解!「Leggo i libri」(レッゴ イ リーブリ)。男性名詞の複数は -o → -i、冠詞は il → i。libro → libri。",
+   "feedback_correct_en": "Correct! \"Leggo i libri\" (レッゴ イ リーブリ). Masculine plural: -o → -i, and \"il\" → \"i\". libro → libri.",
+   "feedback_wrong_ja": "惜しい!正しくは「Leggo i libri」(レッゴ イ リーブリ)です。男性名詞の複数は -o → -i、冠詞は il → i。libro → libri。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Leggo i libri\" (レッゴ イ リーブリ). Masculine plural: -o → -i, and \"il\" → \"i\". libro → libri.",
+   "prompt_ja": "「私は本(複数)を読みます」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"I read the books\".",
+   "hint_ja": "ヒント: leggo(レッゴ)=読む(私は)、libri(リーブリ)=本(複数)",
+   "hint_en": "Hint: leggo (レッゴ) = I read; libri (リーブリ) = books",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s3-005",
+   "type": "reorder",
+   "grammarStep": 3,
+   "vocab": [
+    "leggo",
+    "libri"
+   ],
+   "answer_tgt": "Leggo i libri",
+   "answer_variants": [
+    "io leggo i libri"
+   ],
+   "answer_kana": "レッゴ イ リーブリ",
+   "feedback_correct_ja": "正解!「Leggo i libri」(レッゴ イ リーブリ)。男性名詞の複数は -o → -i、冠詞は il → i。libro → libri。",
+   "feedback_correct_en": "Correct! \"Leggo i libri\" (レッゴ イ リーブリ). Masculine plural: -o → -i, and \"il\" → \"i\". libro → libri.",
+   "feedback_wrong_ja": "惜しい!正しくは「Leggo i libri」(レッゴ イ リーブリ)です。男性名詞の複数は -o → -i、冠詞は il → i。libro → libri。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Leggo i libri\" (レッゴ イ リーブリ). Masculine plural: -o → -i, and \"il\" → \"i\". libro → libri.",
+   "prompt_ja": "「私は本(複数)を読みます」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"I read the books\".",
+   "hint_ja": "ヒント: leggo(レッゴ)=読む(私は)、libri(リーブリ)=本(複数)",
+   "hint_en": "Hint: leggo (レッゴ) = I read; libri (リーブリ) = books",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "Leggo",
+    "i",
+    "libri"
+   ]
+  },
+  {
+   "id": "s3-006",
+   "type": "listening",
+   "grammarStep": 3,
+   "vocab": [
+    "leggo",
+    "libri"
+   ],
+   "answer_tgt": "Leggo i libri",
+   "answer_variants": [
+    "io leggo i libri"
+   ],
+   "answer_kana": "レッゴ イ リーブリ",
+   "feedback_correct_ja": "正解!「Leggo i libri」(レッゴ イ リーブリ)。男性名詞の複数は -o → -i、冠詞は il → i。libro → libri。",
+   "feedback_correct_en": "Correct! \"Leggo i libri\" (レッゴ イ リーブリ). Masculine plural: -o → -i, and \"il\" → \"i\". libro → libri.",
+   "feedback_wrong_ja": "惜しい!正しくは「Leggo i libri」(レッゴ イ リーブリ)です。男性名詞の複数は -o → -i、冠詞は il → i。libro → libri。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Leggo i libri\" (レッゴ イ リーブリ). Masculine plural: -o → -i, and \"il\" → \"i\". libro → libri.",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "Leggo i libri",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s3-007",
+   "type": "normal",
+   "grammarStep": 3,
+   "vocab": [
+    "mangio",
+    "due",
+    "mele"
+   ],
+   "answer_tgt": "Mangio due mele",
+   "answer_variants": [
+    "io mangio due mele"
+   ],
+   "answer_kana": "マンジョ ドゥーエ メーレ",
+   "feedback_correct_ja": "正解!「Mangio due mele」(マンジョ ドゥーエ メーレ)。2つ以上は名詞が複数形に。due の後は mele(複数)です。",
+   "feedback_correct_en": "Correct! \"Mangio due mele\" (マンジョ ドゥーエ メーレ). From two upward the noun is plural: \"due mele\".",
+   "feedback_wrong_ja": "惜しい!正しくは「Mangio due mele」(マンジョ ドゥーエ メーレ)です。2つ以上は名詞が複数形に。due の後は mele(複数)です。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Mangio due mele\" (マンジョ ドゥーエ メーレ). From two upward the noun is plural: \"due mele\".",
+   "prompt_ja": "「私はりんごを2つ食べます」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"I eat two apples\".",
+   "hint_ja": "ヒント: mangio(マンジョ)=食べる(私は)、due(ドゥーエ)=2つの、mele(メーレ)=りんご(複数)",
+   "hint_en": "Hint: mangio (マンジョ) = I eat; due (ドゥーエ) = two; mele (メーレ) = apples",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s3-008",
+   "type": "listening",
+   "grammarStep": 3,
+   "vocab": [
+    "mangio",
+    "due",
+    "mele"
+   ],
+   "answer_tgt": "Mangio due mele",
+   "answer_variants": [
+    "io mangio due mele"
+   ],
+   "answer_kana": "マンジョ ドゥーエ メーレ",
+   "feedback_correct_ja": "正解!「Mangio due mele」(マンジョ ドゥーエ メーレ)。2つ以上は名詞が複数形に。due の後は mele(複数)です。",
+   "feedback_correct_en": "Correct! \"Mangio due mele\" (マンジョ ドゥーエ メーレ). From two upward the noun is plural: \"due mele\".",
+   "feedback_wrong_ja": "惜しい!正しくは「Mangio due mele」(マンジョ ドゥーエ メーレ)です。2つ以上は名詞が複数形に。due の後は mele(複数)です。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Mangio due mele\" (マンジョ ドゥーエ メーレ). From two upward the noun is plural: \"due mele\".",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "Mangio due mele",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s3-009",
+   "type": "normal",
+   "grammarStep": 3,
+   "vocab": [
+    "leggo",
+    "due",
+    "libri"
+   ],
+   "answer_tgt": "Leggo due libri",
+   "answer_variants": [
+    "io leggo due libri"
+   ],
+   "answer_kana": "レッゴ ドゥーエ リーブリ",
+   "feedback_correct_ja": "正解!「Leggo due libri」(レッゴ ドゥーエ リーブリ)。数字がつくと un/una は不要。due libri のように複数形だけを使います。",
+   "feedback_correct_en": "Correct! \"Leggo due libri\" (レッゴ ドゥーエ リーブリ). With a number you drop un/una: \"due libri\".",
+   "feedback_wrong_ja": "惜しい!正しくは「Leggo due libri」(レッゴ ドゥーエ リーブリ)です。数字がつくと un/una は不要。due libri のように複数形だけを使います。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Leggo due libri\" (レッゴ ドゥーエ リーブリ). With a number you drop un/una: \"due libri\".",
+   "prompt_ja": "「私は本を2冊読みます」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"I read two books\".",
+   "hint_ja": "ヒント: leggo(レッゴ)=読む(私は)、due(ドゥーエ)=2つの、libri(リーブリ)=本(複数)",
+   "hint_en": "Hint: leggo (レッゴ) = I read; due (ドゥーエ) = two; libri (リーブリ) = books",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s3-010",
+   "type": "reorder",
+   "grammarStep": 3,
+   "vocab": [
+    "leggo",
+    "due",
+    "libri"
+   ],
+   "answer_tgt": "Leggo due libri",
+   "answer_variants": [
+    "io leggo due libri"
+   ],
+   "answer_kana": "レッゴ ドゥーエ リーブリ",
+   "feedback_correct_ja": "正解!「Leggo due libri」(レッゴ ドゥーエ リーブリ)。数字がつくと un/una は不要。due libri のように複数形だけを使います。",
+   "feedback_correct_en": "Correct! \"Leggo due libri\" (レッゴ ドゥーエ リーブリ). With a number you drop un/una: \"due libri\".",
+   "feedback_wrong_ja": "惜しい!正しくは「Leggo due libri」(レッゴ ドゥーエ リーブリ)です。数字がつくと un/una は不要。due libri のように複数形だけを使います。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Leggo due libri\" (レッゴ ドゥーエ リーブリ). With a number you drop un/una: \"due libri\".",
+   "prompt_ja": "「私は本を2冊読みます」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"I read two books\".",
+   "hint_ja": "ヒント: leggo(レッゴ)=読む(私は)、due(ドゥーエ)=2つの、libri(リーブリ)=本(複数)",
+   "hint_en": "Hint: leggo (レッゴ) = I read; due (ドゥーエ) = two; libri (リーブリ) = books",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "Leggo",
+    "due",
+    "libri"
+   ]
+  },
+  {
+   "id": "s3-011",
+   "type": "normal",
+   "grammarStep": 3,
+   "vocab": [
+    "bevo",
+    "due",
+    "caffè"
+   ],
+   "answer_tgt": "Bevo due caffè",
+   "answer_variants": [
+    "io bevo due caffè"
+   ],
+   "answer_kana": "ベーヴォ ドゥーエ カッフェ",
+   "feedback_correct_ja": "正解!「Bevo due caffè」(ベーヴォ ドゥーエ カッフェ)。アクセント付きで終わる名詞(caffè)は複数形でも形が変わりません。",
+   "feedback_correct_en": "Correct! \"Bevo due caffè\" (ベーヴォ ドゥーエ カッフェ). Nouns ending in an accented vowel (caffè) do not change in the plural.",
+   "feedback_wrong_ja": "惜しい!正しくは「Bevo due caffè」(ベーヴォ ドゥーエ カッフェ)です。アクセント付きで終わる名詞(caffè)は複数形でも形が変わりません。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Bevo due caffè\" (ベーヴォ ドゥーエ カッフェ). Nouns ending in an accented vowel (caffè) do not change in the plural.",
+   "prompt_ja": "「私はコーヒーを2杯飲みます」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"I drink two coffees\".",
+   "hint_ja": "ヒント: bevo(ベーヴォ)=飲む(私は)、due(ドゥーエ)=2つの、caffè(カッフェ)=コーヒー(男性名詞)",
+   "hint_en": "Hint: bevo (ベーヴォ) = I drink; due (ドゥーエ) = two; caffè (カッフェ) = coffee (m)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s3-012",
+   "type": "listening",
+   "grammarStep": 3,
+   "vocab": [
+    "bevo",
+    "due",
+    "caffè"
+   ],
+   "answer_tgt": "Bevo due caffè",
+   "answer_variants": [
+    "io bevo due caffè"
+   ],
+   "answer_kana": "ベーヴォ ドゥーエ カッフェ",
+   "feedback_correct_ja": "正解!「Bevo due caffè」(ベーヴォ ドゥーエ カッフェ)。アクセント付きで終わる名詞(caffè)は複数形でも形が変わりません。",
+   "feedback_correct_en": "Correct! \"Bevo due caffè\" (ベーヴォ ドゥーエ カッフェ). Nouns ending in an accented vowel (caffè) do not change in the plural.",
+   "feedback_wrong_ja": "惜しい!正しくは「Bevo due caffè」(ベーヴォ ドゥーエ カッフェ)です。アクセント付きで終わる名詞(caffè)は複数形でも形が変わりません。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Bevo due caffè\" (ベーヴォ ドゥーエ カッフェ). Nouns ending in an accented vowel (caffè) do not change in the plural.",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "Bevo due caffè",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s3-013",
+   "type": "normal",
+   "grammarStep": 3,
+   "vocab": [
+    "gatti",
+    "sono",
+    "neri"
+   ],
+   "answer_tgt": "I gatti sono neri",
+   "answer_variants": [],
+   "answer_kana": "イ ガッティ ソーノ ネーリ",
+   "feedback_correct_ja": "正解!「I gatti sono neri」(イ ガッティ ソーノ ネーリ)。複数形の主語には sono(〜です)を使います。形容詞も複数形 neri に。",
+   "feedback_correct_en": "Correct! \"I gatti sono neri\" (イ ガッティ ソーノ ネーリ). A plural subject takes \"sono\"; the adjective is plural too: \"neri\".",
+   "feedback_wrong_ja": "惜しい!正しくは「I gatti sono neri」(イ ガッティ ソーノ ネーリ)です。複数形の主語には sono(〜です)を使います。形容詞も複数形 neri に。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"I gatti sono neri\" (イ ガッティ ソーノ ネーリ). A plural subject takes \"sono\"; the adjective is plural too: \"neri\".",
+   "prompt_ja": "「猫たちは黒いです」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"The cats are black\".",
+   "hint_ja": "ヒント: gatti(ガッティ)=猫(複数)、sono(ソーノ)=〜です(私は)、neri(ネーリ)=黒い(男性複数に)",
+   "hint_en": "Hint: gatti (ガッティ) = cats; sono (ソーノ) = I am; neri (ネーリ) = black (m pl)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s3-014",
+   "type": "reorder",
+   "grammarStep": 3,
+   "vocab": [
+    "gatti",
+    "sono",
+    "neri"
+   ],
+   "answer_tgt": "I gatti sono neri",
+   "answer_variants": [],
+   "answer_kana": "イ ガッティ ソーノ ネーリ",
+   "feedback_correct_ja": "正解!「I gatti sono neri」(イ ガッティ ソーノ ネーリ)。複数形の主語には sono(〜です)を使います。形容詞も複数形 neri に。",
+   "feedback_correct_en": "Correct! \"I gatti sono neri\" (イ ガッティ ソーノ ネーリ). A plural subject takes \"sono\"; the adjective is plural too: \"neri\".",
+   "feedback_wrong_ja": "惜しい!正しくは「I gatti sono neri」(イ ガッティ ソーノ ネーリ)です。複数形の主語には sono(〜です)を使います。形容詞も複数形 neri に。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"I gatti sono neri\" (イ ガッティ ソーノ ネーリ). A plural subject takes \"sono\"; the adjective is plural too: \"neri\".",
+   "prompt_ja": "「猫たちは黒いです」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"The cats are black\".",
+   "hint_ja": "ヒント: gatti(ガッティ)=猫(複数)、sono(ソーノ)=〜です(私は)、neri(ネーリ)=黒い(男性複数に)",
+   "hint_en": "Hint: gatti (ガッティ) = cats; sono (ソーノ) = I am; neri (ネーリ) = black (m pl)",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "I",
+    "gatti",
+    "sono",
+    "neri"
+   ]
+  },
+  {
+   "id": "s3-015",
+   "type": "listening",
+   "grammarStep": 3,
+   "vocab": [
+    "gatti",
+    "sono",
+    "neri"
+   ],
+   "answer_tgt": "I gatti sono neri",
+   "answer_variants": [],
+   "answer_kana": "イ ガッティ ソーノ ネーリ",
+   "feedback_correct_ja": "正解!「I gatti sono neri」(イ ガッティ ソーノ ネーリ)。複数形の主語には sono(〜です)を使います。形容詞も複数形 neri に。",
+   "feedback_correct_en": "Correct! \"I gatti sono neri\" (イ ガッティ ソーノ ネーリ). A plural subject takes \"sono\"; the adjective is plural too: \"neri\".",
+   "feedback_wrong_ja": "惜しい!正しくは「I gatti sono neri」(イ ガッティ ソーノ ネーリ)です。複数形の主語には sono(〜です)を使います。形容詞も複数形 neri に。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"I gatti sono neri\" (イ ガッティ ソーノ ネーリ). A plural subject takes \"sono\"; the adjective is plural too: \"neri\".",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "I gatti sono neri",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s3-016",
+   "type": "normal",
+   "grammarStep": 3,
+   "vocab": [
+    "mele",
+    "sono",
+    "rosse"
+   ],
+   "answer_tgt": "Le mele sono rosse",
+   "answer_variants": [],
+   "answer_kana": "レ メーレ ソーノ ロッセ",
+   "feedback_correct_ja": "正解!「Le mele sono rosse」(レ メーレ ソーノ ロッセ)。女性複数なので le mele、形容詞は rosse(-a → -e)。",
+   "feedback_correct_en": "Correct! \"Le mele sono rosse\" (レ メーレ ソーノ ロッセ). Feminine plural: \"le mele\", adjective \"rosse\" (-a → -e).",
+   "feedback_wrong_ja": "惜しい!正しくは「Le mele sono rosse」(レ メーレ ソーノ ロッセ)です。女性複数なので le mele、形容詞は rosse(-a → -e)。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Le mele sono rosse\" (レ メーレ ソーノ ロッセ). Feminine plural: \"le mele\", adjective \"rosse\" (-a → -e).",
+   "prompt_ja": "「りんごたちは赤いです」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"The apples are red\".",
+   "hint_ja": "ヒント: mele(メーレ)=りんご(複数)、sono(ソーノ)=〜です(私は)、rosse(ロッセ)=赤い(女性複数に)",
+   "hint_en": "Hint: mele (メーレ) = apples; sono (ソーノ) = I am; rosse (ロッセ) = red (f pl)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s3-017",
+   "type": "reorder",
+   "grammarStep": 3,
+   "vocab": [
+    "mele",
+    "sono",
+    "rosse"
+   ],
+   "answer_tgt": "Le mele sono rosse",
+   "answer_variants": [],
+   "answer_kana": "レ メーレ ソーノ ロッセ",
+   "feedback_correct_ja": "正解!「Le mele sono rosse」(レ メーレ ソーノ ロッセ)。女性複数なので le mele、形容詞は rosse(-a → -e)。",
+   "feedback_correct_en": "Correct! \"Le mele sono rosse\" (レ メーレ ソーノ ロッセ). Feminine plural: \"le mele\", adjective \"rosse\" (-a → -e).",
+   "feedback_wrong_ja": "惜しい!正しくは「Le mele sono rosse」(レ メーレ ソーノ ロッセ)です。女性複数なので le mele、形容詞は rosse(-a → -e)。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Le mele sono rosse\" (レ メーレ ソーノ ロッセ). Feminine plural: \"le mele\", adjective \"rosse\" (-a → -e).",
+   "prompt_ja": "「りんごたちは赤いです」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"The apples are red\".",
+   "hint_ja": "ヒント: mele(メーレ)=りんご(複数)、sono(ソーノ)=〜です(私は)、rosse(ロッセ)=赤い(女性複数に)",
+   "hint_en": "Hint: mele (メーレ) = apples; sono (ソーノ) = I am; rosse (ロッセ) = red (f pl)",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "Le",
+    "mele",
+    "sono",
+    "rosse"
+   ]
+  },
+  {
+   "id": "s3-018",
+   "type": "listening",
+   "grammarStep": 3,
+   "vocab": [
+    "mele",
+    "sono",
+    "rosse"
+   ],
+   "answer_tgt": "Le mele sono rosse",
+   "answer_variants": [],
+   "answer_kana": "レ メーレ ソーノ ロッセ",
+   "feedback_correct_ja": "正解!「Le mele sono rosse」(レ メーレ ソーノ ロッセ)。女性複数なので le mele、形容詞は rosse(-a → -e)。",
+   "feedback_correct_en": "Correct! \"Le mele sono rosse\" (レ メーレ ソーノ ロッセ). Feminine plural: \"le mele\", adjective \"rosse\" (-a → -e).",
+   "feedback_wrong_ja": "惜しい!正しくは「Le mele sono rosse」(レ メーレ ソーノ ロッセ)です。女性複数なので le mele、形容詞は rosse(-a → -e)。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Le mele sono rosse\" (レ メーレ ソーノ ロッセ). Feminine plural: \"le mele\", adjective \"rosse\" (-a → -e).",
+   "prompt_ja": null,
+   "prompt_en": null,
+   "hint_ja": null,
+   "hint_en": null,
+   "listening_tgt": "Le mele sono rosse",
+   "reorder_tokens": null
+  },
+  {
+   "id": "s3-019",
+   "type": "normal",
+   "grammarStep": 3,
+   "vocab": [
+    "gatto",
+    "è",
+    "nero",
+    "e",
+    "mela",
+    "rossa"
+   ],
+   "answer_tgt": "Il gatto è nero e la mela è rossa",
+   "answer_variants": [],
+   "answer_kana": "イル ガット エ ネーロ エ ラ メーラ エ ロッサ",
+   "feedback_correct_ja": "正解!「Il gatto è nero e la mela è rossa」(イル ガット エ ネーロ エ ラ メーラ エ ロッサ)。e(と)と è(です)が交互に出てきます。発音は同じでも、アクセント記号で区別します。",
+   "feedback_correct_en": "Correct! \"Il gatto è nero e la mela è rossa\" (イル ガット エ ネーロ エ ラ メーラ エ ロッサ). \"e\" (and) and \"è\" (is) alternate; same sound, different accent.",
+   "feedback_wrong_ja": "惜しい!正しくは「Il gatto è nero e la mela è rossa」(イル ガット エ ネーロ エ ラ メーラ エ ロッサ)です。e(と)と è(です)が交互に出てきます。発音は同じでも、アクセント記号で区別します。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Il gatto è nero e la mela è rossa\" (イル ガット エ ネーロ エ ラ メーラ エ ロッサ). \"e\" (and) and \"è\" (is) alternate; same sound, different accent.",
+   "prompt_ja": "「猫は黒く、りんごは赤いです」をイタリア語で言ってみよう。",
+   "prompt_en": "Say it in Italian: \"The cat is black and the apple is red\".",
+   "hint_ja": "ヒント: gatto(ガット)=猫(男性名詞)、è(エ)=〜です(彼・彼女・それは)、nero(ネーロ)=黒い(男性名詞に)、e(エ)=〜と、そして、mela(メーラ)=りんご(女性名詞)、rossa(ロッサ)=赤い(女性名詞に)",
+   "hint_en": "Hint: gatto (ガット) = cat (m); è (エ) = is; nero (ネーロ) = black (m); e (エ) = and; mela (メーラ) = apple (f); rossa (ロッサ) = red (f)",
+   "listening_tgt": null,
+   "reorder_tokens": null
+  },
+  {
+   "id": "s3-020",
+   "type": "reorder",
+   "grammarStep": 3,
+   "vocab": [
+    "gatto",
+    "è",
+    "nero",
+    "e",
+    "mela",
+    "rossa"
+   ],
+   "answer_tgt": "Il gatto è nero e la mela è rossa",
+   "answer_variants": [],
+   "answer_kana": "イル ガット エ ネーロ エ ラ メーラ エ ロッサ",
+   "feedback_correct_ja": "正解!「Il gatto è nero e la mela è rossa」(イル ガット エ ネーロ エ ラ メーラ エ ロッサ)。e(と)と è(です)が交互に出てきます。発音は同じでも、アクセント記号で区別します。",
+   "feedback_correct_en": "Correct! \"Il gatto è nero e la mela è rossa\" (イル ガット エ ネーロ エ ラ メーラ エ ロッサ). \"e\" (and) and \"è\" (is) alternate; same sound, different accent.",
+   "feedback_wrong_ja": "惜しい!正しくは「Il gatto è nero e la mela è rossa」(イル ガット エ ネーロ エ ラ メーラ エ ロッサ)です。e(と)と è(です)が交互に出てきます。発音は同じでも、アクセント記号で区別します。",
+   "feedback_wrong_en": "Not quite. The correct sentence is \"Il gatto è nero e la mela è rossa\" (イル ガット エ ネーロ エ ラ メーラ エ ロッサ). \"e\" (and) and \"è\" (is) alternate; same sound, different accent.",
+   "prompt_ja": "「猫は黒く、りんごは赤いです」の意味になるように、語を正しい順番にタップしよう。",
+   "prompt_en": "Tap the words in the right order to say: \"The cat is black and the apple is red\".",
+   "hint_ja": "ヒント: gatto(ガット)=猫(男性名詞)、è(エ)=〜です(彼・彼女・それは)、nero(ネーロ)=黒い(男性名詞に)、e(エ)=〜と、そして、mela(メーラ)=りんご(女性名詞)、rossa(ロッサ)=赤い(女性名詞に)",
+   "hint_en": "Hint: gatto (ガット) = cat (m); è (エ) = is; nero (ネーロ) = black (m); e (エ) = and; mela (メーラ) = apple (f); rossa (ロッサ) = red (f)",
+   "listening_tgt": null,
+   "reorder_tokens": [
+    "Il",
+    "gatto",
+    "è",
+    "nero",
+    "e",
+    "la",
+    "mela",
+    "è",
+    "rossa"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ciao Italia かんたんガイド</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{ --paper:#F3EFE3; --ink:#2A2622; --soft:#5C5546; --green:#2F6B4F; --red:#C8412F; --card:#FBF8EF; --line:#D9CFB4; }
+  @media (prefers-color-scheme: dark){
+    :root{ --paper:#1E1B18; --ink:#EDE6D6; --soft:#B3A996; --green:#6BA383; --red:#E07A6E; --card:#28241F; --line:#3A342C; }
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Hiragino Maru Gothic ProN','Hiragino Sans',system-ui,sans-serif;line-height:1.75;
+       padding:calc(24px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%;}
+  .wrap{max-width:640px;margin:0 auto;}
+  h1{font-size:26px;margin:0 0 4px;color:var(--green);}
+  .lead{color:var(--soft);margin:0 0 22px;font-size:15px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 8px;margin-bottom:18px;}
+  h2{font-size:18px;margin:0 0 10px;display:flex;align-items:center;gap:8px;}
+  h2 .num{background:var(--green);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none;}
+  ol{padding-left:22px;margin:0 0 12px;} li{margin-bottom:8px;}
+  .note{background:rgba(200,65,47,.10);border-left:4px solid var(--red);border-radius:8px;padding:10px 12px;margin:6px 0 14px;font-size:14px;}
+  .tip{background:rgba(47,107,79,.12);border-left:4px solid var(--green);border-radius:8px;padding:10px 12px;margin:6px 0 14px;font-size:14px;}
+  a{color:var(--green);font-weight:bold;word-break:break-all;}
+  code{background:rgba(0,0,0,.07);padding:1px 6px;border-radius:6px;font-size:13px;}
+  .btn{display:inline-block;background:var(--green);color:#fff !important;text-decoration:none;border-radius:12px;padding:10px 18px;margin:4px 0 10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🍕 Ciao Italia</h1>
+  <p class="lead">イタリア語を、話して・書いて・聞いて身につけるアプリです。<br>iPhoneにインストールして、最初の設定をするまでの手順です。</p>
+
+  <div class="card">
+    <h2><span class="num">1</span> iPhoneのホーム画面に追加する</h2>
+    <div class="note"><b>大事:</b> 必ず <b>Safari</b> で開いてください。LINEやInstagramの中で開いたリンクからは追加できません。(その場合は、リンクをコピーして Safari に貼り付けてね。)</div>
+    <ol>
+      <li>Safari でこのアプリのページを開く。</li>
+      <li>画面の下(iPadでは上)にある <b>共有ボタン</b>(四角から上向きの矢印 □↑)をタップ。</li>
+      <li>メニューを下にスクロールして、<b>「ホーム画面に追加」</b>をタップ。</li>
+      <li>名前は「Ciao Italia」のまま、右上の <b>「追加」</b> をタップ。</li>
+      <li>ホーム画面にできた <b>緑の「Ciao!」アイコン</b> からアプリを開く。</li>
+    </ol>
+    <div class="tip">ホーム画面のアイコンから開くと、アプリのように全画面で動きます。毎回そこから開いてください。</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">2</span> 無料のAPIキーを作る(最初の1回だけ)</h2>
+    <p style="margin-top:0;font-size:14px;color:var(--soft);">アプリの先生は Google の AI「Gemini」です。無料のキー(合言葉のようなもの)が必要です。クレジットカードは要りません。</p>
+    <ol>
+      <li>下のボタンを押して Google AI Studio を開く。<br>
+        <a class="btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">APIキーのページを開く</a></li>
+      <li>Googleアカウントでログインする(Gmailのアカウントでだいじょうぶ)。</li>
+      <li><b>「APIキーを作成」</b>(Create API key)をタップ。プロジェクトを聞かれたら、新しく作るか、表示されたものを選ぶ。</li>
+      <li><code>AIza…</code> で始まる長い文字列ができるので、<b>コピー</b>する。</li>
+      <li>Ciao Italia を開いて、最初の画面の入力欄に<b>貼り付け</b>て「保存してスタート」をタップ。</li>
+    </ol>
+    <div class="note">キーは <b>他の人に見せたり送ったりしないでね</b>。アプリはキーをあなたのiPhoneの中にだけ保存し、Google以外には送りません。</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">3</span> 使い方のコツ</h2>
+    <ol>
+      <li><b>📝 練習問題:</b> 日本語の文をイタリア語で書きます。ヒントに、読み方(カタカナ)と意味がのっています。</li>
+      <li><b>🎤 発音する:</b> マイクで声に出して答えられます。先生が聞いて、直してくれます。(初めて使うときはマイクの許可が必要です。)</li>
+      <li><b>👂 リスニング / 🧩 並べ替え / ⚔️ ボス戦 / 🍕 イタリアの場面:</b> 上のボタンで切り替えられます。</li>
+      <li><b>💬 会話:</b> イタリア語で自由におしゃべり。日本語で書いてもだいじょうぶ。</li>
+      <li><b>左上の ☰ メニュー</b> で、日本語/English、ダークモード、文字の大きさを変えられます。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">4</span> こまったとき</h2>
+    <ol>
+      <li><b>「上限に達しました」と出たら:</b> Gemini の無料枠は1日ぶんに上限があります。「オフライン練習」に切り替えれば、ネットがなくても続けられます。翌日にはリセットされます。</li>
+      <li><b>音が出ない:</b> iPhoneの横のスイッチ(マナーモード)と音量を確認してね。</li>
+      <li><b>進み具合をバックアップ:</b> ☰ メニュー →「進み具合を書き出す」で保存できます。たまにやっておくと安心です。</li>
+    </ol>
+  </div>
+
+  <p class="lead" style="text-align:center;">Buono studio! 🇮🇹</p>
+</div>
+</body>
+</html>
