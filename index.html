@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" translate="no">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F3EFE3">
 <meta name="format-detection" content="telephone=no">
+<meta name="google" content="notranslate">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -948,13 +949,28 @@ function setSound(on){
   if(soundEnabled) playTone([523.25], 0.15, 'sine');
 }
 
-function loadLangPref(){ uiLang = localStorage.getItem(LANG_KEY) || 'ja'; }
+function loadLangPref(){
+  let v = null;
+  try{ v = localStorage.getItem(LANG_KEY); }catch(e){}
+  uiLang = (v && UI_TEXT[v]) ? v : 'ja';
+  document.documentElement.lang = uiLang;
+}
 function setLang(lang){
-  if(lang === uiLang) return;
+  if(!UI_TEXT[lang] || lang === uiLang) return;
   uiLang = lang;
-  localStorage.setItem(LANG_KEY, uiLang);
+  try{ localStorage.setItem(LANG_KEY, uiLang); }catch(e){}
+  document.documentElement.lang = uiLang;
   applyStaticTexts();
   renderMenuChoices();
+  if(!state && !apiKey){
+    // schermata iniziale della chiave API: la ridisegniamo senza perdere quanto gia' digitato
+    const keep = document.getElementById('apiKeyInput');
+    const typed = keep ? keep.value : '';
+    renderSetup();
+    const again = document.getElementById('apiKeyInput');
+    if(again) again.value = typed;
+    return;
+  }
   render();
   // Il testo dell'esercizio corrente e' gia' fissato nella lingua di prima
   // (arriva da Gemini, non si "ritraduce" da solo) - ne chiediamo uno nuovo
@@ -2316,6 +2332,10 @@ function renderSetup(){
   document.getElementById('levelBarLabel').textContent = '';
   app.innerHTML = `
     <div class="setup-card">
+      <div class="menu-row" style="margin-bottom:12px;">
+        <button class="secondary ${uiLang === 'ja' ? 'active-choice' : ''}" onclick="setLang('ja')">日本語</button>
+        <button class="secondary ${uiLang === 'en' ? 'active-choice' : ''}" onclick="setLang('en')">English</button>
+      </div>
       <p><b>${t('setupTitle')}:</b> ${t('setupIntro')}</p>
       <label>${t('apiKeyLabel')}</label>
       <input type="password" id="apiKeyInput" placeholder="AIza..." />
@@ -2743,7 +2763,7 @@ function escapeHtml(str){
 document.getElementById('menuOpen').addEventListener('click', openMenu);
 document.getElementById('menuClose').addEventListener('click', closeMenu);
 document.getElementById('overlay').addEventListener('click', closeMenu);
-document.getElementById('menuLangJa').addEventListener('click', () => setLang('it'));
+document.getElementById('menuLangJa').addEventListener('click', () => setLang('ja'));
 document.getElementById('menuLangEn').addEventListener('click', () => setLang('en'));
 document.getElementById('menuSoundOn').addEventListener('click', () => setSound(true));
 document.getElementById('menuSoundOff').addEventListener('click', () => setSound(false));
